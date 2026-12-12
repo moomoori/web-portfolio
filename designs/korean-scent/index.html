@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>연향 然香 · SCENT OF KOREA, IN YOUR SPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<style>
+:root{
+  --hanji:#efe6d4;--hanji2:#e6dac3;--paper:#f6f0e4;--ink:#1e1b17;--ink2:#4a443b;--mute:#8a8070;--wood:#5a3e28;--wood2:#7a5639;--seal:#b0402a;--line:rgba(30,27,23,.16);
+  --kr:"Nanum Myeongjo","Noto Serif KR",serif;--body:"Noto Serif KR",serif;--latin:"Cormorant Garamond",serif;--sans:"Pretendard Variable",Pretendard,sans-serif;
+  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .2' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--hanji) var(--tex);color:var(--ink);font:300 16px/1.9 var(--body);letter-spacing:-.01em;word-break:keep-all;overflow-x:hidden}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+svg{display:block}
+:focus-visible{outline:1.5px solid var(--seal);outline-offset:4px}
+.latin{font-family:var(--latin);letter-spacing:.18em}
+.sample{font:600 10px/1 var(--sans);color:var(--seal);border:1px solid currentColor;padding:3px 6px;border-radius:3px;letter-spacing:0;vertical-align:middle}
+
+/* ===== 인트로: 한지 문 ===== */
+.intro{position:fixed;inset:0;z-index:100;display:flex;perspective:1600px;background:#1b140e}
+.intro .door{flex:1;position:relative;background:#e9dec7 var(--tex);transition:transform 3s cubic-bezier(.6,0,.3,1) .5s;box-shadow:inset 0 0 120px rgba(90,62,40,.35)}
+.intro .door svg{position:absolute;inset:0;width:100%;height:100%}
+.intro .door.l{transform-origin:left center}
+.intro .door.r{transform-origin:right center}
+.intro.open .door.l{transform:translateX(-100%)}
+.intro.open .door.r{transform:translateX(100%)}
+.intro .light{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(255,240,205,.9),rgba(239,230,212,0) 70%);opacity:0;transition:opacity 1.8s 1.6s;pointer-events:none}
+.intro.open .light{opacity:1}
+.intro .mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;opacity:0;filter:blur(8px);transition:opacity 2.4s 2s,filter 2.4s 2s;pointer-events:none}
+.intro.open .mark{opacity:1;filter:none}
+.mark b{display:block;font:800 clamp(64px,9vw,120px)/1 var(--kr);letter-spacing:.12em;color:var(--ink)}
+.mark span{display:block;margin-top:18px;font:400 15px/1 var(--latin);letter-spacing:.6em;color:var(--ink2);padding-left:.6em}
+.mark i{display:inline-block;margin-top:22px;width:34px;height:34px;background:var(--seal);color:#f6eee0;font:700 14px/34px var(--kr);font-style:normal;border-radius:3px;transform:rotate(-4deg)}
+.intro.out{opacity:0;transition:opacity 1.2s;pointer-events:none}
+.skip{position:absolute;right:28px;bottom:26px;z-index:3;font:400 13px/1 var(--latin);letter-spacing:.3em;color:#6b5a45;padding:10px}
+
+/* ===== 왼쪽 카테고리 ===== */
+.edge{position:fixed;left:0;top:0;bottom:0;width:22px;z-index:60}
+.rail{position:fixed;left:0;top:0;bottom:0;z-index:59;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 0;border-right:1px solid var(--line);background:rgba(239,230,212,.6);backdrop-filter:blur(6px)}
+.rail .lg{font:800 18px/1.15 var(--kr);writing-mode:vertical-rl;letter-spacing:.3em}
+.rail .hint{font:400 11px/1 var(--latin);letter-spacing:.4em;writing-mode:vertical-rl;color:var(--mute)}
+.rail .bars{width:22px;display:grid;gap:5px}
+.rail .bars span{height:1px;background:var(--ink)}
+.nav{position:fixed;left:0;top:0;bottom:0;z-index:61;width:min(420px,88vw);background:#241d16 var(--tex);color:#efe4cf;transform:translateX(-101%);transition:transform .7s cubic-bezier(.2,.8,.2,1);padding:56px 48px;display:flex;flex-direction:column;}
+.nav.open{transform:none;box-shadow:30px 0 60px -30px rgba(0,0,0,.6)}
+.nav .top{display:flex;justify-content:space-between;align-items:center}
+.nav .top b{font:800 26px/1 var(--kr);letter-spacing:.2em}
+.nav .top button{width:40px;height:40px;color:#efe4cf}
+.nav ul{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:4px}
+.nav li a{display:grid;grid-template-columns:168px 1fr;align-items:baseline;padding:11px 0;border-bottom:1px solid rgba(239,228,207,.12);transition:padding .3s,color .3s}
+.nav li a:hover{padding-left:10px;color:#fff}
+.nav li a span{font:500 19px/1 var(--latin);letter-spacing:.22em}
+.nav li a small{font:300 13px/1.4 var(--body);color:#b9aa90}
+.nav .foot{margin-top:auto;font:400 12px/1.6 var(--latin);letter-spacing:.2em;color:#8f816b}
+.scrim{position:fixed;inset:0;z-index:58;background:rgba(20,15,10,.35);opacity:0;pointer-events:none;transition:opacity .5s}
+.scrim.on{opacity:1;pointer-events:auto}
+
+main{margin-left:58px}
+
+/* ===== 공용 스크롤 장면 ===== */
+.scene{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+
+/* 1. 첫 화면 */
+.hero{height:100vh;height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.hero .mark{position:static;transform:none;opacity:1;filter:none}
+.hero .down{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font:400 12px/1 var(--latin);letter-spacing:.4em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:14px}
+.hero .down::after{content:"";width:1px;height:46px;background:linear-gradient(var(--ink),transparent);animation:drip 2.4s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 2. 세 문구 */
+.phr{height:320vh}
+.phr .lines{text-align:center;display:grid;gap:34px;padding:0 24px}
+.phr .l{opacity:0;filter:blur(10px);transform:translateY(16px);transition:opacity 1.4s,filter 1.4s,transform 1.4s}
+.phr .l.on{opacity:1;filter:none;transform:none}
+.phr .l1{font:500 clamp(22px,3vw,40px)/1.2 var(--latin);letter-spacing:.32em}
+.phr .l2{font:400 clamp(24px,3vw,38px)/1.4 var(--kr);letter-spacing:.06em}
+.phr .l3{font:700 clamp(18px,2vw,24px)/1.4 var(--kr);letter-spacing:.18em;color:var(--ink2)}
+.phr .l3 em{font-style:normal;color:var(--seal)}
+.phr .dots{position:absolute;right:40px;top:50%;transform:translateY(-50%);display:grid;gap:12px}
+.phr .dots span{width:6px;height:6px;border-radius:50%;border:1px solid var(--ink);transition:background .5s}
+.phr .dots span.on{background:var(--ink)}
+
+/* 3. 산수묵화 */
+.ink{height:260vh}
+.ink .pin{background:var(--paper) var(--tex)}
+.ink svg.land{position:absolute;inset:0;width:100%;height:100%}
+.ink .m{transform-origin:50% 100%;transition:none}
+.ink .cover{position:relative;z-index:2;text-align:center;color:var(--ink)}
+.ink .cover small{font:400 13px/1 var(--latin);letter-spacing:.5em}
+.ink .cover h2{font:800 clamp(46px,7vw,96px)/1.1 var(--kr);letter-spacing:.14em;margin:22px 0 12px}
+.ink .cover p{font:400 15px/1 var(--latin);letter-spacing:.4em;color:var(--ink2);margin:0}
+.ink .vol{position:absolute;z-index:2;left:6vw;top:7vh;font:400 13px/1.8 var(--latin);letter-spacing:.3em;color:var(--ink2)}
+.ink .vol b{display:block;font:600 34px/1 var(--latin);letter-spacing:.06em;color:var(--ink)}
+.ink .seal{position:absolute;z-index:2;right:7vw;bottom:9vh;width:64px;height:64px;background:var(--seal);color:#f6eee0;display:grid;place-items:center;font:700 18px/1.05 var(--kr);text-align:center;border-radius:4px;transform:rotate(-6deg);box-shadow:0 0 0 3px rgba(176,64,42,.15)}
+
+/* 4. 브랜드 스토리 (매거진 펼침면) */
+.story{padding:16vh 6vw 18vh}
+.spread{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);gap:0 5vw;align-items:stretch}
+.spread .gut{background:linear-gradient(transparent,var(--line) 12%,var(--line) 88%,transparent)}
+.page-no{font:400 13px/1 var(--latin);letter-spacing:.3em;color:var(--mute)}
+.story h2{font:800 clamp(30px,3.6vw,48px)/1.45 var(--kr);letter-spacing:.02em;margin:26px 0 0}
+.story .vert{writing-mode:vertical-rl;font:400 15px/2.2 var(--kr);letter-spacing:.24em;height:380px;margin:40px 0 0;color:var(--ink2)}
+.story .txt p{margin:0 0 22px;font-size:16.5px;line-height:2.05}
+.story .txt p:first-child::first-letter{font:800 64px/1 var(--kr);float:left;margin:6px 12px 0 0;color:var(--seal)}
+.story figure{margin:34px 0 0;aspect-ratio:16/10;background:#e3d6bd;position:relative;overflow:hidden}
+.story figure svg{width:100%;height:100%}
+.story figcaption{font:400 12px/1 var(--latin);letter-spacing:.24em;color:var(--mute);margin-top:12px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1.4s,transform 1.4s}
+.reveal.in{opacity:1;transform:none}
+
+/* 5. 책장 넘김 */
+.turn{height:300vh}
+.turn .pin{perspective:2200px}
+.book{position:relative;width:min(1080px,88vw);aspect-ratio:2/1.25;max-height:78vh;transform-style:preserve-3d}
+.book .base{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper) var(--tex);box-shadow:0 40px 80px -40px rgba(60,40,20,.55),0 0 0 1px rgba(90,62,40,.12)}
+.book .base::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:60px;margin-left:-30px;background:linear-gradient(90deg,transparent,rgba(90,62,40,.14),transparent)}
+.book .half{padding:7% 8%;display:flex;flex-direction:column;justify-content:center;position:relative}
+.book .leaf{position:absolute;right:0;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transform:rotateY(calc(var(--t,0) * -180deg))}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper) var(--tex);padding:12% 12%;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 30px 0 40px -30px rgba(90,62,40,.25)}
+.leaf .back{transform:rotateY(180deg);box-shadow:inset -30px 0 40px -30px rgba(90,62,40,.25)}
+.leaf .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 40%);opacity:calc(var(--t,0) * (1 - var(--t,0)) * 4);pointer-events:none}
+.turn h3{font:800 clamp(26px,3vw,42px)/1.45 var(--kr);margin:18px 0 0;letter-spacing:.03em}
+.turn p{margin:16px 0 0;font-size:clamp(14px,1.3vw,17px);color:var(--ink2);line-height:2}
+.turn .six{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
+.turn .six span{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);font:700 15px/1 var(--kr);letter-spacing:.1em}
+.turn .big{font:600 clamp(70px,9vw,130px)/1 var(--latin);color:var(--seal);opacity:.9}
+
+/* 6. 여섯 향 */
+.scents{padding:16vh 6vw}
+.sec-head{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:22px}
+.sec-head h2{font:800 clamp(28px,3.2vw,44px)/1.3 var(--kr);margin:12px 0 0;letter-spacing:.04em}
+.sec-head p{margin:0;color:var(--ink2);max-width:420px;font-size:15px}
+.sgrid{max-width:1200px;margin:50px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 34px}
+.sc{opacity:0;transform:translateY(40px);transition:opacity 1.2s,transform 1.2s}
+.sgrid.in .sc{opacity:1;transform:none}
+.sgrid.in .sc:nth-child(2){transition-delay:.15s}.sgrid.in .sc:nth-child(3){transition-delay:.3s}.sgrid.in .sc:nth-child(4){transition-delay:.45s}.sgrid.in .sc:nth-child(5){transition-delay:.6s}.sgrid.in .sc:nth-child(6){transition-delay:.75s}
+.sc .art{aspect-ratio:4/5;position:relative;overflow:hidden;background:#e2d5bb}
+.sc .art svg{width:100%;height:100%;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.sc:hover .art svg{transform:scale(1.05)}
+.sc .no{position:absolute;left:16px;top:14px;font:500 14px/1 var(--latin);letter-spacing:.2em;color:rgba(30,27,23,.7)}
+.sc .hj{position:absolute;right:16px;top:16px;writing-mode:vertical-rl;font:700 22px/1 var(--kr);letter-spacing:.3em;color:rgba(30,27,23,.82)}
+.sc h3{margin:20px 0 0;font:800 22px/1.3 var(--kr);letter-spacing:.06em;display:flex;align-items:baseline;gap:12px}
+.sc h3 small{font:400 13px/1 var(--latin);letter-spacing:.24em;color:var(--mute)}
+.sc p{margin:8px 0 0;font-size:15px;color:var(--ink2);line-height:1.9}
+.sc .notes{margin-top:12px;font:400 13px/1.6 var(--latin);letter-spacing:.12em;color:var(--mute)}
+
+/* 7. 용기와 패키지 */
+.pack{padding:14vh 6vw;background:#2a221b var(--tex);color:#efe4cf}
+.pack .sec-head{border-color:#efe4cf}
+.pack .sec-head p{color:#c9bba2}
+.pgrid{max-width:1200px;margin:56px auto 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.pgrid .stage{aspect-ratio:1/0.82;background:radial-gradient(70% 70% at 50% 55%,#4a3b2d,#2a221b 75%);position:relative}
+.pgrid .stage svg{width:100%;height:100%}
+.spec{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.spec li{display:grid;grid-template-columns:110px 1fr;padding:18px 0;border-bottom:1px solid rgba(239,228,207,.16);font-size:15px}
+.spec li b{font:500 14px/1.6 var(--latin);letter-spacing:.2em;color:#c9a77a}
+
+/* 8. 책 닫힘 → 상품 */
+.close-s{height:220vh}
+.close-s .pin{perspective:2000px}
+.cbook{position:relative;width:min(520px,70vw);aspect-ratio:1/1.3;max-height:76vh;transform-style:preserve-3d;transform:translateX(calc(var(--c,0) * 0%))}
+.cbook .pg{position:absolute;inset:0;background:var(--paper) var(--tex);box-shadow:0 30px 60px -30px rgba(60,40,20,.55);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10%}
+.cbook .cov{position:absolute;inset:0;transform-origin:left center;transform:rotateY(calc((1 - var(--c,0)) * -160deg));transform-style:preserve-3d}
+.cbook .cov .f,.cbook .cov .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cbook .cov .f{background:#2a221b var(--tex);color:#efe4cf;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 8px 0 0 #1c1611}
+.cbook .cov .b{transform:rotateY(180deg);background:var(--paper) var(--tex)}
+.cbook .cov .f b{font:800 clamp(40px,5vw,64px)/1 var(--kr);letter-spacing:.2em}
+.cbook .cov .f span{font:400 13px/1 var(--latin);letter-spacing:.5em;margin-top:18px;color:#c9bba2}
+.cbook .cov .f i{width:46px;height:46px;background:var(--seal);font:700 14px/1.05 var(--kr);font-style:normal;display:grid;place-items:center;margin-top:30px;border-radius:3px}
+.cbook .pg h3{font:700 22px/1.6 var(--kr);margin:0}
+.cbook .pg p{font:400 13px/1 var(--latin);letter-spacing:.4em;color:var(--mute)}
+.close-s .cap{position:absolute;bottom:3.5vh;left:0;right:0;text-align:center;font:400 13px/1 var(--latin);letter-spacing:.4em;color:var(--mute);opacity:var(--c,0)}
+
+/* 9. 상품 목록 */
+.shop{padding:12vh 6vw 16vh;background:var(--paper) var(--tex)}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.filt button{height:38px;padding:0 18px;border:1px solid var(--line);font:400 13px/1 var(--latin);letter-spacing:.16em}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.plist{max-width:1200px;margin:44px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px}
+.pi{display:block}
+.pi .ph{aspect-ratio:1/1.15;background:#e7dcc6;position:relative;overflow:hidden}
+.pi .ph svg{width:100%;height:100%;transition:transform 1.2s}
+.pi:hover .ph svg{transform:scale(1.04)}
+.pi .ph .add{position:absolute;left:12px;right:12px;bottom:12px;height:44px;background:var(--ink);color:var(--paper);font:500 13px/44px var(--sans);text-align:center;transform:translateY(60px);transition:transform .4s}
+.pi:hover .add,.pi:focus-within .add{transform:none}
+.pi h4{margin:16px 0 2px;font:700 16px/1.4 var(--kr);letter-spacing:.04em}
+.pi small{font:400 12px/1 var(--latin);letter-spacing:.2em;color:var(--mute)}
+.pi .pr{margin-top:6px;font:500 15px/1 var(--sans)}
+footer{background:#1e1813;color:#a8997f;padding:60px 6vw;font:400 13px/1.9 var(--sans)}
+footer b{font:800 22px/1 var(--kr);letter-spacing:.2em;color:#efe4cf}
+.cart{position:fixed;right:24px;top:22px;z-index:57;height:42px;padding:0 18px;border:1px solid var(--ink);background:rgba(239,230,212,.8);backdrop-filter:blur(6px);font:500 12px/40px var(--latin);letter-spacing:.24em}
+
+@media (max-width:900px){
+  .sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}
+  .plist{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+  .pgrid{grid-template-columns:minmax(0,1fr)}
+  .spread{grid-template-columns:minmax(0,1fr)}
+  .spread .gut{display:none}
+  .story .vert{writing-mode:horizontal-tb;height:auto;margin:22px 0 30px;letter-spacing:.06em;line-height:1.9}
+}
+@media (max-width:640px){
+  .edge{display:none}
+  .rail{top:auto;bottom:auto;width:100%;height:56px;flex-direction:row;padding:0 18px;border-right:0;border-bottom:1px solid var(--line)}
+  .rail .lg{writing-mode:horizontal-tb;font-size:19px;letter-spacing:.24em}
+  .rail .hint{display:none}
+  .rail{justify-content:center}.rail .bars{position:absolute;left:18px}
+  .cart{z-index:60}
+  .phr .dots{display:none}
+  main{margin-left:0}
+  .cart{top:8px;right:12px;height:40px;padding:0 12px}
+  .phr .dots{right:14px}
+  .book{aspect-ratio:auto;height:78vh;width:90vw}
+  .book .base{grid-template-columns:1fr}
+  .book .base .half:first-child{display:none}
+  .book .leaf{width:100%}
+  .turn .six{gap:6px;margin-top:18px}
+  .turn .six span{font-size:13px}
+  .sc h3{font-size:18px;flex-direction:column;gap:4px}
+  .sc p{font-size:14px}
+  .sc .hj{font-size:17px}
+  .spec li{grid-template-columns:90px 1fr}
+  .ink .vol{left:20px;top:76px}
+  .ink .seal{width:52px;height:52px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .phr .l,.reveal,.sc{opacity:1;filter:none;transform:none}
+}
+</style>
+</head>
+<body class="lock">
+<div style="position:relative;z-index:2147483647;background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px">Portfolio concept by an independent web developer. Not an official website · 포트폴리오용 제안 시안이며 공식 사이트가 아닙니다. 내용은 예시입니다.</div>
+
+<!-- 인트로 -->
+<div class="intro" id="intro" role="presentation">
+  <div class="door l" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="none"><g fill="none" stroke="#6b4a2f" stroke-width="7"><rect x="10" y="10" width="380" height="780"/><path d="M10 120H390M10 240H390M10 360H390M10 480H390M10 600H390M10 700H390M105 10V790M200 10V790M295 10V790"/></g><g stroke="#4f3522" stroke-width="16" fill="none"><rect x="6" y="6" width="388" height="788"/></g><rect x="380" y="380" width="10" height="70" rx="5" fill="#3a2716"/></svg></div>
+  <div class="door r" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="none"><g fill="none" stroke="#6b4a2f" stroke-width="7"><rect x="10" y="10" width="380" height="780"/><path d="M10 120H390M10 240H390M10 360H390M10 480H390M10 600H390M10 700H390M105 10V790M200 10V790M295 10V790"/></g><g stroke="#4f3522" stroke-width="16" fill="none"><rect x="6" y="6" width="388" height="788"/></g><rect x="10" y="380" width="10" height="70" rx="5" fill="#3a2716"/></svg></div>
+  <div class="light"></div>
+  <div class="mark"><b>연향</b><span>YEONHYANG</span><i>然香</i></div>
+  <button class="skip" id="skip">SKIP</button>
+</div>
+
+<!-- 왼쪽 카테고리 -->
+<div class="edge" id="edge" aria-hidden="true"></div>
+<aside class="rail" aria-label="카테고리 열기">
+  <button class="bars" id="burger" aria-label="카테고리 열기" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+  <span class="lg">연향</span>
+  <span class="hint">MENU</span>
+</aside>
+<nav class="nav" id="nav" aria-label="카테고리">
+  <div class="top"><b>연향</b><button id="navx" aria-label="카테고리 닫기"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <ul>
+    <li><a href="#story"><span>BRAND</span><small>스토리, 철학</small></a></li>
+    <li><a href="#turn"><span>ARCHIVE</span><small>향에 대한 고찰</small></a></li>
+    <li><a href="#scents"><span>SCENT</span><small>첫 번째 이야기</small></a></li>
+    <li><a href="#shop"><span>SHOP</span><small>제품</small></a></li>
+    <li><a href="#shop"><span>BUSINESS</span><small>협업 및 대량주문 제안</small></a></li>
+    <li><a href="#shop"><span>COMMUNITY</span><small>공지사항, 리뷰, Q&amp;A</small></a></li>
+    <li><a href="#shop"><span>ACCOUNT</span><small>로그인, 회원가입</small></a></li>
+  </ul>
+  <div class="foot">SCENT OF KOREA,<br>IN YOUR SPACE</div>
+</nav>
+<div class="scrim" id="scrim"></div>
+<a class="cart" href="#shop">CART (0)</a>
+
+<main>
+<!-- 1 -->
+<section class="hero" id="top">
+  <div class="mark"><b>연향</b><span>YEONHYANG</span><i>然香</i></div>
+  <span class="down">SCROLL</span>
+</section>
+
+<!-- 2. 세 문구 -->
+<section class="scene phr" id="phr" data-scene>
+  <div class="pin">
+    <div class="lines">
+      <div class="l l1">SCENT OF KOREA, IN YOUR SPACE</div>
+      <div class="l l2">공간의 향을, 기억의 여운으로</div>
+      <div class="l l3"><em>연향</em>, 향의 여운을 잇다</div>
+    </div>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- 3. 산수묵화 -->
+<section class="scene ink" id="ink" data-scene>
+  <div class="pin">
+    <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="inkf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38"/><feGaussianBlur stdDeviation="1.2"/></filter>
+        <filter id="mist" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="34"/></filter>
+        <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b17" stop-opacity=".92"/><stop offset=".55" stop-color="#1e1b17" stop-opacity=".35"/><stop offset="1" stop-color="#1e1b17" stop-opacity="0"/></linearGradient>
+        <linearGradient id="mg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a352d" stop-opacity=".55"/><stop offset="1" stop-color="#3a352d" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g class="m" data-d=".2" filter="url(#inkf)"><path d="M-40 640 C120 420 220 380 300 300 C360 360 380 420 450 470 C520 360 600 330 640 420 C700 520 760 560 820 640Z" fill="url(#mg2)"/></g>
+      <g class="m" data-d=".5" filter="url(#inkf)"><path d="M820 700 C900 470 980 260 1080 180 C1130 260 1150 330 1210 360 C1270 300 1320 320 1380 420 C1440 520 1480 600 1500 700Z" fill="url(#mg)"/></g>
+      <g class="m" data-d=".8" filter="url(#inkf)"><path d="M-60 900 C80 640 170 560 260 500 C330 580 360 640 430 690 C480 650 520 660 560 720 C600 800 640 860 660 900Z" fill="url(#mg)"/></g>
+      <g class="m" data-d=".35" filter="url(#inkf)" opacity=".8"><path d="M520 620 C600 520 660 470 720 440 C770 500 800 520 840 560 C880 520 920 530 960 600 L980 660Z" fill="url(#mg2)"/></g>
+      <ellipse cx="720" cy="600" rx="700" ry="70" fill="#f6f0e4" filter="url(#mist)" opacity=".9"/>
+      
+      <g class="m" data-d=".9" fill="#1e1b17" opacity=".6"><path d="M960 250 q8 -6 16 0 q8 -6 16 0" stroke="#1e1b17" stroke-width="2" fill="none"/><path d="M1010 230 q6 -5 12 0 q6 -5 12 0" stroke="#1e1b17" stroke-width="1.6" fill="none"/></g>
+    </svg>
+    <span class="vol">VOL.<b>01</b>BRAND MAGAZINE</span>
+    <div class="cover"><small>THE FIRST CHAPTER</small><h2>然 香</h2><p>YEONHYANG MAGAZINE</p></div>
+    <span class="seal" aria-hidden="true">然<br>香</span>
+  </div>
+</section>
+
+<!-- 4. 브랜드 스토리 -->
+<section class="story" id="story">
+  <div class="spread">
+    <div class="reveal">
+      <span class="page-no">BRAND STORY · P.02</span>
+      <h2>한국의 냄새,<br>공간, 그리고 기억</h2>
+      <p class="vert">비 갠 한옥 마당의 흙냄새, 장지문 너머의 먹 향.</p>
+    </div>
+    <span class="gut" aria-hidden="true"></span>
+    <div class="txt reveal">
+      <span class="page-no">P.03</span>
+      <p style="margin-top:26px">연향은 한국의 냄새와 공간, 특징과 전통을 향과 오브제로 옮기는 브랜드입니다. 우리가 지나온 계절과 장소에는 저마다의 향이 있었고, 그 향은 오래도록 기억의 가장 깊은 곳에 머뭅니다.</p>
+      <p>우리는 그 기억을 다시 공간으로 데려옵니다. 소나무 숲의 서늘함, 처마 끝 빗물, 겨울 아랫목의 온기. 당신의 방 안에서 한국의 풍경이 천천히 피어오르도록.</p>
+      <figure><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="400" fill="#e3d6bd"/><path d="M0 230 L320 120 L640 230 L640 250 L0 250Z" fill="#2f2a24"/><path d="M40 222 Q320 150 600 222" stroke="#1e1b17" stroke-width="6" fill="none"/><g fill="#efe6d4" stroke="#5a3e28" stroke-width="4"><rect x="120" y="250" width="400" height="150"/></g><g stroke="#5a3e28" stroke-width="3" fill="none"><path d="M220 250V400M320 250V400M420 250V400M120 300H520M120 350H520"/></g><g fill="#fff6e2" opacity=".6"><rect x="124" y="254" width="92" height="42"/><rect x="324" y="304" width="92" height="42"/></g></svg></figure>
+      <figcaption>HANOK, AFTER THE RAIN · 사진 자리 (예시 일러스트)</figcaption>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 책장 넘김 -->
+<section class="scene turn" id="turn" data-scene>
+  <div class="pin">
+    <div class="book" id="book">
+      <div class="base">
+        <div class="half"><span class="page-no">ARCHIVE · P.04</span><h3>향에 대한 고찰</h3><p>향은 보이지 않지만<br>가장 오래 남는 풍경입니다.</p></div>
+        <div class="half"><span class="page-no">P.07</span><span class="big">06</span><h3>여섯 가지<br>시그니처 향</h3><div class="six"><span>송림</span><span>우후</span><span>매향</span><span>다원</span><span>묵향</span><span>온돌</span></div></div>
+      </div>
+      <div class="leaf" id="leaf">
+        <div class="face"><span class="page-no">CHAPTER 01 · P.05</span><h3>향의 여정,<br>그 첫 번째 이야기</h3><p>공간의 기억과 자연의 정취를 담은<br>여섯 가지 시그니처 향.</p></div>
+        <div class="face back"><span class="page-no">P.06</span><h3 style="font-size:clamp(20px,2.2vw,30px)">연향이 그려갈<br>수많은 향의<br>첫 장을 선보입니다</h3><p class="latin" style="font-size:13px;margin-top:26px">THE FIRST CHAPTER</p></div>
+        <div class="shade"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 여섯 향 -->
+<section class="scents" id="scents">
+  <div class="sec-head reveal">
+    <div><span class="page-no">SCENT · THE FIRST STORY</span><h2>여섯 가지 시그니처 향</h2></div>
+    <p>한국의 계절과 장소에서 길어 올린 여섯 장면입니다. <span class="sample">향 이름·노트 예시</span></p>
+  </div>
+  <div class="sgrid" id="sgrid"></div>
+</section>
+
+<!-- 7. 용기와 패키지 -->
+<section class="pack" id="pack">
+  <div class="sec-head reveal">
+    <div><span class="page-no" style="color:#a8997f">OBJECT · P.14</span><h2>향을 담는 그릇</h2></div>
+    <p>달항아리의 곡선을 닮은 유리병과 한지로 싼 상자. 매듭을 풀면 첫 향이 시작됩니다.</p>
+  </div>
+  <div class="pgrid">
+    <div class="stage reveal" aria-label="디퓨저 병과 한지 패키지 일러스트">
+      <svg viewBox="0 0 640 520" aria-hidden="true">
+        <ellipse cx="320" cy="440" rx="250" ry="22" fill="#000" opacity=".35"/>
+        <!-- 상자 -->
+        <g transform="translate(330 230)"><path d="M0 40 L150 0 L250 40 L100 80Z" fill="#efe4cf"/><path d="M0 40 L100 80 L100 210 L0 170Z" fill="#d9ccb2"/><path d="M100 80 L250 40 L250 170 L100 210Z" fill="#c8b99c"/><path d="M50 60 L200 20 M50 60 L50 190" stroke="#b0402a" stroke-width="5" fill="none"/><path d="M175 60 L175 190" stroke="#b0402a" stroke-width="5" opacity=".7"/><circle cx="50" cy="60" r="9" fill="#b0402a"/><path d="M50 60 q-20 18 -14 40 M50 60 q14 22 6 42" stroke="#b0402a" stroke-width="4" fill="none"/><rect x="130" y="110" width="80" height="40" fill="#2a221b" opacity=".75" transform="skewY(-15)"/></g>
+        <!-- 병 -->
+        <g transform="translate(110 120)"><path d="M70 0h60v40c0 10 6 16 16 22 44 26 64 70 64 120 0 82-60 140-110 140S-10 264-10 182c0-50 20-94 64-120 10-6 16-12 16-22z" fill="#d9cdb4" opacity=".22" stroke="#efe4cf" stroke-opacity=".5" stroke-width="2"/><path d="M-6 210c0 70 54 112 106 112s106-42 106-112z" fill="#c9a77a" opacity=".45"/><rect x="62" y="-14" width="76" height="20" rx="4" fill="#5a3e28"/>
+        <g stroke="#7a5639" stroke-width="3"><path d="M90 -14 L60 -170"/><path d="M100 -14 L100 -190"/><path d="M110 -14 L150 -160"/><path d="M95 -14 L30 -130"/><path d="M106 -14 L172 -120"/></g>
+        <rect x="40" y="170" width="120" height="58" fill="#efe4cf"/><text x="100" y="205" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-weight="800" font-size="22" fill="#1e1b17" letter-spacing="6">송림</text></g>
+      </svg>
+    </div>
+    <ul class="spec reveal">
+      <li><b>BOTTLE</b><span>달항아리 곡선의 유리 용기 · 200ml</span></li>
+      <li><b>REED</b><span>대나무 리드 스틱 6개, 향의 세기를 조절</span></li>
+      <li><b>BOX</b><span>한지로 싼 상자와 주홍 매듭 · 선물 포장</span></li>
+      <li><b>LABEL</b><span>향 이름을 붓글씨로 쓴 한지 라벨</span></li>
+      <li><b>NOTE</b><span>용기와 패키지 사진은 실제 제품 촬영본으로 교체합니다 <span class="sample">예시</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. 매거진 닫힘 -->
+<section class="scene close-s" id="close" data-scene>
+  <div class="pin">
+    <div class="cbook">
+      <div class="pg"><h3>향의 첫 장을<br>마칩니다</h3><p style="margin-top:20px">END OF CHAPTER 01</p></div>
+      <div class="cov"><div class="b"></div><div class="f"><b>然香</b><span>VOL.01</span><i>연<br>향</i></div></div>
+    </div>
+    <div class="cap">SHOP THE FIRST CHAPTER</div>
+  </div>
+</section>
+
+<!-- 9. 상품 -->
+<section class="shop" id="shop">
+  <div class="sec-head">
+    <div><span class="page-no">SHOP</span><h2>제품</h2></div>
+    <div class="filt" role="group" aria-label="제품 분류"><button aria-pressed="true" data-f="all">ALL</button><button aria-pressed="false" data-f="d">DIFFUSER</button><button aria-pressed="false" data-f="p">PERFUME</button><button aria-pressed="false" data-f="g">GIFT SET</button></div>
+  </div>
+  <div class="plist" id="plist"></div>
+</section>
+</main>
+
+<footer>
+  <b>연향</b><br><br>상호 연향 · 대표 000 · 사업자등록번호 000-00-00000 <span class="sample">예시</span><br>BUSINESS 협업 및 대량주문 문의 · COMMUNITY 공지사항, 리뷰, Q&amp;A<br>시안 · 실제 정보로 교체 예정
+</footer>
+
+<script>
+/* ===== 여섯 향 (이름과 노트는 예시) ===== */
+const S=[
+ {k:"pine",n:"송림",h:"松林",e:"PINE FOREST",d:"새벽 소나무 숲을 지날 때의 서늘하고 맑은 숨.",nt:"PINE · CYPRESS · MOSS",bg:"#dfe0cf"},
+ {k:"rain",n:"우후",h:"雨後",e:"AFTER THE RAIN",d:"비 갠 한옥 마당, 젖은 흙과 기와에서 피어오르는 냄새.",nt:"PETRICHOR · CEDAR · VETIVER",bg:"#d9d8d0"},
+ {k:"plum",n:"매향",h:"梅香",e:"PLUM BLOSSOM",d:"늦겨울 담장 너머로 번지는 매화의 첫 향기.",nt:"PLUM · WHITE MUSK · TEA",bg:"#ecdcd3"},
+ {k:"tea",n:"다원",h:"茶園",e:"TEA FIELD",d:"초여름 차밭의 푸른 잎, 덖은 찻잎의 고소함.",nt:"GREEN TEA · FIG LEAF · RICE",bg:"#dde3cc"},
+ {k:"ink",n:"묵향",h:"墨香",e:"INK & PAPER",d:"선비의 서재, 먹을 가는 소리와 한지의 마른 향.",nt:"INK · PAPER · SANDALWOOD",bg:"#e2dccd"},
+ {k:"ondol",n:"온돌",h:"溫突",e:"WARM FLOOR",d:"겨울 아랫목, 장작불과 누룽지의 따뜻한 기억.",nt:"WOOD SMOKE · AMBER · GRAIN",bg:"#e6d3bd"},
+];
+const ART={
+ pine:`<path d="M0 520 C80 420 160 400 240 440 C300 380 360 380 400 420 V500 H0Z" fill="#1e1b17" opacity=".25"/><g stroke="#1e1b17" stroke-linecap="round"><path d="M150 500 C140 380 170 260 140 120" stroke-width="10" fill="none"/><path d="M270 500 C280 400 250 300 280 180" stroke-width="7" fill="none"/></g><g fill="#2b3a2a" opacity=".85"><ellipse cx="120" cy="150" rx="70" ry="18"/><ellipse cx="170" cy="210" rx="80" ry="20"/><ellipse cx="110" cy="270" rx="60" ry="16"/><ellipse cx="290" cy="200" rx="60" ry="15"/><ellipse cx="260" cy="250" rx="55" ry="14"/></g><ellipse cx="200" cy="420" rx="260" ry="40" fill="#f6f0e4" opacity=".7" filter="url(#mistS)"/>`,
+ rain:`<path d="M20 240 L200 150 L380 240 L380 256 L20 256Z" fill="#2f2a24"/><path d="M40 236 Q200 176 360 236" stroke="#1e1b17" stroke-width="5" fill="none"/><rect x="70" y="256" width="260" height="140" fill="#cfc6b3"/><g stroke="#5a3e28" stroke-width="3"><path d="M135 256V396M200 256V396M265 256V396M70 300H330M70 350H330"/></g><g stroke="#4a443b" stroke-width="1.5" opacity=".5"><path d="M40 40l-10 40M100 20l-10 40M170 50l-10 40M240 30l-10 40M310 60l-10 40M360 20l-10 40M60 120l-10 40M290 130l-10 40"/></g><ellipse cx="200" cy="450" rx="160" ry="16" fill="#8d9aa0" opacity=".4"/>`,
+ plum:`<path d="M30 500 C80 400 120 330 210 280 C260 250 300 190 330 120" stroke="#1e1b17" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M210 280 C250 300 300 300 350 330 M150 350 C120 300 80 280 40 270" stroke="#1e1b17" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#c2594a" opacity=".85"><circle cx="330" cy="130" r="10"/><circle cx="300" cy="190" r="12"/><circle cx="260" cy="250" r="9"/><circle cx="350" cy="330" r="11"/><circle cx="60" cy="272" r="9"/><circle cx="110" cy="300" r="11"/><circle cx="280" cy="305" r="8"/></g><g fill="#f6eee0"><circle cx="300" cy="190" r="3"/><circle cx="350" cy="330" r="3"/><circle cx="110" cy="300" r="3"/></g>`,
+ tea:`<g fill="#3e5a36" opacity=".85"><path d="M-20 330 Q200 270 420 330 V360 Q200 300 -20 360Z"/><path d="M-20 390 Q200 330 420 390 V420 Q200 360 -20 420Z" opacity=".8"/><path d="M-20 450 Q200 390 420 450 V480 Q200 420 -20 480Z" opacity=".65"/></g><path d="M0 250 C100 180 200 190 260 220 C320 180 380 190 420 220 V260 H0Z" fill="#1e1b17" opacity=".2"/><circle cx="300" cy="110" r="40" fill="#f6f0e4" opacity=".8"/>`,
+ ink:`<rect x="60" y="300" width="280" height="40" fill="#5a3e28"/><rect x="90" y="250" width="150" height="50" rx="6" fill="#1e1b17"/><ellipse cx="165" cy="262" rx="50" ry="10" fill="#3a352d"/><rect x="260" y="200" width="22" height="100" fill="#1e1b17" transform="rotate(12 270 250)"/><path d="M120 120 C160 60 240 60 280 120" stroke="#1e1b17" stroke-width="14" fill="none" stroke-linecap="round" opacity=".85"/><path d="M180 90 C190 140 170 180 200 220" stroke="#1e1b17" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/><rect x="70" y="350" width="260" height="120" fill="#f3ead8" stroke="#cbbd9f"/>`,
+ ondol:`<rect x="0" y="330" width="400" height="170" fill="#b98c5e"/><g stroke="#8a6440" stroke-width="2" opacity=".6"><path d="M0 380H400M0 430H400M0 480H400M100 330V500M220 330V500M330 330V500"/></g><path d="M170 330 C150 280 190 260 180 220 C210 250 230 280 220 330Z" fill="#c2594a" opacity=".8"/><path d="M185 330 C178 300 200 290 196 268 C210 290 215 310 210 330Z" fill="#f0b26a"/><g stroke="#1e1b17" stroke-width="3" opacity=".35" fill="none"><path d="M200 200 C180 160 220 140 200 100 C185 70 210 50 200 20"/></g>`,
+};
+const sv=(k,bg)=>`<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="mistS" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="18"/></filter></defs><rect width="400" height="500" fill="${bg}"/>${ART[k]}</svg>`;
+document.getElementById("sgrid").innerHTML=S.map((s,i)=>`<article class="sc"><div class="art">${sv(s.k,s.bg)}<span class="no">0${i+1}</span><span class="hj">${s.h}</span></div><h3>${s.n}<small>${s.e}</small></h3><p>${s.d}</p><div class="notes">${s.nt}</div></article>`).join("");
+
+/* 상품 (가격 예시) */
+const P=[];S.forEach((s,i)=>{P.push({f:"d",n:`${s.n} 디퓨저`,e:"DIFFUSER 200ML",p:48000,s});if(i<4)P.push({f:"p",n:`${s.n} 오 드 퍼퓸`,e:"EAU DE PARFUM 50ML",p:89000,s})});P.push({f:"g",n:"첫 번째 이야기 세트",e:"6 SCENTS DISCOVERY SET",p:62000,s:S[4]},{f:"g",n:"한지 선물 세트",e:"DIFFUSER + REED GIFT",p:68000,s:S[2]});
+const bottle=(s,type)=>`<svg viewBox="0 0 300 345" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="345" fill="${s.bg}"/><ellipse cx="150" cy="300" rx="90" ry="10" fill="#000" opacity=".12"/>${type==="p"?`<rect x="105" y="110" width="90" height="190" rx="10" fill="#f3ecdf" opacity=".8" stroke="#bcae92"/><rect x="128" y="80" width="44" height="34" rx="4" fill="#5a3e28"/><rect x="118" y="170" width="64" height="60" fill="#efe4cf" stroke="#cbbd9f"/><text x="150" y="207" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-weight="800" font-size="16" fill="#1e1b17">${s.n}</text>`:type==="g"?`<path d="M60 150 L150 120 L240 150 L150 180Z" fill="#efe4cf"/><path d="M60 150 L150 180 L150 290 L60 260Z" fill="#d9ccb2"/><path d="M150 180 L240 150 L240 260 L150 290Z" fill="#c8b99c"/><path d="M105 165 L195 135 M105 165 V275" stroke="#b0402a" stroke-width="4" fill="none"/><circle cx="105" cy="165" r="7" fill="#b0402a"/>`:`<path d="M130 120h40v20c0 6 4 10 10 14 28 16 40 44 40 76 0 50-36 72-70 72s-70-22-70-72c0-32 12-60 40-76 6-4 10-8 10-14z" fill="#f3ecdf" opacity=".55" stroke="#bcae92"/><path d="M82 236c0 40 32 56 68 56s68-16 68-56z" fill="#c9a77a" opacity=".5"/><rect x="124" y="110" width="52" height="14" rx="3" fill="#5a3e28"/><g stroke="#7a5639" stroke-width="2.5"><path d="M140 110 L118 20M150 110 L150 10M160 110 L186 26"/></g><rect x="112" y="196" width="76" height="40" fill="#efe4cf"/><text x="150" y="222" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-weight="800" font-size="16" fill="#1e1b17">${s.n}</text>`}</svg>`;
+function drawShop(f){document.getElementById("plist").innerHTML=P.filter(p=>f==="all"||p.f===f).map(p=>`<a class="pi" href="#shop"><div class="ph">${bottle(p.s,p.f)}<span class="add">장바구니 담기</span></div><h4>${p.n}</h4><small>${p.e}</small><div class="pr">${p.p.toLocaleString()}원 <span class="sample">예시</span></div></a>`).join("")}
+document.querySelector(".filt").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".filt button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawShop(b.dataset.f)};
+drawShop("all");
+
+/* ===== 인트로 ===== */
+const intro=document.getElementById("intro");
+function endIntro(fast){intro.classList.add("open");setTimeout(()=>{intro.classList.add("out");document.body.classList.remove("lock")},fast?0:5000);setTimeout(()=>intro.remove(),fast?50:6300)}
+document.getElementById("skip").onclick=()=>endIntro(true);
+
+/* ===== 카테고리: 왼쪽 가장자리에 커서를 대면 열림 ===== */
+const nav=document.getElementById("nav"),scrim=document.getElementById("scrim"),burger=document.getElementById("burger");
+let closeT;
+function openNav(){clearTimeout(closeT);nav.classList.add("open");scrim.classList.add("on");burger.setAttribute("aria-expanded","true")}
+function closeNav(){nav.classList.remove("open");scrim.classList.remove("on");burger.setAttribute("aria-expanded","false")}
+document.getElementById("edge").addEventListener("mouseenter",openNav);
+document.querySelector(".rail").addEventListener("mouseenter",e=>{if(matchMedia("(hover:hover)").matches)openNav()});
+nav.addEventListener("mouseleave",()=>{if(matchMedia("(hover:hover)").matches)closeT=setTimeout(closeNav,250)});
+nav.addEventListener("mouseenter",()=>clearTimeout(closeT));
+burger.onclick=()=>nav.classList.contains("open")?closeNav():openNav();
+document.getElementById("navx").onclick=closeNav;scrim.onclick=closeNav;
+nav.addEventListener("click",e=>{if(e.target.closest("a"))closeNav()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeNav()});
+
+/* ===== 스크롤 장면 ===== */
+const scenes=[...document.querySelectorAll("[data-scene]")];
+const lines=document.querySelectorAll(".phr .l"),dots=document.querySelectorAll(".phr .dots span");
+const mts=document.querySelectorAll(".ink .m"),leaf=document.getElementById("leaf"),closeS=document.getElementById("close");
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function prog(el){const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+function frame(){
+  const p1=prog(scenes[0]);const n=p1<.12?0:p1<.42?1:p1<.72?2:3;
+  lines.forEach((l,i)=>l.classList.toggle("on",i<n));dots.forEach((d,i)=>d.classList.toggle("on",i<n));
+  const p2=prog(scenes[1]);
+  mts.forEach(m=>{const d=+m.dataset.d,t=cl((p2*1.6)-d*.5);m.style.opacity=t;m.style.transform=`translateY(${(1-t)*60}px) scale(${.92+t*.08})`});
+  const p3=prog(scenes[2]);leaf.parentNode.style.setProperty("--t",cl((p3-.15)/.7).toFixed(3));
+  const p4=prog(closeS);closeS.style.setProperty("--c",cl(p4/.8).toFixed(3));
+}
+let ticking=false;addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false})}},{passive:true});addEventListener("resize",frame);frame();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".reveal,.sgrid").forEach(el=>io.observe(el));
+
+/* 해시: #intro(문 열리는 중), #skip, #s-phr, #s-ink, #s-turn, #s-close, #menu 등 (시안 캡처용) */
+const h=location.hash.slice(1);
+if(h==="intro"){setTimeout(()=>intro.classList.add("open"),100)}
+else if(h){endIntro(true);document.documentElement.style.scrollBehavior="auto";
+  const at={"s-phr":["phr",.9],"s-ink":["ink",.75],"s-turn-mid":["turn",.42],"s-turn":["turn",.95],"s-close":["close",.95]}[h];
+  setTimeout(()=>{if(at){const el=document.getElementById(at[0]);scrollTo(0,el.offsetTop+(el.offsetHeight-innerHeight)*at[1])}else if(document.getElementById(h))scrollTo(0,document.getElementById(h).offsetTop);if(h==="menu")openNav();frame()},80)}
+else setTimeout(endIntro,500);
+</script>
+</body>
+</html>

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>모든행사스튜디오 · 기업행사 사진·영상 촬영 (시안)</title>
+<meta name="description" content="컨퍼런스, 사내행사, 시상식, 런칭쇼. 기업행사 촬영 전문 프로덕션 모든행사스튜디오.">
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<style>
+:root{
+  --bk:#0b0b0c;--bk2:#141416;--bk3:#1d1d20;--ln:#2a2a2e;--tx:#f4f2ee;--sub:#a3a09a;--mute:#6f6c67;
+  --amb:#ffb238;--amb-d:#f29a0e;--red:#ff4d3d;
+  --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;--wrap:1260px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bk);color:var(--tx);font:400 16px/1.65 var(--sans);letter-spacing:-.012em;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--amb);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+section{padding:120px 0;scroll-margin-top:70px}
+.kicker{font:700 12.5px/1 var(--sans);letter-spacing:.24em;color:var(--amb)}
+.h2{font:800 clamp(30px,3.8vw,50px)/1.22 var(--sans);letter-spacing:-.04em;margin:16px 0 0}
+.lead{color:var(--sub);margin:16px 0 0;max-width:600px;font-size:17px}
+.ex{display:inline-block;font:700 11px/1 var(--sans);color:#ffcf85;background:rgba(255,178,56,.14);padding:4px 7px;border-radius:4px;vertical-align:middle;letter-spacing:0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;transition:background .2s,border-color .2s,transform .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--amb);color:#1a1205}
+.btn.pri:hover{background:var(--amb-d)}
+.btn.line{border:1px solid #3a3a3f}
+.btn.line:hover{border-color:var(--tx)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* 상단 */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--ln)}
+.top .wrap{display:flex;align-items:center;height:72px;gap:44px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px/1 var(--sans);letter-spacing:-.02em}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(255,77,61,.2);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.logo small{font:700 10.5px/1 var(--sans);letter-spacing:.2em;color:var(--mute);margin-left:4px}
+.nav{display:flex;gap:34px;font-weight:600;font-size:15px;color:var(--sub)}
+.nav a:hover,.nav a.on{color:var(--tx)}
+.top .btn{margin-left:auto;height:44px;padding:0 20px;font-size:14.5px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;align-items:center;justify-content:center;margin-left:auto}
+.menu-btn svg{width:24px;height:24px}
+.drawer{position:fixed;inset:72px 0 0;z-index:49;background:var(--bk);padding:20px 28px;display:none;flex-direction:column}
+.drawer.open{display:flex}
+.drawer a{font:800 28px/1 var(--sans);padding:20px 0;border-bottom:1px solid var(--ln);letter-spacing:-.03em}
+.drawer .btn{margin-top:26px}
+
+/* 히어로 */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 70px;overflow:hidden}
+.hero .scene{position:absolute;inset:0;opacity:.8}
+.hero .scene svg{width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,.05) 30%,rgba(11,11,12,.7) 60%,var(--bk) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.rec{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--sans);letter-spacing:.18em;color:#fff;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.18);padding:9px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+.rec span{font-variant-numeric:tabular-nums;color:#ddd;letter-spacing:.08em}
+.hero h1{font:800 clamp(40px,6.6vw,92px)/1.08 var(--sans);letter-spacing:-.055em;margin:22px 0 0}
+.hero h1 em{font-style:normal;color:var(--amb)}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:28px;flex-wrap:wrap}
+.hero p{color:#cfccc6;font-size:18px;margin:0;max-width:520px}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:12px;font-weight:700}
+.play i{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;transition:background .2s}
+.play:hover i{background:rgba(255,255,255,.12)}
+.play svg{width:18px;height:18px;margin-left:3px}
+.clients{border-block:1px solid var(--ln);padding:26px 0;overflow:hidden}
+.marq{display:flex;gap:64px;width:max-content;animation:marq 34s linear infinite;color:#5d5a55;font:800 20px/1 var(--sans);letter-spacing:.06em;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* 숫자 */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:20px;overflow:hidden;margin-top:56px}
+.nums div{background:var(--bk);padding:30px 26px}
+.nums b{font:800 44px/1 var(--sans);letter-spacing:-.04em;display:block}
+.nums b small{font-size:22px;color:var(--amb);margin-left:2px}
+.nums span{color:var(--sub);font-size:14.5px;display:block;margin-top:10px}
+.about .grid2{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.about .lead{max-width:none}
+
+/* 서비스 */
+.svc{background:var(--bk2)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:50px}
+.sv{background:var(--bk);border:1px solid var(--ln);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.sv .im{aspect-ratio:16/9;position:relative;overflow:hidden}
+.sv .im svg{width:100%;height:100%;display:block;transition:transform .6s}
+.sv:hover .im svg{transform:scale(1.04)}
+.sv .bd{padding:28px 30px 30px}
+.sv h3{margin:0;font-size:26px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
+.sv h3 small{font:700 12px/1 var(--sans);letter-spacing:.2em;color:var(--amb)}
+.sv p{color:var(--sub);margin:10px 0 0}
+.sv ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:15px}
+.sv li{display:flex;gap:8px;align-items:flex-start}
+.sv li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amb);margin-top:9px;flex:none}
+.sv .from{margin-top:22px;padding-top:18px;border-top:1px solid var(--ln);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sv .from b{font-size:20px}
+.sv .from span{color:var(--mute);font-size:13.5px}
+
+/* 포트폴리오 */
+.pf .sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);font-weight:600;font-size:14.5px;color:var(--sub);transition:all .15s}
+.filters button[aria-pressed=true]{background:var(--tx);color:var(--bk);border-color:var(--tx)}
+.filters button span{opacity:.6;margin-left:4px;font-size:12.5px}
+.mas{columns:3;column-gap:16px;margin-top:36px}
+.it{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;display:block;width:100%;text-align:left;animation:fadeIn .45s both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}}
+.it svg{display:block;width:100%;height:auto;transition:transform .5s}
+.it:hover svg{transform:scale(1.035)}
+.it .cap{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.it .cap b{display:block;font-size:16px;line-height:1.3}
+.it .cap span{font-size:12.5px;color:#cfccc6}
+.it .tag{position:absolute;left:14px;top:14px;font:700 11.5px/1 var(--sans);background:rgba(0,0,0,.5);backdrop-filter:blur(6px);padding:6px 9px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.it .tag i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.it .tag.p i{background:var(--amb)}
+
+/* 라이트박스 */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(5,5,6,.95);display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;gap:14px}
+.lb .bar b{font-size:17px}
+.lb .bar span{color:var(--sub);font-size:14px;margin-left:10px}
+.lb .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;flex:none}
+.lb .x svg{width:20px;height:20px}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:0 80px;min-height:0;position:relative}
+.lb .stage svg{max-width:100%;max-height:100%;width:auto;height:100%;border-radius:12px}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;background:rgba(0,0,0,.4)}
+.lb .nv svg{width:22px;height:22px}
+.lb .pv{left:16px}.lb .nx{right:16px}
+.lb .cnt{text-align:center;padding:16px;color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}
+
+/* 진행 */
+.proc{background:var(--bk2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.st{border-top:2px solid var(--ln);padding-top:22px;position:relative}
+.st::before{content:"";position:absolute;top:-2px;left:0;width:40px;height:2px;background:var(--amb)}
+.st em{font-style:normal;font:800 14px/1 var(--sans);color:var(--amb);letter-spacing:.1em}
+.st b{display:block;font-size:20px;margin-top:12px;letter-spacing:-.02em}
+.st p{color:var(--sub);font-size:15px;margin:8px 0 0}
+
+/* 문의 */
+.ask .grid2{display:grid;grid-template-columns:1fr 400px;gap:28px;margin-top:50px;align-items:start}
+.form{background:var(--bk2);border:1px solid var(--ln);border-radius:22px;padding:34px}
+.fs+.fs{margin-top:30px;padding-top:28px;border-top:1px solid var(--ln)}
+.fs h3{margin:0 0 14px;font-size:17px;display:flex;gap:10px;align-items:center}
+.fs h3 span{width:24px;height:24px;border-radius:50%;background:var(--amb);color:#1a1205;font-size:12px;display:grid;place-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);font-weight:600;font-size:14.5px;color:var(--sub);transition:all .15s;background:var(--bk)}
+.pills button[aria-pressed=true]{border-color:var(--amb);color:var(--amb);background:rgba(255,178,56,.08)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fld label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;height:50px;border:1px solid var(--ln);border-radius:12px;padding:0 14px;background:var(--bk);font-size:15.5px;color-scheme:dark}
+.fld textarea{height:96px;padding:12px 14px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--amb)}
+.fld.bad input,.fld.bad select{border-color:var(--red)}
+.err{display:none;color:#ff7a6d;font-size:12.5px;margin-top:5px}
+.fld.bad .err,.grp.bad .err{display:block}
+.range{display:flex;align-items:center;gap:14px}
+.range input{flex:1;accent-color:var(--amb);height:auto;padding:0;border:0;background:none}
+.range output{min-width:74px;text-align:right;font-weight:800;font-size:17px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--bk);transition:border-color .15s}
+.opt:hover{border-color:#4a4a50}
+.opt input{width:19px;height:19px;accent-color:var(--amb);flex:none}
+.opt b{font-size:14.5px;display:block}
+.opt small{color:var(--mute);font-size:12.5px}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--sub);cursor:pointer}
+.agree input{width:19px;height:19px;accent-color:var(--amb);margin-top:2px;flex:none}
+.form .btn{width:100%;margin-top:22px}
+.side{position:sticky;top:96px;display:grid;gap:16px}
+.est{background:linear-gradient(160deg,#21180a,#141416 60%);border:1px solid #3d2f16;border-radius:22px;padding:28px}
+.est .t{color:#e2c48f;font-size:14px;display:flex;justify-content:space-between}
+.est .p{font:800 40px/1.1 var(--sans);letter-spacing:-.04em;margin-top:10px;font-variant-numeric:tabular-nums}
+.est .p small{font-size:18px;color:var(--sub);margin-left:3px}
+.est ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14px;color:#cfccc6}
+.est li{display:flex;justify-content:space-between;gap:10px}
+.est li b{color:var(--tx);font-weight:700;white-space:nowrap}
+.est .n{font-size:12px;color:var(--mute);margin:14px 0 0;line-height:1.5}
+.sms{background:var(--bk2);border:1px solid var(--ln);border-radius:22px;padding:22px}
+.sms h4{margin:0 0 12px;font-size:14px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.sms h4 i{width:8px;height:8px;border-radius:50%;background:#34c759}
+.bub{background:#2c2c30;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#eee;white-space:pre-line}
+.bub+.bub{margin-top:8px}
+.bub.me{background:#0a84ff;border-radius:18px 18px 4px 18px;margin-left:30px;color:#fff}
+.sms small{display:block;color:var(--mute);font-size:12px;margin-top:10px}
+.okp{display:none;text-align:center;padding:30px 10px}
+.okp.show{display:block;animation:fadeIn .5s both}
+.okp:focus{outline:0}
+.okp .ok{width:72px;height:72px;border-radius:50%;background:rgba(255,178,56,.14);color:var(--amb);display:grid;place-items:center;margin:0 auto}
+.okp .ok svg{width:34px;height:34px}
+.okp h3{font-size:26px;margin:18px 0 8px;letter-spacing:-.03em}
+.okp p{color:var(--sub);margin:0}
+.okp .no{display:inline-block;margin-top:16px;border:1px solid var(--ln);border-radius:999px;padding:9px 16px;font-weight:800;letter-spacing:.04em}
+
+footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mute);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{margin:10px 0 0;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--tx);color:var(--bk);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:all .25s;z-index:80;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+.dock{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .ask .grid2{grid-template-columns:1fr}
+  .side{position:static;grid-template-columns:1fr 1fr}
+  .mas{columns:2}
+  .steps{grid-template-columns:1fr 1fr;gap:30px 16px}
+}
+@media (max-width:860px){
+  .nav,.top .btn{display:none}
+  .menu-btn{display:flex}
+  .about .grid2,.sgrid{grid-template-columns:1fr;gap:20px}
+  .nums{grid-template-columns:1fr 1fr}
+  section{padding:84px 0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:64px}
+  .drawer{inset:64px 0 0}
+  .hero{padding-bottom:110px}
+  .hero h1{font-size:44px}
+  .hero p{font-size:16px}
+  .hero .acts{width:100%}
+  .hero .acts .btn{flex:1}
+  .nums b{font-size:34px}
+  .nums div{padding:22px 18px}
+  .sv .bd{padding:22px}
+  .sv h3{font-size:22px}
+  .sv ul{grid-template-columns:1fr}
+  .mas{columns:1}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none}
+  .form{padding:22px 18px}
+  .grid3,.opts{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .lb .stage{padding:0 10px}
+  .lb .nv{position:fixed;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));transform:none}
+  .lb .cnt{padding:30px 16px 34px}
+  .lb .stage svg{height:auto;width:100%}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-top:1px solid var(--ln)}
+  .dock .btn{flex:1;height:50px;font-size:15px}
+  footer{padding-bottom:110px}
+  .toast{bottom:90px}
+}
+</style>
+</head>
+<body>
+<div style="position:relative;z-index:2147483647;background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px">Portfolio concept by an independent web developer. Not an official website · 포트폴리오용 제안 시안이며 공식 사이트가 아닙니다. 내용은 예시입니다.</div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="모든행사스튜디오 처음으로"><i></i>모든행사스튜디오<small>EVENT FILM</small></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="#about">회사 소개</a><a href="#service">서비스</a><a href="#portfolio">포트폴리오</a><a href="#process">진행 방식</a></nav>
+    <a href="#ask" class="btn pri">촬영 문의하기</a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="모바일 메뉴"><a href="#about">회사 소개</a><a href="#service">서비스</a><a href="#portfolio">포트폴리오</a><a href="#process">진행 방식</a><a href="#ask" class="btn pri">촬영 문의하기</a></nav>
+
+<main>
+<section class="hero">
+  <div class="scene" id="heroScene" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="rec"><i></i>REC <span id="tc">00:00:00:00</span></span>
+    <h1>그날의 무대를<br>회사의 <em>자산</em>으로</h1>
+    <div class="row">
+      <p>컨퍼런스, 사내행사, 시상식, 런칭쇼. 기업행사만 찍어 온 팀이 사진과 영상으로 행사의 의미를 남깁니다.</p>
+      <div class="acts"><a href="#ask" class="btn pri">촬영 견적 받기</a><button class="btn line play" id="playBtn" style="padding-left:8px"><i style="width:40px;height:40px;border:0;background:rgba(255,255,255,.1)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></i>쇼릴 보기</button></div>
+    </div>
+  </div>
+</section>
+<div class="clients" aria-label="촬영한 행사 예시"><div class="marq" id="marq"></div></div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="grid2">
+      <div><p class="kicker">ABOUT</p><h2 class="h2 rv">행사는 하루지만<br>기록은 오래 일합니다</h2></div>
+      <p class="lead rv">행사 당일의 열기를 보도자료, 사내 공유, 다음 해 홍보까지 쓸 수 있는 결과물로 만듭니다. 연사 클로즈업과 현장 스케치, 인터뷰까지 한 팀이 함께 움직여 동선이 꼬이지 않습니다.</p>
+    </div>
+    <div class="nums rv">
+      <div><b>1,200<small>+</small></b><span>누적 기업행사 촬영 <span class="ex">예시</span></span></div>
+      <div><b>24<small>h</small></b><span>당일 하이라이트 사진 전송</span></div>
+      <div><b>7<small>일</small></b><span>하이라이트 영상 납품 <span class="ex">예시</span></span></div>
+      <div><b>4<small>K</small></b><span>멀티캠 촬영 기본</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="service">
+  <div class="wrap">
+    <p class="kicker">SERVICE</p>
+    <h2 class="h2">사진과 영상, 따로 또 같이</h2>
+    <p class="lead">한 팀에 맡기면 동선과 구도가 겹치지 않고, 사진과 영상의 색감도 하나로 맞춰집니다.</p>
+    <div class="sgrid">
+      <article class="sv rv"><div class="im" id="svP"></div><div class="bd"><h3>사진 촬영<small>PHOTO</small></h3><p>연사, 청중, 네트워킹, 부스까지 행사의 모든 장면을 놓치지 않습니다.</p><ul><li>행사 스케치 · 연사 클로즈업</li><li>단체 사진 · VIP 의전</li><li>당일 셀렉 사진 실시간 전송</li><li>보정본 3일 내 납품</li></ul><div class="from"><b>40만 원부터</b><span>4시간 · 작가 1인 <span class="ex">예시</span></span></div></div></article>
+      <article class="sv rv"><div class="im" id="svV"></div><div class="bd"><h3>영상 촬영<small>FILM</small></h3><p>현장 스케치부터 연사 풀영상, 인터뷰를 담은 하이라이트까지.</p><ul><li>2~3분 하이라이트 영상</li><li>세션별 풀영상 (멀티캠)</li><li>참석자 인터뷰 · 드론</li><li>SNS용 세로 숏폼</li></ul><div class="from"><b>120만 원부터</b><span>4시간 · 카메라 2대 <span class="ex">예시</span></span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="pf" id="portfolio">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="kicker">PORTFOLIO</p><h2 class="h2">최근 촬영한 행사</h2></div>
+      <div class="filters" id="filters" role="group" aria-label="행사 유형"></div>
+    </div>
+    <div class="mas" id="mas"></div>
+    <p class="lead" style="font-size:13.5px;margin-top:10px">행사명과 이미지는 예시입니다. 실제 촬영본으로 교체하며, 관리자 화면에서 사진을 올리면 갤러리에 바로 추가됩니다.</p>
+  </div>
+</section>
+
+<section class="proc" id="process">
+  <div class="wrap">
+    <p class="kicker">PROCESS</p>
+    <h2 class="h2">문의부터 납품까지</h2>
+    <div class="steps">
+      <div class="st rv"><em>01</em><b>문의 · 견적</b><p>행사 정보를 남기면 자동 문자로 접수를 알리고, 1영업일 안에 견적을 보내 드립니다.</p></div>
+      <div class="st rv"><em>02</em><b>사전 미팅</b><p>큐시트와 장소 동선을 보고 촬영 포인트와 인원을 정합니다.</p></div>
+      <div class="st rv"><em>03</em><b>행사 당일 촬영</b><p>리허설부터 함께하고, 셀렉 사진은 행사 중에 바로 전송합니다.</p></div>
+      <div class="st rv"><em>04</em><b>편집 · 납품</b><p>보정 사진 3일, 하이라이트 영상 7일. 수정 2회까지 포함입니다. <span class="ex">예시</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="wrap">
+    <p class="kicker">CONTACT</p>
+    <h2 class="h2">행사 정보만 알려 주세요</h2>
+    <p class="lead">고르는 대로 예상 견적이 바로 바뀝니다. 접수되면 담당자와 신청자에게 문자가 자동으로 갑니다.</p>
+    <div class="grid2">
+      <div class="form">
+        <form id="aform" novalidate>
+          <div class="fs"><h3><span>1</span>어떤 행사인가요?</h3>
+            <div class="grp" id="gType"><div class="pills" id="pType"></div><p class="err">행사 유형을 골라 주세요.</p></div>
+          </div>
+          <div class="fs"><h3><span>2</span>무엇을 찍을까요?</h3>
+            <div class="pills" id="pKind"><button type="button" data-k="photo" aria-pressed="false">사진</button><button type="button" data-k="video" aria-pressed="false">영상</button><button type="button" data-k="both" aria-pressed="true">사진 + 영상</button></div>
+            <div class="fld" style="margin-top:18px"><label for="hrs">촬영 시간</label><div class="range"><input type="range" id="hrs" min="2" max="12" step="1" value="4"><output id="hrsO">4시간</output></div></div>
+            <div class="opts" style="margin-top:16px">
+              <label class="opt"><input type="checkbox" id="oLive"><div><b>당일 사진 실시간 전송</b><small>행사 중 셀렉본 공유</small></div></label>
+              <label class="opt"><input type="checkbox" id="oFull"><div><b>세션 풀영상</b><small>멀티캠 편집</small></div></label>
+              <label class="opt"><input type="checkbox" id="oItv"><div><b>참석자 인터뷰</b><small>3~5명</small></div></label>
+              <label class="opt"><input type="checkbox" id="oShort"><div><b>SNS 숏폼 3편</b><small>세로 30초</small></div></label>
+            </div>
+          </div>
+          <div class="fs"><h3><span>3</span>언제, 어디서?</h3>
+            <div class="grid3">
+              <div class="fld"><label for="fDate">행사 날짜</label><input type="date" id="fDate"><p class="err">날짜를 골라 주세요.</p></div>
+              <div class="fld"><label for="fPlace">장소</label><input id="fPlace" placeholder="예: 코엑스 그랜드볼룸"><p class="err">장소를 적어 주세요.</p></div>
+              <div class="fld"><label for="fPeople">참석 인원</label><select id="fPeople"><option value="">선택</option><option>50명 이하</option><option>50~200명</option><option>200~500명</option><option>500명 이상</option></select><p class="err">인원을 골라 주세요.</p></div>
+            </div>
+          </div>
+          <div class="fs"><h3><span>4</span>연락처</h3>
+            <div class="grid3">
+              <div class="fld"><label for="fCo">회사명</label><input id="fCo" autocomplete="organization"><p class="err">회사명을 적어 주세요.</p></div>
+              <div class="fld"><label for="fName">담당자</label><input id="fName" autocomplete="name"><p class="err">이름을 적어 주세요.</p></div>
+              <div class="fld"><label for="fTel">휴대폰</label><input id="fTel" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"><p class="err">번호를 확인해 주세요.</p></div>
+            </div>
+            <div class="fld" style="margin-top:12px"><label for="fEmail">이메일 (견적서 받을 주소)</label><input id="fEmail" type="email" autocomplete="email" placeholder="name@company.com"><p class="err">이메일 형식을 확인해 주세요.</p></div>
+            <div class="fld" style="margin-top:12px"><label for="fMsg">추가로 알려 주실 내용 (선택)</label><textarea id="fMsg" placeholder="큐시트, 꼭 담아야 할 장면, 참고 영상 링크 등"></textarea></div>
+            <label class="agree"><input type="checkbox" id="fAgree"><span>견적 상담을 위한 개인정보 수집과 문자 안내 수신에 동의합니다.</span></label>
+            <p class="err" id="agErr" style="margin-left:29px">동의가 필요합니다.</p>
+          </div>
+          <button class="btn pri" type="submit">촬영 문의 보내기</button>
+        </form>
+        <div class="okp" id="okp" tabindex="-1">
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h3>문의가 접수됐어요</h3>
+          <p>입력하신 번호로 접수 문자를 보냈습니다.<br>1영업일 안에 견적서를 메일로 보내 드릴게요.</p>
+          <span class="no" id="okNo"></span>
+          <div style="margin-top:22px"><button class="btn line" id="again" type="button">새 문의 작성</button></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="est" aria-live="polite">
+          <div class="t"><span>예상 견적</span><span class="ex">예시 요금</span></div>
+          <div class="p"><span id="eP">0</span><small>만 원~</small></div>
+          <ul id="eList"></ul>
+          <p class="n">VAT 별도. 장소, 이동 거리, 편집 분량에 따라 달라지며 정확한 금액은 견적서로 안내합니다.</p>
+        </div>
+        <div class="sms">
+          <h4><i></i>접수되면 자동으로 가는 문자</h4>
+          <div class="bub" id="smsA"></div>
+          <div class="bub me" id="smsB"></div>
+          <small>위: 신청자에게 · 아래: 담당자에게</small>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b style="color:var(--tx)">모든행사스튜디오</b><p>기업행사 사진·영상 촬영 프로덕션<br>대표 홍길동 (예시) · 사업자등록번호 000-00-00000 · 02-000-0000</p></div><p>이 페이지는 제안용 디자인 시안입니다.<br>수치, 행사명, 요금, 이미지는 모두 예시입니다.</p></div></footer>
+<div class="dock"><a href="#portfolio" class="btn line">포트폴리오</a><a href="#ask" class="btn pri">촬영 문의</a></div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="포트폴리오 크게 보기">
+  <div class="bar"><div><b id="lbT"></b><span id="lbS"></span></div><button class="x" id="lbX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="stage"><div id="lbImg" style="height:100%;display:flex;align-items:center;justify-content:center;width:100%"></div><button class="nv pv" id="lbP" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="nv nx" id="lbN" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="cnt" id="lbC"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1800)};
+
+// 행사 장면 일러스트 (사진 자리): 무대, 스크린, 조명, 청중 실루엣
+function rnd(seed){let s=seed;return()=>(s=(s*9301+49297)%233280)/233280}
+function scene(seed,{w=800,h=600,hue=30,kind="conf"}={}){
+  const r=rnd(seed),sat=kind==="party"?70:45;
+  const bg1=`hsl(${hue} 30% 9%)`,bg2=`hsl(${hue} ${sat}% 18%)`,glow=`hsl(${hue} 90% 62%)`,scr=`hsl(${(hue+190)%360} 60% 55%)`;
+  let s=`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient><radialGradient id="l${seed}" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="${glow}" stop-opacity=".55"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient><radialGradient id="s${seed}" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="${scr}"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#g${seed})"/>`;
+  // 조명 빔
+  for(let i=0;i<4;i++){const x=w*(.15+i*.23)+r()*30;s+=`<path d="M${x} 0 L${x-90-r()*60} ${h*.75} L${x+90+r()*60} ${h*.75}Z" fill="url(#l${seed})" opacity="${.35+r()*.3}"/>`}
+  // 스크린 & 무대
+  const sw=w*(kind==="award"?.42:.5),sx=(w-sw)/2,sy=h*.16,sh=sw*.5;
+  if(kind!=="party")s+=`<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="4" fill="url(#s${seed})" opacity=".85"/><rect x="${sx+sw*.08}" y="${sy+sh*.3}" width="${sw*.5}" height="${sh*.09}" rx="2" fill="#fff" opacity=".7"/><rect x="${sx+sw*.08}" y="${sy+sh*.48}" width="${sw*.32}" height="${sh*.06}" rx="2" fill="#fff" opacity=".45"/>`;
+  else for(let i=0;i<40;i++)s+=`<circle cx="${r()*w}" cy="${r()*h*.5}" r="${2+r()*5}" fill="${glow}" opacity="${r()*.7}"/>`;
+  s+=`<rect x="${w*.12}" y="${h*.6}" width="${w*.76}" height="${h*.05}" fill="#000" opacity=".55"/>`;
+  // 연사
+  const px=w*(.32+r()*.36);s+=`<g fill="#0a0a0a"><circle cx="${px}" cy="${h*.455}" r="${h*.022}"/><path d="M${px-h*.05} ${h*.6} L${px-h*.045} ${h*.515} Q${px} ${h*.48} ${px+h*.045} ${h*.515} L${px+h*.05} ${h*.6}Z"/></g><path d="M${px+h*.06} ${h*.6} L${px+h*.07} ${h*.52} L${px+h*.15} ${h*.52} L${px+h*.16} ${h*.6}Z" fill="#141414"/>`;
+  if(kind==="award")s+=`<rect x="${px+h*.05}" y="${h*.5}" width="${h*.02}" height="${h*.06}" fill="${glow}"/>`;
+  // 청중
+  for(let row=0;row<4;row++){const y=h*(.74+row*.08),sz=h*(.028+row*.008);for(let x=-sz;x<w+sz;x+=sz*2.3+r()*sz){const o=.75+row*.06;s+=`<g fill="#050505" opacity="${o}"><circle cx="${x+r()*sz}" cy="${y}" r="${sz}"/><rect x="${x-sz*1.2}" y="${y+sz*.7}" width="${sz*2.6}" height="${sz*3}" rx="${sz}"/></g>`}}
+  if(kind==="party")for(let i=0;i<6;i++){const x=r()*w,y=h*(.7+r()*.1);s+=`<path d="M${x} ${y} l${8} -${30+r()*20}" stroke="#050505" stroke-width="6" stroke-linecap="round"/>`}
+  return s+`</svg>`;
+}
+
+// 히어로
+$("#heroScene").innerHTML=scene(7,{w:1600,h:1000,hue:32,kind:"conf"});
+$("#svP").innerHTML=scene(21,{w:1600,h:900,hue:210,kind:"award"});
+$("#svV").innerHTML=scene(33,{w:1600,h:900,hue:340,kind:"party"});
+let f=0;setInterval(()=>{f++;const t=Math.floor(f/30),p=n=>String(n).padStart(2,"0");$("#tc").textContent=`${p(Math.floor(t/3600))}:${p(Math.floor(t/60)%60)}:${p(t%60)}:${p(f%30)}`},1000/30);
+$("#marq").innerHTML=Array(2).fill(["SEOUL TECH SUMMIT","○○그룹 신년회","FINTECH WEEK","△△전자 런칭쇼","HR LEADERS FORUM","□□제약 시상식","GLOBAL AI CONFERENCE","창립 30주년 기념식"].map(t=>`<span>${t}</span>`).join("")).join("");
+
+// 포트폴리오 (예시)
+const TYPES={all:"전체",conf:"컨퍼런스",inhouse:"사내행사",award:"시상식",launch:"런칭쇼",forum:"포럼·세미나"};
+const W=[
+ ["2026 서울 테크 서밋","conf","코엑스 · 사진 + 영상","v",3,"conf",210],["○○그룹 신년 하례식","inhouse","그랜드 하얏트 · 사진","p",4,"award",30],["△△전자 신제품 런칭쇼","launch","성수 에스팩토리 · 영상","v",2,"party",280],
+ ["핀테크 위크 키노트","conf","DDP · 사진","p",4,"conf",190],["□□제약 올해의 MR 시상식","award","롯데호텔 · 사진 + 영상","v",3,"award",45],["HR 리더스 포럼","forum","양재 aT센터 · 영상","v",2,"conf",160],
+ ["창립 30주년 기념식","inhouse","본사 대강당 · 사진","p",3,"award",20],["글로벌 AI 컨퍼런스","conf","송도 컨벤시아 · 사진 + 영상","v",4,"conf",230],["◇◇뷰티 브랜드 런칭 파티","launch","한남 라운지 · 사진","p",3,"party",320],
+ ["ESG 경영 세미나","forum","여의도 FKI · 사진","p",2,"conf",120],["임직원 송년의 밤","inhouse","워커힐 · 영상","v",3,"party",15],["스타트업 데모데이 시상","award","팁스타운 · 사진","p",4,"award",260]
+].map((x,i)=>({i,title:x[0],type:x[1],meta:x[2],mode:x[3],ratio:x[4],kind:x[5],hue:x[6]}));
+const RAT={2:[800,520],3:[800,640],4:[800,1000]};
+let cur="all",shown=[];
+function renderFilters(){$("#filters").innerHTML=Object.entries(TYPES).map(([k,v])=>`<button data-t="${k}" aria-pressed="${cur===k}">${v}<span>${k==="all"?W.length:W.filter(w=>w.type===k).length}</span></button>`).join("")}
+function renderMas(){
+  shown=W.filter(w=>cur==="all"||w.type===cur);
+  $("#mas").innerHTML=shown.map((w,j)=>{const[a,b]=RAT[w.ratio];return `<button class="it" data-j="${j}" style="animation-delay:${j*40}ms" aria-label="${w.title} 크게 보기"><span class="tag ${w.mode==="p"?"p":""}"><i></i>${w.mode==="p"?"PHOTO":"FILM"}</span>${scene(100+w.i,{w:a,h:b,hue:w.hue,kind:w.kind})}<span class="cap"><span><b>${w.title}</b><span>${TYPES[w.type]} · ${w.meta}</span></span></span></button>`}).join("");
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;cur=b.dataset.t;renderFilters();renderMas()});
+let li=0;
+function openLb(j){li=j;const w=shown[j];$("#lbT").textContent=w.title;$("#lbS").textContent=`${TYPES[w.type]} · ${w.meta}`;$("#lbImg").innerHTML=scene(100+w.i,{w:1200,h:800,hue:w.hue,kind:w.kind});$("#lbC").textContent=`${j+1} / ${shown.length}`;$("#lb").classList.add("on");document.body.style.overflow="hidden";$("#lbX").focus()}
+const closeLb=()=>{$("#lb").classList.remove("on");document.body.style.overflow=""};
+$("#mas").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b)openLb(+b.dataset.j)});
+$("#lbX").onclick=closeLb;$("#lbP").onclick=()=>openLb((li-1+shown.length)%shown.length);$("#lbN").onclick=()=>openLb((li+1)%shown.length);
+$("#lb").addEventListener("click",e=>{if(e.target.id==="lb")closeLb()});
+addEventListener("keydown",e=>{if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowRight")$("#lbN").click();if(e.key==="ArrowLeft")$("#lbP").click()});
+$("#playBtn").onclick=()=>{cur="all";renderFilters();renderMas();openLb(0)};
+
+// 문의 & 견적 (예시 요금, 만 원)
+const ET=["컨퍼런스","사내행사","시상식","런칭쇼","포럼·세미나","기타"];
+const F={type:null,kind:"both"};
+$("#pType").innerHTML=ET.map(t=>`<button type="button" data-v="${t}" aria-pressed="false">${t}</button>`).join("");
+$("#pType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.type=b.dataset.v;$$("#pType button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#gType").classList.remove("bad");calc()});
+$("#pKind").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;F.kind=b.dataset.k;$$("#pKind button").forEach(x=>x.setAttribute("aria-pressed",x===b));calc()});
+function price(){
+  const h=+$("#hrs").value,ex=Math.max(0,h-4),L=[];
+  if(F.kind!=="video")L.push(["사진 촬영 "+h+"시간",40+ex*8]);
+  if(F.kind!=="photo")L.push(["영상 촬영·하이라이트 "+h+"시간",120+ex*20]);
+  if($("#oLive").checked)L.push(["당일 실시간 전송",15]);
+  if($("#oFull").checked)L.push(["세션 풀영상 편집",50]);
+  if($("#oItv").checked)L.push(["참석자 인터뷰",30]);
+  if($("#oShort").checked)L.push(["SNS 숏폼 3편",45]);
+  const p=$("#fPeople").value;if(p==="200~500명")L.push(["대형 행사 보조 인력",20]);if(p==="500명 이상")L.push(["대형 행사 보조 인력",40]);
+  return L;
+}
+function calc(){
+  const L=price(),sum=L.reduce((a,b)=>a+b[1],0);
+  $("#hrsO").textContent=$("#hrs").value+"시간";
+  $("#eP").textContent=sum.toLocaleString("ko-KR");
+  $("#eList").innerHTML=L.map(l=>`<li><span>${l[0]}</span><b>${l[1]}만</b></li>`).join("");
+  const kind={photo:"사진",video:"영상",both:"사진+영상"}[F.kind],d=$("#fDate").value||"날짜 미정",co=$("#fCo").value.trim()||"(회사명)",nm=$("#fName").value.trim()||"(담당자)";
+  $("#smsA").textContent=`[모든행사스튜디오] ${nm}님, 촬영 문의가 접수됐어요.\n${F.type||"행사"} · ${kind} · ${d}\n1영업일 안에 견적서를 보내 드립니다.`;
+  $("#smsB").textContent=`새 문의 · ${co} ${nm}\n${F.type||"유형 미선택"} / ${kind} ${$("#hrs").value}시간 / ${$("#fPeople").value||"인원 미정"}\n${$("#fPlace").value.trim()||"장소 미정"} · ${d}\n예상 ${sum}만 원~`;
+  return sum;
+}
+["hrs","oLive","oFull","oItv","oShort","fPeople","fDate","fCo","fName","fPlace"].forEach(id=>$("#"+id).addEventListener("input",calc));
+const tel=$("#fTel");tel.addEventListener("input",()=>{const d=tel.value.replace(/\D/g,"").slice(0,11);tel.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
+$("#aform").addEventListener("submit",e=>{
+  e.preventDefault();let first=null;
+  if(!F.type){$("#gType").classList.add("bad");first=$("#pType button")}
+  [["fDate",v=>!!v],["fPlace",v=>v.trim().length>1],["fPeople",v=>!!v],["fCo",v=>v.trim().length>1],["fName",v=>v.trim().length>1],["fTel",v=>/^01[016789]-\d{3,4}-\d{4}$/.test(v)],["fEmail",v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)]].forEach(([id,fn])=>{const el=$("#"+id),bad=!fn(el.value);el.closest(".fld").classList.toggle("bad",bad);if(bad&&!first)first=el});
+  const ag=$("#fAgree").checked;$("#agErr").style.display=ag?"none":"block";if(!ag&&!first)first=$("#fAgree");
+  if(first){first.focus();first.scrollIntoView({block:"center"});return}
+  $("#okNo").textContent="문의번호 MH-"+String(Date.now()).slice(-6);
+  $("#aform").style.display="none";$("#okp").classList.add("show");$("#okp").focus({preventScroll:true});$("#okp").scrollIntoView({block:"center"});
+  toast("담당자와 신청자에게 문자를 보냈어요");
+});
+$$("#aform input,#aform select").forEach(el=>el.addEventListener("input",()=>el.closest(".fld")?.classList.remove("bad")));
+$("#fAgree").addEventListener("change",()=>{if($("#fAgree").checked)$("#agErr").style.display="none"});
+$("#again").onclick=()=>{$("#aform").reset();F.type=null;F.kind="both";$$("#pType button").forEach(x=>x.setAttribute("aria-pressed",false));$$("#pKind button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k==="both"));$("#aform").style.display="";$("#okp").classList.remove("show");calc()};
+
+// 상단, 메뉴, 등장
+const topEl=$("#top"),dr=$("#drawer"),mb=$("#menuBtn");
+const setMenu=o=>{dr.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"메뉴 닫기":"메뉴 열기");document.body.style.overflow=o?"hidden":"";topEl.classList.toggle("solid",o||scrollY>10)};
+mb.onclick=()=>setMenu(!dr.classList.contains("open"));
+dr.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+addEventListener("scroll",()=>topEl.classList.toggle("solid",scrollY>10||dr.classList.contains("open")),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+const nav=$$(".nav a"),so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+nav.forEach(a=>so.observe($(a.getAttribute("href"))));
+
+renderFilters();renderMas();calc();
+
+// 캡처용 해시: #pf-award, #lightbox, #ask-fill, #sent, #menu
+const h=location.hash;
+const fill=()=>{$$(".rv").forEach(e=>e.classList.add("in"));$('#pType [data-v="컨퍼런스"]').click();$("#hrs").value=8;$("#oLive").checked=true;$("#oItv").checked=true;$("#fDate").value="2027-03-18";$("#fPlace").value="코엑스 그랜드볼룸";$("#fPeople").value="200~500명";$("#fCo").value="(주)넥스트웨이브";$("#fName").value="박서연";tel.value="010-5521-7788";$("#fEmail").value="sy.park@nextwave.co.kr";$("#fAgree").checked=true;calc()};
+if(h==="#pf-award"){$('#filters [data-t="award"]').click();$("#portfolio").scrollIntoView()}
+if(h==="#lightbox")openLb(1);
+if(h==="#ask-fill"){fill();$("#ask").scrollIntoView()}
+if(h==="#sent"){fill();$("#aform").requestSubmit()}
+if(h==="#menu")setMenu(true);
+</script>
+</body>
+</html>

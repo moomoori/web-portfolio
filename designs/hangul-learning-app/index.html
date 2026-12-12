@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>한글 친구 — 앱 화면 시안</title>
+<meta name="claude:search" content="Flash 한글 학습 프로그램을 안드로이드 앱으로 옮기는 제안용 앱 화면 시안입니다. 자음·모음을 눌러 글자를 조합하고 발음을 듣는 화면, 글자 가이드 위에 손가락으로 따라 쓰는 화면, 그림 낱말 카드 화면이 있는 아이용 교육 앱입니다.">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<style>
+/* 한글 친구(가칭) — 유아·초등 한글 학습 앱 시안. 태블릿 가로 우선, 휴대폰 세로 대응 */
+:root{
+  --bg:#fff9ec; --ink:#2b2a35; --sub:#6c6a78; --line:#f0e4c8;
+  --sun:#ffcf3f; --sky:#4aa8ff; --grass:#3cc47c; --berry:#ff6b8b; --grape:#8b6bff;
+  --card:#fff; --r:22px;
+  --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:4px solid var(--sky);outline-offset:2px;border-radius:14px}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.tabs{order:3}.screen{order:2}
+
+/* 상단 */
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--sun)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.brand i{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;color:var(--berry)}
+.stars{display:flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 14px;font-weight:800}
+.stars svg{width:20px;height:20px}
+
+/* 탭 */
+.tabs{display:flex;background:#fff;border-top:2px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:16px;font-weight:800;font-size:14px;color:var(--sub);min-height:60px}
+.tab svg{width:28px;height:28px}
+.tab[aria-selected="true"]{background:#fff3cf;color:var(--ink)}
+.screen{overflow:auto;padding:16px}
+.screen[hidden]{display:none}
+.h{font-size:22px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.h small{font-size:14px;font-weight:700;color:var(--sub)}
+
+/* ① 발음 */
+.say{display:grid;gap:14px}
+.display{background:var(--card);border-radius:var(--r);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;gap:18px;padding:16px;position:relative}
+.glyph{font-size:clamp(88px,22vw,170px);font-weight:800;line-height:1;transition:transform .15s}
+.glyph.pop{transform:scale(1.12)}
+.parts{display:flex;gap:6px}
+.parts span{min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff}
+.speak{width:76px;height:76px;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;box-shadow:0 8px 0 #d94a6a;transition:transform .1s,box-shadow .1s}
+.speak:active{transform:translateY(6px);box-shadow:0 2px 0 #d94a6a}
+.speak svg{width:38px;height:38px}
+.speak.on{animation:pulse .6s ease}
+@keyframes pulse{50%{box-shadow:0 8px 0 #d94a6a,0 0 0 14px rgba(255,107,139,.25)}}
+.pick{display:grid;gap:10px}
+.row-l{font-weight:800;font-size:14px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.row-l b{width:10px;height:10px;border-radius:50%}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.key{min-width:52px;height:52px;padding:0 6px;border-radius:14px;background:#fff;border:2.5px solid var(--line);font-size:24px;font-weight:800;box-shadow:0 4px 0 var(--line);transition:transform .08s}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.key[aria-pressed="true"]{color:#fff;border-color:transparent}
+.cho .key[aria-pressed="true"]{background:var(--sky);box-shadow:0 4px 0 #2f86d8}
+.jung .key[aria-pressed="true"]{background:var(--grass);box-shadow:0 4px 0 #27a061}
+.jong .key[aria-pressed="true"]{background:var(--grape);box-shadow:0 4px 0 #6a4ee0}
+.key.none{font-size:14px}
+
+/* ② 따라쓰기 */
+.write{display:grid;gap:12px;height:100%;grid-template-rows:auto minmax(300px,1fr) auto}
+.pad-wrap{position:relative;background:#fff;border-radius:var(--r);border:3px solid var(--line);overflow:hidden;min-height:300px;touch-action:none}
+.pad-wrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.grid-bg{position:absolute;inset:0;background:
+  linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat,
+  linear-gradient(90deg,var(--line),var(--line)) center/2px 100% no-repeat}
+.word-strip{display:flex;align-items:center;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex:none;min-height:48px;padding:0 18px;border-radius:99px;background:#fff;border:2.5px solid var(--line);font-weight:800;font-size:18px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.color{width:44px;height:44px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.color[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.tbtn{min-height:48px;padding:0 16px;border-radius:14px;background:#fff;border:2.5px solid var(--line);font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.tbtn svg{width:22px;height:22px}
+.tbtn.go{background:var(--grass);color:#fff;border-color:var(--grass);margin-left:auto}
+.done{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.75);font-size:34px;font-weight:900;color:var(--grass);opacity:0;pointer-events:none;transition:opacity .25s}
+.done.show{opacity:1}
+
+/* ③ 낱말 */
+.levels{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wcard{background:#fff;border-radius:var(--r);border:3px solid var(--line);padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;transition:transform .12s}
+.wcard:active{transform:scale(.97)}
+.wcard .pic{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font-size:52px}
+.wcard b{font-size:28px;font-weight:900}
+.wcard small{font-size:13px;color:var(--sub)}
+.wcard .ok{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--grass);color:#fff;display:none;place-items:center;font-size:15px;font-weight:900}
+.wcard.learned .ok{display:grid}
+.progress{height:14px;background:#fff;border-radius:99px;border:2px solid var(--line);overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--grass));transition:width .4s}
+.note{font-size:12px;color:var(--sub);margin-top:12px}
+
+/* 태블릿 가로: 왼쪽 세로 탭 */
+@media (min-width:900px) and (orientation:landscape),(min-width:1100px){
+  .app{grid-template-columns:120px 1fr;grid-template-rows:auto 1fr}
+  .top{grid-column:1/-1}
+  .tabs{grid-row:2;grid-column:1;flex-direction:column;justify-content:flex-start;gap:8px;border-top:0;border-right:2px solid var(--line);padding:14px 10px}
+  .tab{flex:none;min-height:88px;font-size:15px}
+  .screen{grid-row:2;grid-column:2;padding:22px 28px}
+  .say{grid-template-columns:1fr 1.1fr;align-items:start}
+  .display{flex-direction:column;min-height:420px}
+  .write{grid-template-columns:1fr 260px;grid-template-rows:auto 1fr;}
+  .write .word-strip{grid-column:1/-1}
+  .write .side{display:flex;flex-direction:column;gap:12px}
+  .write .tools{flex-direction:column;align-items:stretch}
+  .write .tools .colors{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .tbtn.go{margin-left:0}
+  .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:600px) and (max-width:899px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-abc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h4M10 9v6M14.5 9v6M14.5 12h2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 6l4 4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10h-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#ffb800"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><i>가</i>한글 친구</div>
+    <div class="stars" aria-live="polite"><svg><use href="#i-star"/></svg><span id="starN">0</span></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="학습 메뉴">
+    <button class="tab" role="tab" aria-selected="true" aria-controls="s-say" id="t-say"><svg><use href="#i-sound"/></svg>소리 듣기</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="s-write" id="t-write"><svg><use href="#i-pen"/></svg>따라 쓰기</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="s-word" id="t-word"><svg><use href="#i-book"/></svg>낱말 공부</button>
+  </nav>
+
+  <!-- ① 소리 듣기: 자모를 골라 음절을 만들고 발음 듣기 -->
+  <main class="screen" id="s-say" role="tabpanel" aria-labelledby="t-say">
+    <div class="say">
+      <div class="display">
+        <div class="glyph" id="glyph" aria-live="polite">가</div>
+        <div class="parts" id="parts" aria-hidden="true"></div>
+        <button class="speak" id="speak" aria-label="소리 듣기"><svg><use href="#i-sound"/></svg></button>
+      </div>
+      <div class="pick">
+        <p class="row-l"><b style="background:var(--sky)"></b>첫소리 (자음)</p>
+        <div class="keys cho" id="cho"></div>
+        <p class="row-l"><b style="background:var(--grass)"></b>가운데 소리 (모음)</p>
+        <div class="keys jung" id="jung"></div>
+        <p class="row-l"><b style="background:var(--grape)"></b>받침</p>
+        <div class="keys jong" id="jong"></div>
+      </div>
+    </div>
+    <p class="note">시안에서는 기기 음성(TTS)으로 들려주며, 실제 앱에서는 기존 프로그램의 녹음 음원을 우선 재생합니다.</p>
+  </main>
+
+  <!-- ② 따라 쓰기 -->
+  <main class="screen" id="s-write" role="tabpanel" aria-labelledby="t-write" hidden>
+    <div class="write">
+      <div class="word-strip" id="wstrip" aria-label="쓸 글자 고르기"></div>
+      <div class="pad-wrap" id="padWrap">
+        <div class="grid-bg"></div>
+        <canvas id="guide" aria-hidden="true"></canvas>
+        <canvas id="pad" aria-label="여기에 손가락으로 따라 써 보세요"></canvas>
+        <div class="done" id="done">참 잘했어요!</div>
+      </div>
+      <div class="side">
+        <div class="tools">
+          <div class="colors" id="colors"></div>
+          <button class="tbtn" id="undo"><svg><use href="#i-undo"/></svg>한 획 지우기</button>
+          <button class="tbtn" id="clear"><svg><use href="#i-erase"/></svg>모두 지우기</button>
+          <button class="tbtn" id="hear"><svg><use href="#i-sound"/></svg>소리 듣기</button>
+          <button class="tbtn go" id="next">다 썼어요 →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ③ 낱말 공부 -->
+  <main class="screen" id="s-word" role="tabpanel" aria-labelledby="t-word" hidden>
+    <div class="h">기초 낱말 <small id="wcount">0 / 0</small></div>
+    <div class="levels" id="levels"></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="cards" id="cards"></div>
+    <p class="note">그림은 시안용 임시 그림입니다. 실제 앱에서는 기존 프로그램의 이미지 리소스를 사용합니다.</p>
+  </main>
+</div>
+
+<script>
+{
+  const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  const JUNG = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+  const JONG = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+  const JONG_SHOW = [0,1,4,7,8,16,17,19,21,22,23,24,25,26,27]; // 아이용: 기본 받침만 노출
+  const compose = (c, j, k) => String.fromCharCode(0xAC00 + (c * 21 + j) * 28 + k);
+  console.assert(compose(0, 0, 0) === "가" && compose(18, 20, 27) === "힣" && compose(5, 4, 21) === "렁", "한글 조합 오류");
+
+  let star = 0;
+  const addStar = () => { document.getElementById("starN").textContent = ++star; };
+
+  // 소리: 실제 앱은 음원 파일 매핑, 시안은 Web Speech
+  function say(text) {
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ko-KR"; u.rate = 0.8;
+      speechSynthesis.speak(u);
+    } catch (e) { /* 음성 미지원 기기 — 실제 앱은 음원 재생 */ }
+  }
+
+  // ---------- 탭 ----------
+  const tabs = [...document.querySelectorAll(".tab")];
+  tabs.forEach((t) => t.addEventListener("click", () => {
+    tabs.forEach((x) => { x.setAttribute("aria-selected", String(x === t)); document.getElementById(x.getAttribute("aria-controls")).hidden = x !== t; });
+    if (t.id === "t-write") fitPad();
+  }));
+
+  // ---------- ① 소리 듣기 ----------
+  const sel = { c: 0, j: 0, k: 0 };
+  const glyph = document.getElementById("glyph"), parts = document.getElementById("parts");
+  function render() {
+    const g = compose(sel.c, sel.j, sel.k);
+    glyph.textContent = g;
+    parts.innerHTML = `<span style="background:var(--sky)">${CHO[sel.c]}</span><span style="background:var(--grass)">${JUNG[sel.j]}</span>` + (sel.k ? `<span style="background:var(--grape)">${JONG[sel.k]}</span>` : "");
+    glyph.classList.add("pop"); setTimeout(() => glyph.classList.remove("pop"), 150);
+  }
+  function keys(id, list, key, idxs) {
+    const box = document.getElementById(id);
+    (idxs || list.map((_, i) => i)).forEach((i) => {
+      const b = document.createElement("button");
+      b.className = "key" + (list[i] ? "" : " none");
+      b.textContent = list[i] || "없음";
+      b.setAttribute("aria-pressed", String(sel[key] === i));
+      b.addEventListener("click", () => {
+        sel[key] = i;
+        box.querySelectorAll(".key").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        render(); say(glyph.textContent);
+      });
+      box.appendChild(b);
+    });
+  }
+  keys("cho", CHO, "c"); keys("jung", JUNG, "j"); keys("jong", JONG, "k", JONG_SHOW);
+  render();
+  const sp = document.getElementById("speak");
+  sp.addEventListener("click", () => { say(glyph.textContent); sp.classList.remove("on"); void sp.offsetWidth; sp.classList.add("on"); });
+
+  // ---------- ② 따라 쓰기 ----------
+  const WRITE = ["가","나","다","엄마","아빠","사과","나무","하늘"];
+  const COLORS = ["#2b2a35","#ff6b8b","#4aa8ff","#3cc47c","#8b6bff"];
+  const wrap = document.getElementById("padWrap"), guide = document.getElementById("guide"), pad = document.getElementById("pad");
+  const gx = guide.getContext("2d"), px = pad.getContext("2d");
+  let word = WRITE[0], color = COLORS[0], strokes = [], cur = null;
+
+  const strip = document.getElementById("wstrip");
+  WRITE.forEach((w, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = w; b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", () => { word = w; strip.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); strokes = []; drawGuide(); redraw(); say(w); });
+    strip.appendChild(b);
+  });
+  const cbox = document.getElementById("colors");
+  COLORS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "color"; b.style.background = c; b.setAttribute("aria-label", "펜 색 " + (i + 1)); b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", () => { color = c; cbox.querySelectorAll(".color").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); });
+    cbox.appendChild(b);
+  });
+
+  function fitPad() {
+    const r = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    if (!r.width) return;
+    [guide, pad].forEach((c) => { c.width = r.width * d; c.height = r.height * d; c.getContext("2d").setTransform(d, 0, 0, d, 0, 0); });
+    drawGuide(); redraw();
+  }
+  function drawGuide() {
+    const W = wrap.clientWidth, H = wrap.clientHeight;
+    gx.clearRect(0, 0, W, H);
+    const size = Math.min(H * 0.72, (W * 0.86) / word.length);
+    gx.font = `700 ${size}px Pretendard, "Malgun Gothic", sans-serif`;
+    gx.textAlign = "center"; gx.textBaseline = "middle";
+    gx.fillStyle = "#ebe1c9"; gx.fillText(word, W / 2, H / 2 + size * 0.04);
+  }
+  function redraw() {
+    px.clearRect(0, 0, pad.width, pad.height);
+    px.lineCap = px.lineJoin = "round";
+    for (const s of strokes) {
+      px.strokeStyle = s.c; px.lineWidth = s.w; px.beginPath();
+      s.p.forEach(([x, y], i) => (i ? px.lineTo(x, y) : px.moveTo(x, y)));
+      if (s.p.length === 1) px.lineTo(s.p[0][0] + 0.1, s.p[0][1]);
+      px.stroke();
+    }
+  }
+  const pt = (e) => { const r = pad.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  pad.addEventListener("pointerdown", (e) => {
+    pad.setPointerCapture(e.pointerId);
+    cur = { c: color, w: Math.max(10, wrap.clientWidth / 45) * (e.pointerType === "pen" ? 0.7 : 1), p: [pt(e)] };
+    strokes.push(cur); redraw();
+  });
+  pad.addEventListener("pointermove", (e) => { if (!cur) return; cur.p.push(pt(e)); redraw(); });
+  ["pointerup", "pointercancel"].forEach((ev) => pad.addEventListener(ev, () => { cur = null; }));
+  document.getElementById("undo").addEventListener("click", () => { strokes.pop(); redraw(); });
+  document.getElementById("clear").addEventListener("click", () => { strokes = []; redraw(); });
+  document.getElementById("hear").addEventListener("click", () => say(word));
+  const done = document.getElementById("done");
+  document.getElementById("next").addEventListener("click", () => {
+    if (!strokes.length) { say("먼저 따라 써 보세요"); return; } // 판정 없음: 한 획이라도 쓰면 칭찬
+    addStar(); say("참 잘했어요"); done.classList.add("show");
+    setTimeout(() => {
+      done.classList.remove("show");
+      const chips = [...strip.children], i = WRITE.indexOf(word);
+      chips[(i + 1) % chips.length].click();
+    }, 1100);
+  });
+  new ResizeObserver(fitPad).observe(wrap);
+
+  // ---------- ③ 낱말 공부 ----------
+  const WORDS = {
+    "1단계": [["🍎","사과","ㅅ+ㅏ, ㄱ+ㅘ","#ffe3e3"],["🌳","나무","ㄴ+ㅏ, ㅁ+ㅜ","#e3f7ea"],["🐟","생선","ㅅ+ㅐ+ㅇ, ㅅ+ㅓ+ㄴ","#e3f0ff"],["🦆","오리","ㅇ+ㅗ, ㄹ+ㅣ","#fff4cf"]],
+    "2단계": [["🐻","곰","ㄱ+ㅗ+ㅁ","#f6e8dc"],["🌙","달","ㄷ+ㅏ+ㄹ","#ece6ff"],["👟","신발","ㅅ+ㅣ+ㄴ, ㅂ+ㅏ+ㄹ","#e3f0ff"],["🍓","딸기","ㄸ+ㅏ+ㄹ, ㄱ+ㅣ","#ffe3e3"]],
+    "3단계": [["🐘","코끼리","ㅋ+ㅗ, ㄲ+ㅣ, ㄹ+ㅣ","#eceef3"],["🌻","해바라기","ㅎ+ㅐ, ㅂ+ㅏ, ㄹ+ㅏ, ㄱ+ㅣ","#fff4cf"],["🚂","기차","ㄱ+ㅣ, ㅊ+ㅏ","#e3f7ea"],["🦋","나비","ㄴ+ㅏ, ㅂ+ㅣ","#ffe3f0"]],
+  };
+  const learned = new Set();
+  const levels = document.getElementById("levels"), cards = document.getElementById("cards");
+  const total = Object.values(WORDS).flat().length;
+  function updateBar() {
+    document.getElementById("wcount").textContent = `${learned.size} / ${total}`;
+    document.getElementById("bar").style.width = (learned.size / total) * 100 + "%";
+  }
+  function showLevel(lv) {
+    cards.innerHTML = "";
+    WORDS[lv].forEach(([pic, w, sp, bg]) => {
+      const b = document.createElement("button");
+      b.className = "wcard" + (learned.has(w) ? " learned" : "");
+      b.innerHTML = `<span class="ok" aria-hidden="true">✓</span><span class="pic" style="background:${bg}" aria-hidden="true">${pic}</span><b>${w}</b><small>${sp}</small>`;
+      b.setAttribute("aria-label", `${w} 소리 듣기`);
+      b.addEventListener("click", () => {
+        say(w);
+        if (!learned.has(w)) { learned.add(w); b.classList.add("learned"); addStar(); updateBar(); }
+      });
+      cards.appendChild(b);
+    });
+  }
+  Object.keys(WORDS).forEach((lv, i) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = lv; b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", () => { levels.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); showLevel(lv); });
+    levels.appendChild(b);
+  });
+  showLevel("1단계"); updateBar();
+
+  // 캡처·데모용: #write, #word 로 바로 열기
+  const h = location.hash.slice(1);
+  if (h === "write") document.getElementById("t-write").click();
+  if (h === "word") document.getElementById("t-word").click();
+}
+</script>
+</body>
+</html>

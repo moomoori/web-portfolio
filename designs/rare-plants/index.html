@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>식물인간플랜트 · 마다가스카르 희귀식물 (리뉴얼 시안)</title>
+<meta name="description" content="마다가스카르와 아프리카 희귀식물 전문 샵. 단 하나뿐인 개체를 실물 사진으로 고르고, 원하는 식물은 커스텀 문의로 찾아 드립니다.">
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<style>
+:root{
+  --bg:#0f1210;--bg2:#161b17;--bg3:#1e2520;--ln:#2a322c;--tx:#ece7dc;--sub:#a8a597;--mute:#717568;
+  --sand:#c9b48a;--sand-d:#b39c6d;--leaf:#7c9a6a;--terra:#b8653f;
+  --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;--wrap:1280px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.7 var(--sans);letter-spacing:-.01em;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+section{padding:110px 0;scroll-margin-top:70px}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.32em;color:var(--sand)}
+.h2{font:600 clamp(28px,3.4vw,44px)/1.3 var(--sans);letter-spacing:-.03em;margin:16px 0 0}
+.lead{color:var(--sub);margin:14px 0 0;max-width:560px;font-size:16.5px}
+.ex{display:inline-block;font:700 11px/1 var(--sans);color:#e3cf9f;background:rgba(201,180,138,.14);padding:4px 7px;border-radius:3px;vertical-align:middle;letter-spacing:0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:2px;font-weight:600;font-size:15px;letter-spacing:.02em;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn.pri{background:var(--sand);color:#17140d}
+.btn.pri:hover{background:var(--sand-d)}
+.btn.line{border:1px solid #4a5248}
+.btn.line:hover{border-color:var(--sand);color:var(--sand)}
+.btn svg{width:18px;height:18px}
+
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(15,18,16,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--ln)}
+.top .wrap{display:flex;align-items:center;height:74px;gap:48px}
+.logo{font:600 15px/1 var(--sans);letter-spacing:.32em}
+.logo small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--mute);margin-top:6px}
+.nav{display:flex;gap:34px;font-size:14.5px;color:var(--sub);letter-spacing:.04em}
+.nav a:hover,.nav a.on{color:var(--tx)}
+.acts{margin-left:auto;display:flex;gap:4px;align-items:center}
+.ib{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.ib:hover{background:var(--bg3)}
+.ib svg{width:21px;height:21px}
+.ib .c{position:absolute;top:5px;right:4px;min-width:17px;height:17px;border-radius:9px;background:var(--sand);color:#17140d;font:800 10.5px/17px var(--sans);text-align:center;padding:0 4px;transform:scale(0);transition:transform .2s}
+.ib .c.on{transform:scale(1)}
+.menu-btn{display:none}
+.drawer{position:fixed;inset:74px 0 0;z-index:49;background:var(--bg);padding:20px 28px;display:none;flex-direction:column}
+.drawer.open{display:flex}
+.drawer a{font:500 24px/1 var(--sans);padding:22px 0;border-bottom:1px solid var(--ln);letter-spacing:.02em}
+
+/* 히어로 */
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative;overflow:hidden;padding:110px 0 60px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 72% 55%,rgba(201,180,138,.16),transparent 70%)}
+.hero .txt{position:relative;padding-left:max(28px,calc((100vw - var(--wrap))/2 + 28px));padding-right:20px}
+.hero h1{font:500 clamp(38px,5.2vw,72px)/1.18 var(--sans);letter-spacing:-.045em;margin:24px 0 0}
+.hero h1 em{font-style:normal;color:var(--sand)}
+.hero p{color:var(--sub);font-size:17px;margin:22px 0 0;max-width:440px}
+.hero .acts2{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.hero .spec{display:flex;gap:30px;margin-top:50px;border-top:1px solid var(--ln);padding-top:22px;max-width:460px}
+.hero .spec b{display:block;font:500 26px/1 var(--sans);color:var(--tx)}
+.hero .spec span{font-size:12.5px;color:var(--mute);letter-spacing:.06em}
+.hplant{position:relative;height:min(76vh,700px);display:flex;align-items:flex-end;justify-content:center}
+.hplant svg{height:100%;width:auto;max-width:100%}
+.htag{position:absolute;right:max(28px,calc((100vw - var(--wrap))/2 + 28px));bottom:12%;background:rgba(22,27,23,.85);backdrop-filter:blur(8px);border:1px solid var(--ln);padding:16px 18px;font-size:13px;min-width:220px}
+.htag b{display:block;font-size:15px;font-weight:600;letter-spacing:.02em}
+.htag i{font-style:italic;color:var(--sub);font-size:12.5px}
+.htag .r{display:flex;justify-content:space-between;margin-top:10px;color:var(--sub)}
+.htag .r strong{color:var(--sand);font-weight:600}
+
+/* 카테고리 띠 */
+.cats{border-block:1px solid var(--ln)}
+.cats .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.cats button{padding:26px 10px;text-align:center;border-right:1px solid var(--ln);transition:background .2s;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cats button:first-child{border-left:1px solid var(--ln)}
+.cats button:hover{background:var(--bg2)}
+.cats svg{width:44px;height:44px;color:var(--sand)}
+.cats b{font-weight:600;font-size:14.5px}
+.cats span{font-size:12px;color:var(--mute);margin-top:-6px}
+
+/* 샵 */
+.shop .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;flex-wrap:wrap;border-bottom:1px solid var(--ln);padding-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:38px;padding:0 16px;border:1px solid var(--ln);border-radius:999px;font-size:14px;color:var(--sub);transition:all .15s}
+.chips button[aria-pressed=true]{border-color:var(--sand);color:var(--sand);background:rgba(201,180,138,.08)}
+.chips button span{opacity:.6;margin-left:4px;font-size:12px}
+.tools{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--sub)}
+.tools select{height:38px;background:var(--bg2);border:1px solid var(--ln);border-radius:4px;padding:0 10px;color-scheme:dark}
+.tools label{display:flex;gap:6px;align-items:center;cursor:pointer;white-space:nowrap}
+.tools input{accent-color:var(--sand)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 22px;margin-top:30px}
+.pc{text-align:left;width:100%;display:block;cursor:pointer}
+.pc .im{aspect-ratio:4/5;background:var(--bg2);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.pc .im svg{height:86%;width:auto;transition:transform .6s}
+.pc:hover .im svg{transform:scale(1.05)}
+.pc .one{position:absolute;left:12px;top:12px;font:600 11px/1 var(--sans);letter-spacing:.08em;background:var(--tx);color:var(--bg);padding:6px 8px}
+.pc .sold{position:absolute;inset:0;background:rgba(15,18,16,.6);display:grid;place-items:center;font:600 13px/1 var(--sans);letter-spacing:.2em}
+.pc .bd{padding-top:14px}
+.pc .sp{font-size:12.5px;color:var(--mute);font-style:italic}
+.pc b{display:block;font-weight:600;font-size:16px;margin-top:2px}
+.pc .r{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;font-size:13px;color:var(--sub)}
+.pc .r strong{color:var(--tx);font-size:16px;font-weight:600}
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:50px}
+.pager button{min-width:40px;height:40px;border:1px solid var(--ln);font-size:14px;color:var(--sub)}
+.pager button[aria-current=true]{border-color:var(--sand);color:var(--sand)}
+.pager button:disabled{opacity:.3;cursor:default}
+.count{font-size:13.5px;color:var(--mute);text-align:center;margin-top:14px}
+.none{grid-column:1/-1;text-align:center;color:var(--mute);padding:80px 0}
+
+/* 상세 */
+.dv{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;overflow:auto}
+.dv.on{display:block}
+.dv:focus{outline:0}
+.dv .inner{display:grid;grid-template-columns:1.1fr 1fr;min-height:100%}
+.dv .gal{background:var(--bg2);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.dv .main{flex:1;display:flex;align-items:flex-end;justify-content:center;min-height:0;padding-top:70px}
+.dv .main svg{height:90%;width:auto;max-width:90%}
+.dv .thumbs{display:flex;gap:8px;padding:16px;justify-content:center}
+.dv .thumbs button{width:64px;height:64px;background:var(--bg3);border:1px solid var(--ln);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.dv .thumbs button[aria-pressed=true]{border-color:var(--sand)}
+.dv .thumbs svg{height:90%}
+.dv .info{padding:100px 60px 60px}
+.dv .x{position:fixed;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;z-index:2;background:var(--bg)}
+.dv .x svg{width:22px;height:22px}
+.dv .sp{font-style:italic;color:var(--sub)}
+.dv h2{font-weight:600;font-size:32px;margin:6px 0 0;letter-spacing:-.03em}
+.dv .pr{font-size:24px;color:var(--sand);margin-top:10px}
+.dv .one2{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--sub);border:1px solid var(--ln);padding:8px 12px}
+.dv .one2 i{width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+.dv dl{display:grid;grid-template-columns:110px 1fr;gap:0;margin:28px 0 0;border-top:1px solid var(--ln)}
+.dv dt,.dv dd{padding:13px 0;border-bottom:1px solid var(--ln);font-size:14.5px;margin:0}
+.dv dt{color:var(--mute)}
+.care{display:flex;gap:4px;align-items:center}
+.care i{width:14px;height:14px;border-radius:50%;border:1px solid var(--sand)}
+.care i.on{background:var(--sand)}
+.dv .note{color:var(--sub);font-size:15px;margin:24px 0 0}
+.dv .acts3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:30px}
+.dv .ship{margin-top:18px;font-size:13px;color:var(--mute);line-height:1.6}
+
+/* 커스텀 */
+.custom{background:var(--bg2)}
+.cg{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.flow{display:grid;gap:18px;margin-top:40px}
+.flow>div{display:grid;grid-template-columns:44px 1fr;gap:14px}
+.flow em{font-style:normal;font:500 14px/44px var(--sans);width:44px;height:44px;border:1px solid var(--ln);border-radius:50%;text-align:center;color:var(--sand)}
+.flow b{font-weight:600;display:block;margin-top:2px}
+.flow p{margin:2px 0 0;color:var(--sub);font-size:14.5px}
+.form{background:var(--bg);border:1px solid var(--ln);padding:34px}
+.fld{margin-top:16px}
+.fld:first-child{margin-top:0}
+.fld>label,.fld>span{display:block;font-size:13px;color:var(--sub);margin-bottom:7px;letter-spacing:.02em}
+.fld input,.fld select,.fld textarea{width:100%;height:50px;background:var(--bg2);border:1px solid var(--ln);border-radius:2px;padding:0 14px;font-size:15.5px;color-scheme:dark}
+.fld textarea{height:100px;padding:12px 14px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--sand)}
+.fld.bad input,.fld.bad select{border-color:var(--terra)}
+.err{display:none;color:#e08a63;font-size:12.5px;margin-top:5px}
+.fld.bad .err{display:block}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pills button{height:40px;padding:0 14px;border:1px solid var(--ln);font-size:14px;color:var(--sub)}
+.pills button[aria-pressed=true]{border-color:var(--sand);color:var(--sand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.up{display:flex;align-items:center;gap:12px;border:1px dashed #4a5248;padding:14px;cursor:pointer;font-size:14px;color:var(--sub)}
+.up:hover{border-color:var(--sand)}
+.up svg{width:22px;height:22px;color:var(--sand)}
+.up input{display:none}
+.form .btn{width:100%;margin-top:24px}
+.okp{display:none;text-align:center;padding:40px 10px}
+.okp.show{display:block}
+.okp:focus{outline:0}
+.okp .ok{width:64px;height:64px;border-radius:50%;border:1px solid var(--sand);color:var(--sand);display:grid;place-items:center;margin:0 auto}
+.okp .ok svg{width:28px;height:28px}
+.okp h3{font-weight:600;font-size:22px;margin:18px 0 6px}
+.okp p{color:var(--sub);margin:0}
+
+/* 장바구니 */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:65;opacity:0;visibility:hidden;transition:all .25s}
+.scrim.on{opacity:1;visibility:visible}
+.cartp{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg2);z-index:66;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.cartp.on{transform:none}
+.cartp:focus{outline:0}
+.cartp .hd{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--ln)}
+.cartp .hd button{width:40px;height:40px;display:grid;place-items:center}
+.cartp .hd svg{width:22px;height:22px}
+.cartp .bd{flex:1;overflow:auto;padding:10px 22px}
+.cartp .ft{padding:16px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--ln)}
+.cartp .ft .btn{width:100%}
+.cartp .ft .s{display:flex;justify-content:space-between;margin-bottom:12px}
+.cartp .ft .s b{color:var(--sand);font-size:19px;font-weight:600}
+.cl{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.cl .t{width:64px;height:80px;background:var(--bg3);display:flex;align-items:flex-end;justify-content:center}
+.cl .t svg{height:90%}
+.cl b{font-weight:600;font-size:15px;display:block}
+.cl span{font-size:13px;color:var(--mute)}
+.cl button{font-size:12.5px;color:var(--mute);text-decoration:underline}
+.cempty{text-align:center;color:var(--mute);padding:70px 0}
+
+footer{border-top:1px solid var(--ln);padding:50px 0 60px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{margin:10px 0 0;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:12px 18px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:90;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.cg{grid-template-columns:1fr;gap:40px}}
+@media (max-width:900px){
+  .nav{display:none}.menu-btn{display:grid}
+  .hero{grid-template-columns:1fr;padding-top:100px;min-height:0}
+  .hero .txt{padding:0 28px}
+  .hplant{height:420px;margin-top:20px}
+  .htag{bottom:6%}
+  .cats .wrap{grid-template-columns:repeat(3,1fr);padding:0}
+  .cats button{border-bottom:1px solid var(--ln)}
+  .dv .inner{grid-template-columns:1fr}
+  .dv .gal{position:relative;height:60vh}
+  .dv .info{padding:30px 24px 60px}
+  section{padding:80px 0}
+}
+@media (max-width:600px){
+  .wrap{padding:0 20px}
+  .top .wrap{height:64px}
+  .drawer{inset:64px 0 0}
+  .hero .txt{padding:0 20px}
+  .hero h1{font-size:36px}
+  .hero p{font-size:15.5px}
+  .hero .acts2 .btn{flex:1}
+  .hero .spec{gap:20px}
+  .hplant{height:360px}
+  .htag{right:16px;min-width:0;padding:12px 14px}
+  .cats button{padding:18px 6px}
+  .cats svg{width:36px;height:36px}
+  .cats span{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:24px 12px}
+  .pc b{font-size:14.5px}
+  .pc .r{flex-direction:column;gap:2px}
+  .tools{width:100%;justify-content:space-between}
+  .form{padding:22px 18px}
+  .two{grid-template-columns:1fr}
+  .dv .acts3{grid-template-columns:1fr}
+  .dv h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div style="position:relative;z-index:2147483647;background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px">Portfolio concept by an independent web developer. Not an official website · 포트폴리오용 제안 시안이며 공식 사이트가 아닙니다. 내용은 예시입니다.</div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="식물인간플랜트 처음으로">PLANT HUMAN<small>식물인간플랜트</small></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="#shop">SHOP</a><a href="#shop" data-c="pot">POT &amp; GOODS</a><a href="#custom">CUSTOM ORDER</a><a href="#about">ABOUT</a></nav>
+    <div class="acts">
+      <button class="ib" id="cartBtn" aria-label="장바구니"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="c" id="cnt">0</span></button>
+      <button class="ib menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="모바일 메뉴"><a href="#shop">SHOP</a><a href="#shop" data-c="pot">POT &amp; GOODS</a><a href="#custom">CUSTOM ORDER</a><a href="#about">ABOUT</a></nav>
+
+<main>
+<section class="hero" style="padding-left:0;padding-right:0">
+  <div class="txt">
+    <p class="kicker">RARE PLANTS FROM MADAGASCAR</p>
+    <h1>단 하나의 형태,<br><em>수십 년</em>의 시간</h1>
+    <p>마다가스카르와 아프리카에서 온 괴근식물과 다육식물. 모든 개체는 실물 사진 그대로, 한 점씩만 판매합니다.</p>
+    <div class="acts2"><a href="#shop" class="btn pri">컬렉션 보기</a><a href="#custom" class="btn line">원하는 식물 찾아 드려요</a></div>
+    <div class="spec"><div><b id="totalN">0</b><span>판매 중인 개체</span></div><div><b>1 / 1</b><span>실물 단 한 점</span></div><div><b>검역</b><span>정식 수입 · 식물검역 완료</span></div></div>
+  </div>
+  <div class="hplant" id="hplant" aria-hidden="true">
+    <div class="htag"><b>Pachypodium gracilius</b><i>파키포디움 그락실리우스</i><div class="r"><span>높이 18cm · 수령 약 15년</span><strong>₩ 680,000</strong></div><div style="margin-top:8px"><span class="ex">예시 개체</span></div></div>
+  </div>
+</section>
+
+<div class="cats"><div class="wrap" id="cats"></div></div>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <p class="kicker">COLLECTION</p>
+    <h2 class="h2">컬렉션</h2>
+    <p class="lead">상품을 몇 개 올려도 모두 보이고, 카테고리와 정렬이 정확히 작동하도록 다시 짰습니다. 지금 시안에는 예시 개체 52점이 들어 있습니다.</p>
+    <div class="bar">
+      <div class="chips" id="chips" role="group" aria-label="카테고리"></div>
+      <div class="tools"><label><input type="checkbox" id="avail">판매 중만</label><select id="sort" aria-label="정렬"><option value="new">신규 입고순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="size">큰 개체순</option></select></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <nav class="pager" id="pager" aria-label="페이지"></nav>
+    <p class="count" id="count"></p>
+  </div>
+</section>
+
+<section class="custom" id="custom">
+  <div class="wrap cg">
+    <div>
+      <p class="kicker">CUSTOM ORDER</p>
+      <h2 class="h2">찾는 식물이 있나요?</h2>
+      <p class="lead">원하는 종, 크기, 예산을 알려 주시면 현지 농장 네트워크에서 개체를 찾아 사진으로 먼저 보여 드립니다.</p>
+      <div class="flow">
+        <div><em>01</em><div><b>원하는 식물 문의</b><p>종 이름을 몰라도 사진이나 느낌만 남겨 주세요.</p></div></div>
+        <div><em>02</em><div><b>후보 개체 사진 안내</b><p>3~5개 후보를 실물 사진과 가격으로 보내 드립니다. <span class="ex">예시</span></p></div></div>
+        <div><em>03</em><div><b>수입 · 검역 · 순화</b><p>정식 수입 후 국내 환경에 적응시킨 뒤 보내 드립니다.</p></div></div>
+        <div><em>04</em><div><b>배송과 관리 안내</b><p>받은 뒤에도 물주기와 겨울나기를 함께 챙깁니다.</p></div></div>
+      </div>
+    </div>
+    <div class="form">
+      <form id="cform" novalidate>
+        <div class="fld"><span>찾는 종류</span><div class="pills" id="cKind"><button type="button" aria-pressed="false">파키포디움</button><button type="button" aria-pressed="false">아가베</button><button type="button" aria-pressed="false">괴근식물 기타</button><button type="button" aria-pressed="false">알로에 · 유포르비아</button><button type="button" aria-pressed="false">잘 모르겠어요</button></div></div>
+        <div class="fld"><label for="cName2">식물 이름이나 원하는 모습</label><input id="cName2" placeholder="예: 그락실리우스, 둥글고 큰 몸통"><p class="err">원하는 식물을 적어 주세요.</p></div>
+        <div class="two"><div class="fld"><label for="cSize">원하는 크기</label><select id="cSize"><option>상관없음</option><option>10cm 이하</option><option>10~25cm</option><option>25cm 이상 (대형)</option></select></div><div class="fld"><label for="cBud">예산</label><select id="cBud"><option value="">선택</option><option>30만 원 이하</option><option>30~100만 원</option><option>100~300만 원</option><option>300만 원 이상</option></select><p class="err">예산을 골라 주세요.</p></div></div>
+        <div class="fld"><span>참고 사진 (선택)</span><label class="up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span id="upT">사진을 올리면 비슷한 개체를 찾기 쉬워요</span><input type="file" id="cFile" accept="image/*" multiple></label></div>
+        <div class="two"><div class="fld"><label for="cWho">이름</label><input id="cWho" autocomplete="name"><p class="err">이름을 적어 주세요.</p></div><div class="fld"><label for="cTel">연락처</label><input id="cTel" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000"><p class="err">연락처를 확인해 주세요.</p></div></div>
+        <button class="btn pri" type="submit">커스텀 문의 보내기</button>
+      </form>
+      <div class="okp" id="cOk" tabindex="-1"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>문의를 받았습니다</h3><p>후보 개체를 찾는 대로 사진과 함께 연락드릴게요.</p><div style="margin-top:20px"><button class="btn line" id="cAgain" type="button">다른 식물 문의</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-bottom:90px">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center" id="aboutG">
+    <div><p class="kicker">ABOUT</p><h2 class="h2">사막의 시간을<br>들여오는 일</h2></div>
+    <p class="lead" style="max-width:none">식물인간플랜트는 마다가스카르를 중심으로 아프리카 희귀식물을 정식 수입해 순화한 뒤 판매합니다. 같은 종이라도 개체마다 모양이 모두 달라, 모든 상품은 실제 그 식물의 사진으로만 올립니다. 화분과 굿즈도 식물의 형태에 어울리게 고릅니다.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div><b style="color:var(--tx);letter-spacing:.3em;font-weight:600">PLANT HUMAN</b><p>식물인간플랜트 · 대표 홍길동 (예시) · 사업자등록번호 000-00-00000<br>통신판매업 신고 제0000-서울-0000호</p></div><p>이 페이지는 리뉴얼 제안용 시안입니다.<br>개체 이름, 가격, 수치는 모두 예시입니다.</p></div></footer>
+
+<div class="dv" id="dv" role="dialog" aria-modal="true" aria-label="식물 상세" tabindex="-1">
+  <button class="x" id="dvX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="inner"><div class="gal"><div class="main" id="dvMain"></div><div class="thumbs" id="dvThumbs"></div></div><div class="info" id="dvInfo"></div></div>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="cartp" id="cartp" aria-label="장바구니" aria-hidden="true" tabindex="-1">
+  <div class="hd"><b>장바구니</b><button id="cpX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bd" id="cpB"></div><div class="ft" id="cpF"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const won=n=>"₩ "+n.toLocaleString("ko-KR");
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1800)};
+function rnd(s){return()=>(s=(s*9301+49297)%233280)/233280}
+
+// 식물 일러스트 (실물 사진 자리)
+function pot(w,h,c){return `<path d="M${-w/2} 0 L${w/2} 0 L${w*.4} ${h} L${-w*.4} ${h}Z" fill="${c}"/><rect x="${-w/2-4}" y="-6" width="${w+8}" height="10" fill="${c}" opacity=".8"/>`}
+function plant(kind,seed,opt={}){
+  const r=rnd(seed+3),potC=opt.pot||["#b8653f","#3b3a36","#d8d0c0","#6e5a44"][seed%4];
+  let g="";
+  if(kind==="pachy"){const n=2+Math.floor(r()*3);g+=`<ellipse cx="0" cy="-40" rx="${44+r()*14}" ry="${42+r()*10}" fill="#9a9a86"/><ellipse cx="-12" cy="-52" rx="16" ry="20" fill="#b3b39d" opacity=".5"/>`;for(let i=0;i<n;i++){const a=-70+i*(140/(n-1||1))+r()*12,L=60+r()*50,x=Math.sin(a*Math.PI/180)*L,y=-70-Math.cos(a*Math.PI/180)*L;g+=`<path d="M${x*.25} -70 Q${x*.6} ${y+30} ${x} ${y}" stroke="#8b8b77" stroke-width="${10-i}" fill="none" stroke-linecap="round"/>`;for(let k=0;k<5;k++)g+=`<ellipse cx="${x+(r()-.5)*24}" cy="${y-6+(r()-.5)*10}" rx="12" ry="4" fill="#6f8f5d" transform="rotate(${r()*360} ${x} ${y})"/>`}}
+  if(kind==="agave"){const n=14;for(let i=0;i<n;i++){const a=-90+(i/(n-1))*180,L=60+r()*40+(Math.abs(a)<40?30:0);g+=`<path d="M0 -6 Q${Math.sin(a*Math.PI/180)*L*.5} ${-Math.cos(a*Math.PI/180)*L*.5-10} ${Math.sin(a*Math.PI/180)*L} ${-Math.cos(a*Math.PI/180)*L}" stroke="${i%2?"#6c8a73":"#7f9c85"}" stroke-width="${16-Math.abs(a)/12}" fill="none" stroke-linecap="round"/><circle cx="${Math.sin(a*Math.PI/180)*L}" cy="${-Math.cos(a*Math.PI/180)*L}" r="2.5" fill="#3a2a1c"/>`}}
+  if(kind==="caudex"){g+=`<path d="M-50 0 C-60 -50 -30 -80 0 -80 C30 -80 60 -50 50 0Z" fill="#7d6a52"/><path d="M-40 -20 C-40 -50 -20 -66 0 -66" stroke="#9c8668" stroke-width="3" fill="none"/>`;for(let i=0;i<4;i++){const x=-20+i*14+r()*6,L=50+r()*70;g+=`<path d="M${x} -78 Q${x+(r()-.5)*40} ${-78-L/2} ${x+(r()-.5)*50} ${-78-L}" stroke="#6b5a46" stroke-width="3" fill="none"/>`;for(let k=0;k<4;k++)g+=`<path d="M${x+(r()-.5)*40} ${-90-r()*L} q8 -10 18 -4 q-8 10 -18 4z" fill="#7c9a6a"/>`}}
+  if(kind==="aloe"){for(let i=0;i<10;i++){const a=-75+i*16+r()*6,L=70+r()*50;g+=`<path d="M0 -8 L${Math.sin(a*Math.PI/180)*L} ${-Math.cos(a*Math.PI/180)*L}" stroke="#7a9a78" stroke-width="${18-Math.abs(a)/8}" stroke-linecap="round"/>`}g+=`<circle cx="0" cy="-10" r="14" fill="#6b8a68"/>`}
+  if(kind==="euph"){const n=3+Math.floor(r()*3);for(let i=0;i<n;i++){const x=(i-(n-1)/2)*22,L=90+r()*90;g+=`<rect x="${x-9}" y="${-L}" width="18" height="${L}" rx="9" fill="#5f7d5a"/><path d="M${x} ${-L+6} V-6" stroke="#46613f" stroke-width="2" stroke-dasharray="3 6"/>`}}
+  if(kind==="pot"){return `<svg viewBox="-80 -140 160 200" aria-hidden="true"><g transform="translate(0 0)">${pot(110,50,potC)}<path d="M-50 10 h100" stroke="#000" opacity=".15"/></g><ellipse cx="0" cy="56" rx="60" ry="5" fill="#000" opacity=".25"/></svg>`}
+  if(kind==="goods"){return `<svg viewBox="-80 -140 160 200" aria-hidden="true"><rect x="-44" y="-100" width="88" height="140" rx="4" fill="${potC}"/><rect x="-30" y="-70" width="60" height="4" fill="#ece7dc" opacity=".6"/><rect x="-30" y="-60" width="40" height="3" fill="#ece7dc" opacity=".4"/><path d="M-20 0 C-26 -24 -10 -36 0 -36 C10 -36 26 -24 20 0Z" fill="#ece7dc" opacity=".35"/></svg>`}
+  return `<svg viewBox="-110 -210 220 270" aria-hidden="true"><ellipse cx="0" cy="54" rx="70" ry="6" fill="#000" opacity=".3"/>${pot(100,48,potC).replace("<path",'<path transform="translate(0 4)"')}<g transform="translate(0 0)">${g}</g></svg>`;
+}
+
+// 카테고리
+const CAT={all:["전체","ALL"],pachy:["파키포디움","PACHYPODIUM"],agave:["아가베","AGAVE"],caudex:["괴근식물","CAUDEX"],aloe:["알로에","ALOE"],euph:["유포르비아","EUPHORBIA"],pot:["화분 · 굿즈","POT & GOODS"]};
+const NAMES={pachy:[["Pachypodium gracilius","그락실리우스"],["Pachypodium brevicaule","브레비카울레"],["Pachypodium rosulatum","로술라툼"],["Pachypodium densiflorum","덴시플로룸"]],agave:[["Agave titanota","티타노타"],["Agave potatorum","포타토룸"],["Agave horrida","호리다"]],caudex:[["Operculicarya pachypus","오페르쿨리카리아"],["Adenia glauca","아데니아 글라우카"],["Dioscorea elephantipes","거북갑"]],aloe:[["Aloe suzannae","수잔나에"],["Aloe capitata","카피타타"]],euph:[["Euphorbia stellata","스텔라타"],["Euphorbia cylindrifolia","실린드리폴리아"]],pot:[["Handmade Stone Pot","핸드메이드 석분"],["Rough Clay Pot","러프 토분"],["Plant Human Tote","플랜트 휴먼 토트백"]]};
+const P=[];{const r=rnd(42);const kinds=["pachy","pachy","pachy","agave","agave","caudex","caudex","aloe","euph","pot"];
+for(let i=0;i<52;i++){const k=kinds[i%kinds.length],nm=NAMES[k][Math.floor(r()*NAMES[k].length)],isGoods=k==="pot",size=isGoods?0:Math.round(8+r()*30),price=(isGoods?Math.round(3+r()*12):Math.round(5+size*2.5+r()*30))*10000;
+P.push({id:i,k,sp:nm[0],ko:nm[1],size,age:isGoods?0:Math.round(size*.7+r()*10),price,sold:!isGoods&&r()<.18,care:1+Math.floor(r()*3),draw:isGoods&&nm[1].includes("토트")?"goods":k})}}
+$("#totalN").textContent=P.filter(p=>!p.sold).length;
+$("#hplant").insertAdjacentHTML("afterbegin",plant("pachy",7,{pot:"#3b3a36"}));
+$("#cats").innerHTML=Object.entries(CAT).filter(([k])=>k!=="all").map(([k,v])=>`<button data-c="${k}">${k==="pot"?plant("pot",2):plant(k,k.length*5)}<b>${v[0]}</b><span>${P.filter(p=>p.k===k).length}점</span></button>`).join("");
+$$("#cats svg").forEach(s=>{s.setAttribute("viewBox",s.getAttribute("viewBox"))});
+
+const st={c:"all",sort:"new",avail:false,page:1,per:12};
+function list(){
+  let L=P.filter(p=>(st.c==="all"||p.k===st.c)&&(!st.avail||!p.sold));
+  const S={new:(a,b)=>b.id-a.id,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,size:(a,b)=>b.size-a.size}[st.sort];
+  return L.sort(S);
+}
+function render(){
+  $("#chips").innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-c="${k}" aria-pressed="${st.c===k}">${v[0]}<span>${k==="all"?P.length:P.filter(p=>p.k===k).length}</span></button>`).join("");
+  const L=list(),pages=Math.max(1,Math.ceil(L.length/st.per));st.page=Math.min(st.page,pages);
+  const show=L.slice((st.page-1)*st.per,st.page*st.per);
+  $("#grid").innerHTML=show.length?show.map(p=>`<button class="pc" data-id="${p.id}" aria-label="${p.ko} 상세 보기"><div class="im">${!p.sold&&p.k!=="pot"?'<span class="one">ONLY ONE</span>':""}${plant(p.draw,p.id)}${p.sold?'<span class="sold">SOLD OUT</span>':""}</div><div class="bd"><span class="sp">${p.sp}</span><b>${p.ko}${p.k!=="pot"?` <span style="color:var(--mute);font-weight:400">#${String(p.id+1).padStart(3,"0")}</span>`:""}</b><div class="r"><span>${p.size?`높이 ${p.size}cm · 수령 약 ${p.age}년`:CAT.pot[0]}</span><strong>${won(p.price)}</strong></div></div></button>`).join(""):`<div class="none">조건에 맞는 개체가 없어요. 커스텀 문의로 찾아 드릴게요.</div>`;
+  let pg=`<button data-p="${st.page-1}" ${st.page<=1?"disabled":""} aria-label="이전 페이지">‹</button>`;for(let i=1;i<=pages;i++)pg+=`<button data-p="${i}" aria-current="${i===st.page}">${i}</button>`;pg+=`<button data-p="${st.page+1}" ${st.page>=pages?"disabled":""} aria-label="다음 페이지">›</button>`;
+  $("#pager").innerHTML=pages>1?pg:"";
+  $("#count").textContent=`${L.length}점 중 ${L.length?(st.page-1)*st.per+1:0}–${Math.min(st.page*st.per,L.length)}`;
+}
+const setCat=c=>{st.c=c;st.page=1;render()};
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)setCat(b.dataset.c)});
+$("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){setCat(b.dataset.c);$("#shop").scrollIntoView()}});
+$$("[data-c].pot,.nav [data-c],.drawer [data-c]").forEach(a=>a.addEventListener("click",()=>setCat(a.dataset.c)));
+$("#sort").onchange=e=>{st.sort=e.target.value;st.page=1;render()};
+$("#avail").onchange=e=>{st.avail=e.target.checked;st.page=1;render()};
+$("#pager").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b||b.disabled)return;st.page=+b.dataset.p;render();$("#shop").scrollIntoView()});
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openDv(+b.dataset.id)});
+
+// 상세
+const cart=new Set();
+function openDv(id){
+  const p=P[id],views=[0,11,23];
+  const draw=v=>plant(p.draw,p.id+v);
+  $("#dvMain").innerHTML=draw(0);
+  $("#dvThumbs").innerHTML=views.map((v,i)=>`<button data-v="${v}" aria-pressed="${i===0}" aria-label="사진 ${i+1}">${draw(v)}</button>`).join("");
+  $("#dvThumbs").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#dvMain").innerHTML=draw(+b.dataset.v);$$("#dvThumbs button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+  const plantInfo=p.k!=="pot"?`<dl><dt>학명</dt><dd><i>${p.sp}</i></dd><dt>원산지</dt><dd>${p.k==="agave"?"멕시코 (현지 농장 실생)":"마다가스카르"}</dd><dt>높이 · 폭</dt><dd>${p.size}cm · ${Math.round(p.size*.8)}cm <span class="ex">예시</span></dd><dt>수령</dt><dd>약 ${p.age}년</dd><dt>관리 난이도</dt><dd><span class="care">${[1,2,3].map(i=>`<i class="${i<=p.care?"on":""}"></i>`).join("")}<span style="margin-left:6px;color:var(--sub)">${["쉬움","보통","까다로움"][p.care-1]}</span></span></dd><dt>화분</dt><dd>사진 속 화분 포함 · 교체 가능</dd></dl>`:`<dl><dt>구성</dt><dd>${p.ko}</dd><dt>크기</dt><dd>지름 12 · 15 · 18cm 중 선택 <span class="ex">예시</span></dd></dl>`;
+  $("#dvInfo").innerHTML=`<span class="sp">${p.sp}</span><h2>${p.ko}${p.k!=="pot"?` #${String(p.id+1).padStart(3,"0")}`:""}</h2><div class="pr">${won(p.price)}</div>${p.k!=="pot"?`<span class="one2"><i></i>${p.sold?"판매 완료된 개체입니다":"이 사진 속 개체 단 한 점"}</span>`:""}${plantInfo}
+  <p class="note">${p.k!=="pot"?"수입 후 3개월 이상 국내 환경에 순화한 개체입니다. 뿌리 상태와 생장점 사진은 요청하시면 추가로 보내 드립니다.":"식물의 형태에 어울리도록 직접 고른 화분과 굿즈입니다."}</p>
+  <div class="acts3"><button class="btn pri" id="dvAdd" ${p.sold?"disabled style='opacity:.4;cursor:not-allowed'":""}>${p.sold?"판매 완료":cart.has(id)?"장바구니에 있음":"장바구니 담기"}</button><a href="#custom" class="btn line" id="dvAsk">${p.sold?"비슷한 개체 찾기":"추가 사진 요청"}</a></div>
+  <p class="ship">배송: 식물 전용 포장으로 화·수요일 출고, 영하 5도 이하에는 출고를 미룹니다. 받은 뒤 48시간 안에 문제가 있으면 사진과 함께 알려 주세요. <span class="ex">예시 정책</span></p>`;
+  $("#dvAdd").onclick=()=>{if(p.sold)return;cart.add(id);updCnt();$("#dvAdd").textContent="장바구니에 있음";toast(`${p.ko} 담았어요`)};
+  $("#dvAsk").onclick=()=>{closeDv();$("#cName2").value=p.ko+(p.sold?" 비슷한 개체":" 추가 사진 요청")};
+  $("#dv").classList.add("on");document.body.style.overflow="hidden";$("#dv").scrollTop=0;$("#dv").focus();
+}
+const closeDv=()=>{$("#dv").classList.remove("on");document.body.style.overflow=""};
+$("#dvX").onclick=closeDv;
+
+// 장바구니
+function updCnt(){$("#cnt").textContent=cart.size;$("#cnt").classList.toggle("on",cart.size>0)}
+const setCart=o=>{$("#cartp").classList.toggle("on",o);$("#scrim").classList.toggle("on",o);$("#cartp").setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":"";if(o){renderCart();setTimeout(()=>$("#cartp").focus(),50)}};
+function renderCart(){
+  const L=[...cart].map(i=>P[i]),sum=L.reduce((a,b)=>a+b.price,0);
+  $("#cpB").innerHTML=L.length?L.map(p=>`<div class="cl"><div class="t">${plant(p.draw,p.id)}</div><div><b>${p.ko}</b><span>${p.size?`#${String(p.id+1).padStart(3,"0")} · ${p.size}cm`:"화분 · 굿즈"}</span></div><div style="text-align:right"><div>${won(p.price)}</div><button data-rm="${p.id}">삭제</button></div></div>`).join(""):`<div class="cempty">담은 식물이 없어요.</div>`;
+  $("#cpF").innerHTML=L.length?`<div class="s"><span>합계 · 식물 전용 포장 무료</span><b>${won(sum)}</b></div><button class="btn pri" id="buy">주문하기</button>`:`<button class="btn line" style="width:100%" id="cpGo">컬렉션 보기</button>`;
+  $("#cpB").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cart.delete(+b.dataset.rm);updCnt();renderCart()});
+  $("#buy")&&($("#buy").onclick=()=>{toast("결제 화면으로 이동합니다 (시안)")});
+  $("#cpGo")&&($("#cpGo").onclick=()=>{setCart(false);$("#shop").scrollIntoView()});
+}
+$("#cartBtn").onclick=()=>setCart(true);$("#cpX").onclick=()=>setCart(false);$("#scrim").onclick=()=>setCart(false);
+
+// 커스텀 문의
+$("#cKind").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
+$("#cFile").onchange=e=>{const n=e.target.files.length;$("#upT").textContent=n?`사진 ${n}장 선택됨`:"사진을 올리면 비슷한 개체를 찾기 쉬워요"};
+const tel=$("#cTel");tel.addEventListener("input",()=>{const d=tel.value.replace(/\D/g,"").slice(0,11);tel.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
+$("#cform").addEventListener("submit",e=>{e.preventDefault();
+  let first=null;[["cName2",v=>v.trim().length>1],["cBud",v=>!!v],["cWho",v=>v.trim().length>1],["cTel",v=>/^01[016789]-\d{3,4}-\d{4}$/.test(v)]].forEach(([id,f])=>{const el=$("#"+id),bad=!f(el.value);el.closest(".fld").classList.toggle("bad",bad);if(bad&&!first)first=el});
+  if(first){first.focus();return}
+  $("#cform").style.display="none";$("#cOk").classList.add("show");$("#cOk").focus();
+});
+$$("#cform input,#cform select").forEach(el=>el.addEventListener("input",()=>el.closest(".fld")?.classList.remove("bad")));
+$("#cAgain").onclick=()=>{$("#cform").reset();$$("#cKind button").forEach(b=>b.setAttribute("aria-pressed",false));$("#upT").textContent="사진을 올리면 비슷한 개체를 찾기 쉬워요";$("#cform").style.display="";$("#cOk").classList.remove("show")};
+
+// 상단, 메뉴
+const topEl=$("#top"),dr=$("#drawer"),mb=$("#menuBtn");
+const setMenu=o=>{dr.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"메뉴 닫기":"메뉴 열기");document.body.style.overflow=o?"hidden":"";topEl.classList.toggle("solid",o||scrollY>10)};
+mb.onclick=()=>setMenu(!dr.classList.contains("open"));
+dr.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"){setMenu(false);closeDv();setCart(false)}});
+addEventListener("scroll",()=>topEl.classList.toggle("solid",scrollY>10||dr.classList.contains("open")),{passive:true});
+if(matchMedia("(max-width:900px)").matches)$("#aboutG").style.gridTemplateColumns="1fr";
+
+render();
+
+// 캡처용 해시: #shop-pachy, #page3, #detail, #cart, #menu
+const h=location.hash;
+if(h==="#shop-pachy"){setCat("pachy");$("#avail").checked=true;st.avail=true;render();$("#shop").scrollIntoView()}
+if(h==="#page3"){st.page=3;render();$("#shop").scrollIntoView()}
+if(h==="#detail")openDv(P.find(p=>p.k==="pachy"&&!p.sold).id);
+if(h==="#cart"){P.filter(p=>!p.sold).slice(0,3).forEach(p=>cart.add(p.id));updCnt();setCart(true)}
+if(h==="#menu")setMenu(true);
+</script>
+</body>
+</html>

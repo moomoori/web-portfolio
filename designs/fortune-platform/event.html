@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 정미년 신년운세 얼리버드 40% | 운담</title>
+<meta name="claude:search" content="2027 정미년 신년운세 얼리버드 이벤트 랜딩페이지 시안입니다. 마감까지 줄어드는 카운트다운, 받을 수 있는 할인 쿠폰 3장, 가격 카드, SNS 미션이 있는 붉은 톤의 광고 착지 페이지입니다.">
+<meta name="description" content="2027 정미년, 붉은 양의 해. 12월 31일까지 신년운세 얼리버드 40% 할인과 추가 쿠폰을 드려요.">
+<meta name="theme-color" content="#2a0f1f">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 이벤트 랜딩 전용 — 광고 착지용이라 메뉴 없이 한 길로 */
+  body{background:#1a0a14;color:#fff}
+  .ev-hero{position:relative;overflow:hidden;text-align:center;padding:40px 0 56px;background:
+    radial-gradient(90% 60% at 50% 0%,#c0392b 0%,transparent 70%),
+    radial-gradient(60% 50% at 100% 100%,#5b1a3b 0%,transparent 70%),#2a0f1f}
+  .ev-hero .kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:2px;color:var(--gold);border:1px solid rgba(224,178,92,.5);border-radius:99px;padding:6px 14px}
+  .ev-hero h1{font-family:var(--serif);font-size:clamp(42px,12vw,96px);line-height:1.05;margin:18px 0 6px;letter-spacing:-2px;
+    background:linear-gradient(180deg,#fff3d6,#e0b25c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ev-hero h1 small{display:block;font-size:.36em;letter-spacing:0;margin-top:8px}
+  .ev-hero p{color:#f0d9dd;font-size:17px;max-width:520px;margin:0 auto}
+  .ram{width:min(240px,60vw);margin:24px auto 6px}
+  .count{display:flex;justify-content:center;gap:8px;margin:22px 0 8px}
+  .count div{background:#0e050a;border:1px solid rgba(224,178,92,.35);border-radius:14px;min-width:68px;padding:10px 6px}
+  .count b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff3d6}
+  .count small{font-size:11px;color:#c9a9b1;letter-spacing:1px}
+  .count-l{font-size:14px;color:#f0d9dd}
+  .ev-sec{padding:64px 0}
+  .ev-sec h2{font-family:var(--serif);font-size:clamp(26px,6vw,40px);text-align:center;line-height:1.3}
+  .ev-sec h2 em{font-style:normal;color:#ff8a70}
+  .ev-sec .sub{text-align:center;color:#d7bcc3;margin:8px 0 28px}
+  .coupons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:640px;margin:0 auto}
+  .coupon{background:#c0392b;border-radius:16px;padding:18px 8px 14px;text-align:center;position:relative;overflow:hidden;border:0;color:#fff;cursor:pointer;transition:transform .18s}
+  .coupon:hover{transform:translateY(-3px)}
+  .coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#1a0a14;transform:translateY(-50%)}
+  .coupon::before{left:-9px}.coupon::after{right:-9px}
+  .coupon small{display:block;font-size:12px;opacity:.85}
+  .coupon b{display:block;font-size:34px;font-weight:800;line-height:1.2}
+  .coupon span{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;background:rgba(0,0,0,.25);border-radius:99px;padding:4px 10px}
+  .coupon[aria-pressed="true"]{background:#2b8a5a}
+  .coupon[aria-pressed="true"] span::after{content:" 완료"}
+  .get-all{display:block;max-width:640px;margin:14px auto 0}
+  .bene{display:grid;gap:14px}
+  .bene-card{background:#fff;color:var(--text);border-radius:22px;overflow:hidden}
+  .bene-card .top{background:#ffe9e4;color:#b0301f;font-weight:800;font-size:13px;padding:10px 18px;letter-spacing:1px}
+  .bene-card .in{padding:20px 18px}
+  .bene-card h3{font-size:20px}
+  .bene-card p{color:var(--sub);font-size:15px;margin-top:6px}
+  .month-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+  .month-strip span{border-radius:10px;padding:8px 0;text-align:center;font-size:12px;font-weight:700;background:#f4efe6}
+  .month-strip .g{background:#ffe9e4;color:#b0301f}
+  .month-strip .b{filter:blur(3px)}
+  .ev-price{max-width:560px;margin:0 auto;background:#fff;color:var(--text);border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+  .ev-price .tag{display:inline-block;background:#ffe9e4;color:#b0301f;font-weight:800;font-size:13px;border-radius:99px;padding:5px 12px}
+  .ev-price h3{font-size:22px;margin:12px 0 4px}
+  .ev-price .p s{color:#a7a3b8}
+  .ev-price .p b{font-size:40px;font-weight:800;display:block;line-height:1.2}
+  .ev-price .p em{font-style:normal;color:var(--coral);font-weight:800}
+  .ev-price ul{list-style:none;text-align:left;margin:18px 0;display:grid;gap:8px;font-size:15px}
+  .ev-price li::before{content:"✓";color:#2b8a5a;font-weight:800;margin-right:8px}
+  .missions{display:grid;gap:12px;max-width:760px;margin:0 auto}
+  .mission{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+  .mission .no{flex:none;width:48px;height:48px;border-radius:14px;background:var(--gold);color:#2a0f1f;font-weight:800;display:grid;place-items:center}
+  .mission b{display:block;font-size:16px}
+  .mission span{font-size:14px;color:#d7bcc3}
+  .terms{font-size:12px;color:#a98f96;line-height:1.8;max-width:760px;margin:0 auto}
+  .dock{background:#2a0f1f;border-top-color:#4a2032;color:#fff}
+  .dock .info{color:#d7bcc3}.dock .info b{color:#fff}
+  @media (min-width:720px){.bene{grid-template-columns:repeat(3,1fr)}.missions{grid-template-columns:repeat(3,1fr)}.mission{flex-direction:column;text-align:center}}
+  @media (min-width:1024px){.dock{display:none}}
+</style>
+</head>
+<body>
+<header class="hd" style="background:rgba(26,10,20,.9)">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="운담 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#5b1a3b"/><path d="M20 7a10 10 0 100 18 8.5 8.5 0 010-18z" fill="#e0b25c"/><circle cx="11" cy="12" r="1.4" fill="#fff"/></svg>
+      <span>운담<br><small>UNDAM</small></span>
+    </a>
+    <a href="#buy" class="btn btn-gold btn-sm">40% 받기</a>
+  </div>
+</header>
+
+<main>
+<section class="ev-hero" aria-labelledby="ev-h">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <span class="kicker">EARLY BIRD · ~12.31</span>
+    <h1 id="ev-h">丁未<small>2027 정미년 신년운세</small></h1>
+    <p>붉은 양의 해, 나에게 오는 기회는 언제일까요? 새해가 오기 전에 미리 읽어 두세요.</p>
+    <svg class="ram" viewBox="0 0 200 140" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#e0b25c"/></linearGradient></defs>
+      <circle cx="100" cy="70" r="62" fill="none" stroke="url(#g)" stroke-width="1" opacity=".5"/>
+      <path d="M64 58c-18-8-22 22-4 22 8 0 8-10 2-10M136 58c18-8 22 22 4 22-8 0-8-10-2-10" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M72 56c0-16 56-16 56 0 0 22-10 46-28 46S72 78 72 56z" fill="none" stroke="url(#g)" stroke-width="3"/>
+      <circle cx="88" cy="64" r="3" fill="#fff3d6"/><circle cx="112" cy="64" r="3" fill="#fff3d6"/>
+      <path d="M94 86q6 5 12 0" fill="none" stroke="#fff3d6" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <div data-deadline="2027-01-01T00:00:00+09:00" data-hide-on-end aria-live="off">
+      <p class="count-l">얼리버드 종료까지</p>
+      <div class="count" role="timer" aria-label="얼리버드 종료까지 남은 시간">
+        <div><b data-u>00</b><small>DAYS</small></div>
+        <div><b data-u>00</b><small>HRS</small></div>
+        <div><b data-u>00</b><small>MIN</small></div>
+        <div><b data-u>00</b><small>SEC</small></div>
+      </div>
+    </div>
+    <a href="#buy" class="btn btn-cta" style="margin-top:14px">신년운세 40% 할인가로 보기</a>
+  </div>
+</section>
+
+<section class="ev-sec" aria-labelledby="cp-h" style="background:#14070f">
+  <div class="wrap">
+    <h2 id="cp-h">결제할 때 쓰는 <em>추가 쿠폰</em></h2>
+    <p class="sub">얼리버드 할인에 한 번 더! 장바구니 금액에 맞춰 자동 적용돼요.</p>
+    <div class="coupons">
+      <button class="coupon" type="button" aria-pressed="false"><small>2만원 이상</small><b>10%</b><span>받기</span></button>
+      <button class="coupon" type="button" aria-pressed="false"><small>3만원 이상</small><b>15%</b><span>받기</span></button>
+      <button class="coupon" type="button" aria-pressed="false"><small>5만원 이상</small><b>20%</b><span>받기</span></button>
+    </div>
+    <button class="btn btn-gold get-all" type="button" id="getAll">쿠폰 한 번에 받기</button>
+  </div>
+</section>
+
+<section class="ev-sec" aria-labelledby="bn-h">
+  <div class="wrap">
+    <h2 id="bn-h">2027 신년운세에서<br><em>이런 걸</em> 알려 드려요</h2>
+    <p class="sub">월별 흐름부터 꼭 잡아야 할 시기까지, 한 해 계획표처럼</p>
+    <div class="bene">
+      <article class="bene-card reveal"><div class="top">POINT 01</div><div class="in"><h3>12달 운세 캘린더</h3><p>좋은 달·조심할 달을 달력처럼 한눈에</p>
+        <div class="month-strip" aria-hidden="true"><span class="g">1월</span><span>2월</span><span class="g">3월</span><span class="b">4월</span><span class="b">5월</span><span class="b">6월</span></div></div></article>
+      <article class="bene-card reveal"><div class="top">POINT 02</div><div class="in"><h3>재물 · 연애 · 직장 · 건강</h3><p>네 가지 영역별 점수와 행동 조언, 올해 키워드 3개</p></div></article>
+      <article class="bene-card reveal"><div class="top">POINT 03</div><div class="in"><h3>꼭 잡아야 할 시기 3가지</h3><p>이직·계약·고백처럼 큰 결정을 하기 좋은 타이밍</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="ev-sec" id="buy" aria-labelledby="buy-h" style="background:#14070f">
+  <div class="wrap">
+    <div class="ev-price">
+      <span class="tag">12월 31일까지 얼리버드</span>
+      <h3 id="buy-h">2027 정미년 신년운세</h3>
+      <div class="p"><s>39,000원</s><b>23,400원</b><em>40% 할인</em></div>
+      <ul>
+        <li>12달 운세 캘린더 + 영역별 점수</li>
+        <li>PDF 평생 소장</li>
+        <li>상담사에게 추가 질문 1회 무료</li>
+        <li>불만족 시 24시간 안 전액 환불</li>
+      </ul>
+      <a href="index.html#start" class="btn btn-cta btn-block">생년월일 입력하고 구매하기</a>
+      <p class="mock-note" style="margin-top:10px">가격·환불 조건은 시안용 예시입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ev-sec" aria-labelledby="ms-h">
+  <div class="wrap">
+    <h2 id="ms-h">함께하면 <em>더 받는</em> 미션</h2>
+    <p class="sub">SNS 공유가 곧 다음 고객 유입이 되도록</p>
+    <div class="missions">
+      <div class="mission reveal"><span class="no">01</span><div><b>친구 초대</b><span>초대한 친구가 가입하면 둘 다 3,000P</span></div></div>
+      <div class="mission reveal"><span class="no">02</span><div><b>인스타 결과 공유</b><span>#운담신년운세 태그 시 상담 15분 쿠폰</span></div></div>
+      <div class="mission reveal"><span class="no">03</span><div><b>후기 작성</b><span>사진 후기 작성 시 5,000P 즉시 지급</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ev-sec" style="padding-top:0">
+  <div class="wrap">
+    <p class="terms">유의사항 — 얼리버드 가격은 2026년 12월 31일 23:59(한국 시간)까지 결제한 건에 적용됩니다. 쿠폰은 1인 1회, 중복 사용 불가 조건은 실제 정책에 맞게 확정해야 합니다. 사주·운세 풀이는 참고용 정보이며 의학·법률·투자 판단을 대신하지 않습니다.</p>
+  </div>
+</section>
+</main>
+
+<div class="dock" aria-label="빠른 구매">
+  <div class="info"><b>23,400원 (40%)</b>12월 31일 마감</div>
+  <a href="#buy" class="btn btn-cta btn-sm" style="min-height:48px">지금 받기</a>
+</div>
+
+<script src="main.js"></script>
+<script>
+  document.querySelectorAll(".coupon").forEach((c) => c.addEventListener("click", () => c.setAttribute("aria-pressed", "true")));
+  document.getElementById("getAll").addEventListener("click", (e) => {
+    document.querySelectorAll(".coupon").forEach((c) => c.setAttribute("aria-pressed", "true"));
+    e.currentTarget.textContent = "쿠폰 3장을 모두 받았어요";
+  });
+  // 이벤트 페이지에는 .hero가 없으므로 첫 화면을 기준으로 하단 바 표시
+  const d = document.querySelector(".dock"), h = document.querySelector(".ev-hero");
+  new IntersectionObserver(([x]) => d.classList.toggle("show", !x.isIntersecting)).observe(h);
+</script>
+</body>
+</html>

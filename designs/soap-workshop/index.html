@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>허브블랑 HERB BLANC · 천연비누·천연화장품·플라워 공방</title>
+<meta name="description" content="천연비누, 천연화장품, 테라리움, 플라워, 가드닝 클래스. 원하는 날짜를 골라 바로 예약하고 결제하세요.">
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f2ea;--ivory:#fcfaf6;--line:#e4dbcd;--ink:#2c2b26;--sub:#6d675c;--mute:#9a9284;
+  --sage:#6e7c62;--olive:#3d4536;--clay:#b5714c;--clay-soft:#f1e1d4;--rose:#d9a99a;
+  --serif:"Noto Serif KR",serif;--latin:"Cormorant Garamond",serif;--sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --r:18px;--wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.7 var(--sans);letter-spacing:-.01em;word-break:keep-all}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.eyebrow{font:500 13px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sage)}
+.h2{font:600 clamp(26px,3.2vw,38px)/1.35 var(--serif);margin:14px 0 0;letter-spacing:-.02em}
+.lead{color:var(--sub);margin:14px 0 0;max-width:560px}
+section{padding:110px 0}
+.sample{display:inline-block;font:600 11px/1 var(--sans);color:var(--clay);background:var(--clay-soft);padding:5px 8px;border-radius:99px;vertical-align:middle;letter-spacing:0}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:40;background:rgba(252,250,246,.86);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hd.on{border-color:var(--line)}
+.hd .wrap{display:flex;align-items:center;height:72px;gap:32px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font:600 24px/1 var(--latin);letter-spacing:.14em}
+.logo span{font:500 12px/1 var(--serif);color:var(--sub)}
+.nav{display:flex;gap:28px;margin-left:auto;font-size:15px;color:var(--sub)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 26px;border-radius:99px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.dark{background:var(--olive);color:#fff}
+.btn.dark:hover{background:#2f362a;transform:translateY(-1px);box-shadow:0 10px 24px -12px rgba(61,69,54,.7)}
+.btn.line{border:1px solid var(--ink);background:transparent}
+.btn.line:hover{background:var(--ink);color:#fff}
+.hd .btn{height:42px;padding:0 20px;font-size:14px}
+
+/* 히어로 */
+.hero{padding:56px 0 90px;background:linear-gradient(180deg,var(--ivory),var(--paper))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{font:600 clamp(34px,4.6vw,58px)/1.28 var(--serif);margin:22px 0 0;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--sage)}
+.hero p{color:var(--sub);font-size:17px;margin:22px 0 0;max-width:470px}
+.hero .cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.facts b{display:block;font:600 26px/1.3 var(--serif)}
+.facts span{font-size:13px;color:var(--mute)}
+.art{position:relative;aspect-ratio:4/4.4;border-radius:240px 240px 24px 24px;overflow:hidden;background:#e9e1d3}
+.art svg{width:100%;height:100%}
+.art .tag{position:absolute;left:20px;bottom:20px;background:rgba(252,250,246,.92);border-radius:14px;padding:14px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px -16px rgba(0,0,0,.35)}
+.tag i{width:42px;height:42px;border-radius:50%;background:var(--clay-soft);display:grid;place-items:center;font-style:normal;color:var(--clay);font-weight:700}
+.tag b{display:block;font-size:15px}.tag span{font-size:13px;color:var(--sub)}
+
+/* 소개 */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.about .quote{font:500 clamp(22px,2.4vw,30px)/1.6 var(--serif);letter-spacing:-.02em}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.values div{background:var(--paper);border-radius:var(--r);padding:22px}
+.values b{display:block;font-size:15px;margin-top:12px}
+.values p{margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
+.values svg{width:30px;height:30px;color:var(--sage)}
+
+/* 프로그램 */
+.prog{background:var(--paper)}
+.prog .top{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:#efe7da;border-radius:99px;padding:5px}
+.tabs button{height:42px;padding:0 20px;border-radius:99px;font-size:15px;color:var(--sub);font-weight:500}
+.tabs button[aria-selected=true]{background:var(--ivory);color:var(--ink);font-weight:700;box-shadow:0 2px 8px -4px rgba(0,0,0,.2)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}
+.card{background:var(--ivory);border-radius:var(--r);overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;border:1px solid transparent}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(61,69,54,.55);border-color:var(--line)}
+.card .pic{aspect-ratio:1/1;background:#ece4d6;position:relative}
+.card .pic svg{width:100%;height:100%}
+.card .badge{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;background:rgba(252,250,246,.92);padding:6px 10px;border-radius:99px}
+.card .badge.hot{background:var(--clay);color:#fff}
+.card .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font:600 18px/1.4 var(--serif);margin:0}
+.card .meta{font-size:13px;color:var(--mute)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.card .price{font-weight:700;font-size:17px}
+.card .seat{font-size:12px;font-weight:600;color:var(--sage);background:#e8ecdf;padding:5px 9px;border-radius:99px}
+.card .seat.low{color:var(--clay);background:var(--clay-soft)}
+
+/* 예약 흐름 안내 */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.flow div{padding:26px 22px 0 0}
+.flow b{font:600 32px/1 var(--latin);color:var(--rose)}
+.flow h4{margin:12px 0 4px;font-size:16px}
+.flow p{margin:0;font-size:14px;color:var(--sub)}
+
+/* 갤러리 */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:14px;margin-top:44px}
+.gal figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:#ece4d6}
+.gal figure:nth-child(1){grid-row:span 2;grid-column:span 2}
+
+.gal svg{width:100%;height:100%}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(44,43,38,.45);padding:5px 10px;border-radius:99px;backdrop-filter:blur(6px)}
+
+/* 후기 */
+.reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.reviews blockquote{margin:0;background:var(--paper);border-radius:var(--r);padding:28px}
+.reviews p{margin:0;font:400 16px/1.8 var(--serif)}
+.reviews cite{display:block;margin-top:18px;font-style:normal;font-size:13px;color:var(--mute)}
+.stars{color:var(--clay);letter-spacing:2px;font-size:14px;margin-bottom:10px}
+
+/* FAQ */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:16px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{margin:0 0 22px;color:var(--sub);font-size:15px}
+
+/* 위치 */
+.loc{background:var(--olive);color:#efeadf}
+.loc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:60px;align-items:center}
+.loc .eyebrow{color:#b9c4a9}
+.loc dl{display:grid;grid-template-columns:80px 1fr;gap:12px 16px;margin:30px 0 0;font-size:15px}
+.loc dt{color:#a9b19c}
+.loc dd{margin:0}
+.map{border-radius:var(--r);overflow:hidden;aspect-ratio:16/11;background:#e7e1d4}
+.map svg{width:100%;height:100%}
+.loc .btn.line{border-color:#efeadf;color:#efeadf;margin-top:30px}
+.loc .btn.line:hover{background:#efeadf;color:var(--olive)}
+
+footer{padding:48px 0 120px;font-size:13px;color:var(--mute);background:#f1ebe0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* 예약 패널 */
+.sheet{position:fixed;inset:0;z-index:80;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(32,30,26,.5);animation:fade .25s}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--ivory);display:flex;flex-direction:column;animation:slide .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade{from{opacity:0}}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.panel .ph{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.panel .ph b{font-size:16px}
+.x{margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:var(--paper)}
+.pb{overflow:auto;flex:1;padding:0 22px 30px}
+.pv{display:flex;gap:18px;align-items:center;padding:22px 0}
+.pv .thumb{width:96px;height:96px;flex:none;border-radius:14px;overflow:hidden;background:#ece4d6}
+.pv h3{margin:0;font:600 20px/1.4 var(--serif)}
+.pv p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
+.info div{background:var(--paper);border-radius:12px;padding:12px;font-size:13px;color:var(--sub)}
+.info b{display:block;color:var(--ink);font-size:15px;margin-top:2px}
+.step{margin-top:26px}
+.step h4{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+.step h4 i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--olive);color:#fff;font-size:12px;display:grid;place-items:center}
+.cal{border:1px solid var(--line);border-radius:16px;padding:14px}
+.cal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .mh b{font-size:15px}
+.cal .mh button{width:34px;height:34px;border-radius:50%}
+.cal .mh button:hover:not(:disabled){background:var(--paper)}
+.cal .mh button:disabled{opacity:.25;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.days span{font-size:12px;color:var(--mute);padding:4px 0}
+.days button{height:46px;border-radius:12px;font-size:14px;position:relative}
+.days button:disabled{color:#cfc7b9;cursor:default}
+.days button.has::after{content:"";position:absolute;bottom:6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--sage)}
+.days button.full::after{background:#cfc7b9}
+.days button:not(:disabled):hover{background:var(--paper)}
+.days button[aria-pressed=true]{background:var(--olive);color:#fff}
+.days button[aria-pressed=true]::after{background:#fff}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.slots button{border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.slots button b{font-size:15px}
+.slots button span{font-size:12px;color:var(--sage);font-weight:600}
+.slots button span.low{color:var(--clay)}
+.slots button:disabled{background:var(--paper);color:var(--mute);cursor:default}
+.slots button:disabled span{color:var(--mute)}
+.slots button[aria-pressed=true]{border-color:var(--olive);box-shadow:inset 0 0 0 1px var(--olive)}
+.empty{font-size:14px;color:var(--mute);background:var(--paper);border-radius:12px;padding:16px;text-align:center}
+.count{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);font-size:18px}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{min-width:20px;text-align:center;font-weight:700}
+.form{display:grid;gap:8px}
+.form input{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:#fff}
+.form input:focus{outline:none;border-color:var(--olive)}
+.pf{border-top:1px solid var(--line);padding:16px 22px calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px;background:var(--ivory)}
+.pf .sum{font-size:13px;color:var(--sub)}
+.pf .sum b{display:block;font-size:20px;color:var(--ink)}
+.pf .btn{margin-left:auto;min-width:180px}
+.pf .btn:disabled{background:#c9c2b5;cursor:not-allowed;transform:none;box-shadow:none}
+.err{color:#b4442f;font-size:13px;margin:8px 0 0;min-height:1em}
+
+/* 완료 */
+.done{text-align:center;padding:36px 0 10px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#e8ecdf;color:var(--sage);display:grid;place-items:center;margin:0 auto}
+.done h3{font:600 22px/1.4 var(--serif);margin:18px 0 6px}
+.done p{color:var(--sub);margin:0;font-size:15px}
+.receipt{background:var(--paper);border-radius:16px;padding:18px;margin-top:24px;text-align:left;font-size:14px;display:grid;grid-template-columns:90px 1fr;gap:8px}
+.receipt dt{color:var(--mute)}.receipt dd{margin:0;font-weight:600}
+.sms{margin-top:22px;text-align:left}
+.sms small{color:var(--mute);font-size:12px}
+.bubble{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:16px 18px;font-size:14px;line-height:1.7;white-space:pre-line;box-shadow:0 10px 24px -20px rgba(0,0,0,.4)}
+
+/* 모바일 하단 버튼 */
+.dock{display:none}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{display:none}
+  .hd .btn{margin-left:auto}
+}
+@media (max-width:760px){
+  section{padding:72px 0}
+  .wrap{padding:0 20px}
+  .hd .wrap{height:60px}
+  .hd .btn{display:none}
+  .logo b{font-size:21px}
+  .hero{padding:20px 0 64px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero .art{order:-1;aspect-ratio:4/3.4;border-radius:180px 180px 20px 20px}
+  .hero h1{margin-top:16px}
+  .hero p{font-size:16px}
+  .hero .cta .btn{flex:1}
+  .hero .facts{gap:0;justify-content:space-between;margin-top:36px}
+  .about .wrap,.faq .wrap,.loc .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .values{grid-template-columns:minmax(0,1fr);gap:10px}
+  .values div{display:grid;grid-template-columns:30px 1fr;gap:0 14px;padding:18px}
+  .values b{margin:0}.values p{grid-column:2}
+  .tabs{width:100%}.tabs button{flex:1;padding:0}
+  .grid{gap:12px;margin-top:28px}
+  .card .body{padding:14px 14px 16px}
+  .card h3{font-size:15px}
+  .card .price{font-size:15px}
+  .card .seat{display:none}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
+  .gal figure:nth-child(4){grid-row:span 1}
+  .reviews{grid-template-columns:minmax(0,1fr)}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(252,250,246,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);gap:10px}
+  .dock .btn{flex:1;height:52px}
+  .dock .call{flex:0 0 52px;padding:0;border:1px solid var(--line);background:var(--ivory)}
+  .panel{top:auto;height:92%;border-radius:22px 22px 0 0;animation-name:up}
+  @keyframes up{from{transform:translateY(40px);opacity:0}}
+  .pf .btn{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+<div style="position:relative;z-index:2147483647;background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px">Portfolio concept by an independent web developer. Not an official website · 포트폴리오용 제안 시안이며 공식 사이트가 아닙니다. 내용은 예시입니다.</div>
+
+<!-- 공용 일러스트 정의 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <symbol id="leaf" viewBox="0 0 40 80"><path d="M20 78C20 50 20 30 20 2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M20 20C8 16 4 8 6 2c8 2 14 8 14 18zM20 36C32 32 36 24 34 18c-8 2-14 8-14 18zM20 52C8 48 4 40 6 34c8 2 14 8 14 18zM20 66c12-4 16-12 14-18-8 2-14 8-14 18z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="허브블랑 처음으로"><b>HERB BLANC</b><span>허브블랑</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#about">공방 소개</a><a href="#program">프로그램</a><a href="#gallery">갤러리</a><a href="#faq">자주 묻는 질문</a><a href="#location">오시는 길</a>
+    </nav>
+    <a class="btn dark" href="#program">클래스 예약</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Natural Craft Studio</span>
+      <h1>손끝으로 만드는<br><em>자연의 시간</em></h1>
+      <p>천연비누와 천연화장품, 테라리움과 꽃. 하루 두 시간, 향과 식물에 집중하는 조용한 공방입니다. 원하는 날짜를 골라 바로 예약하세요.</p>
+      <div class="cta">
+        <a class="btn dark" href="#program">원데이 클래스 보기</a>
+        <a class="btn line" href="#program" data-tab="정규반">정규반 상담</a>
+      </div>
+      <div class="facts">
+        <div><b>5</b><span>클래스 분야</span></div>
+        <div><b>6명</b><span>회차당 소수 정원</span></div>
+        <div><b>2h</b><span>원데이 소요 시간</span></div>
+      </div>
+    </div>
+    <div class="art reveal" aria-label="공방 작업대 일러스트">
+      <svg viewBox="0 0 440 484" preserveAspectRatio="xMidYMid slice">
+        <rect width="440" height="484" fill="#e8dfcf"/>
+        <rect y="300" width="440" height="184" fill="#d7c8b0"/>
+        <rect y="296" width="440" height="8" fill="#c6b498"/>
+        <circle cx="330" cy="120" r="70" fill="#f3ece0"/>
+        <g color="#8a9878" transform="translate(60 120) rotate(-8)"><use href="#leaf" width="70" height="140"/></g>
+        <g color="#6e7c62" transform="translate(110 90) rotate(6)"><use href="#leaf" width="80" height="160"/></g>
+        <!-- 유리병 -->
+        <path d="M90 300V196q0-12 12-12h4v-14h40v14h4q12 0 12 12v104z" fill="#f4efe6" opacity=".75" stroke="#bfae93"/>
+        <rect x="104" y="160" width="44" height="12" rx="3" fill="#b5714c"/>
+        <!-- 비누 -->
+        <g><rect x="200" y="252" width="96" height="48" rx="12" fill="#efe3cf"/><rect x="200" y="252" width="96" height="14" rx="7" fill="#f7efe2"/>
+        <rect x="216" y="212" width="80" height="42" rx="11" fill="#d9a99a"/><rect x="216" y="212" width="80" height="12" rx="6" fill="#e6bcae"/>
+        <rect x="232" y="176" width="64" height="38" rx="10" fill="#a9b597"/><rect x="232" y="176" width="64" height="11" rx="5" fill="#bcc7aa"/></g>
+        <!-- 화분 -->
+        <path d="M320 300l8-56h56l8 56z" fill="#b5714c"/><rect x="322" y="236" width="68" height="12" rx="3" fill="#c98a66"/>
+        <g color="#5f6c54" transform="translate(334 120)"><use href="#leaf" width="44" height="118"/></g>
+        <g color="#7d8b6f" transform="translate(352 150) rotate(18)"><use href="#leaf" width="36" height="92"/></g>
+        <!-- 꽃 -->
+        <g transform="translate(46 330)"><rect width="150" height="10" rx="5" fill="#c6b498" opacity=".6"/></g>
+        <g fill="#d9a99a"><circle cx="70" cy="356" r="9"/><circle cx="84" cy="350" r="7"/><circle cx="62" cy="344" r="6"/></g>
+        <path d="M74 360c20 10 50 14 80 8" stroke="#6e7c62" stroke-width="2" fill="none"/>
+        <rect width="440" height="484" filter="url(#grain)"/>
+      </svg>
+      <div class="tag"><i>12</i><div><b>이번 주 원데이 예약 가능</b><span>남은 자리 12석 <span class="sample">예시</span></span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">About</span>
+      <h2 class="h2">허브블랑은<br>향과 식물로 쉬어 가는 공방입니다</h2>
+      <p class="lead">원데이 클래스로 가볍게 시작하고, 취미반과 정규반으로 깊이를 더할 수 있습니다. 모든 재료는 성분을 확인한 천연 원료만 씁니다.</p>
+    </div>
+    <div class="reveal">
+      <p class="quote">“바쁜 하루에서 두 시간을 떼어 내,<br>내 손으로 쓸 것을 직접 만드는 경험.”</p>
+      <div class="values">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-5-3-8-7-8-12a8 8 0 0 1 16 0c0 5-3 9-8 12z"/><path d="M12 21V9"/></svg><b>천연 원료</b><p>성분표를 함께 드려 집에서도 안심하고 씁니다.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15c3 0 6 2 6 5"/></svg><b>소수 정원</b><p>회차당 최대 6명, 한 분씩 꼼꼼히 봐 드립니다.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/></svg><b>포장까지 완성</b><p>선물용 포장 상태로 가져가실 수 있습니다.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prog" id="program">
+  <div class="wrap">
+    <div class="top reveal">
+      <div>
+        <span class="eyebrow">Program</span>
+        <h2 class="h2">원하는 수업을 고르고<br>바로 예약하세요</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="수업 종류">
+        <button role="tab" aria-selected="true" data-cat="원데이">원데이</button>
+        <button role="tab" aria-selected="false" data-cat="취미반">취미반</button>
+        <button role="tab" aria-selected="false" data-cat="정규반">정규반</button>
+      </div>
+    </div>
+    <div class="grid" id="grid" role="tabpanel"></div>
+    <div class="flow reveal" aria-label="예약 방법">
+      <div><b>01</b><h4>수업 선택</h4><p>상세 내용과 준비물을 확인합니다.</p></div>
+      <div><b>02</b><h4>날짜·시간 선택</h4><p>회차별 남은 자리가 실시간으로 보입니다.</p></div>
+      <div><b>03</b><h4>온라인 결제</h4><p>카드, 간편결제, 무통장 입금 가능.</p></div>
+      <div><b>04</b><h4>예약 확정 문자</h4><p>결제 즉시 알림톡과 문자로 안내됩니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="h2">공방의 하루</h2>
+      <p class="lead">수강생 작품과 공방 풍경입니다. 실제 사이트에서는 공방 사진으로 채워집니다.</p>
+    </div>
+    <div class="gal reveal" id="gal"></div>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Review</span>
+      <h2 class="h2">수강생 후기 <span class="sample">예시</span></h2>
+    </div>
+    <div class="reviews reveal">
+      <blockquote><div class="stars" aria-label="별점 5점">★★★★★</div><p>처음인데도 선생님이 하나하나 알려 주셔서 예쁜 비누가 나왔어요. 향이 은은해서 선물했더니 다들 좋아했어요.</p><cite>천연 비누 원데이 · 예시 후기</cite></blockquote>
+      <blockquote><div class="stars" aria-label="별점 5점">★★★★★</div><p>예약할 때 남은 자리가 바로 보여서 편했어요. 결제하자마자 문자로 위치랑 준비물이 와서 헤맬 일이 없었습니다.</p><cite>테라리움 원데이 · 예시 후기</cite></blockquote>
+      <blockquote><div class="stars" aria-label="별점 5점">★★★★★</div><p>취미반 4주 동안 토너, 크림, 립밤까지 만들었어요. 성분 공부가 되니까 화장품 고르는 눈이 달라졌어요.</p><cite>천연 화장품 취미반 · 예시 후기</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="h2">자주 묻는 질문</h2>
+      <p class="lead">더 궁금한 점은 카카오톡 채널로 물어봐 주세요.</p>
+    </div>
+    <div class="reveal">
+      <details open><summary>예약 변경이나 취소는 어떻게 하나요?</summary><p>수업 3일 전까지는 전액 환불, 2일 전부터 전날까지는 50% 환불됩니다. 마이페이지의 예약 내역에서 직접 변경하거나 취소할 수 있습니다.</p></details>
+      <details><summary>처음인데 혼자 가도 괜찮을까요?</summary><p>원데이 클래스 수강생 대부분이 처음 오시는 분입니다. 재료와 도구는 모두 준비되어 있어 빈손으로 오시면 됩니다.</p></details>
+      <details><summary>단체 수업이나 출강도 가능한가요?</summary><p>7명 이상 단체, 기업 워크숍, 학교 출강이 가능합니다. 문의하기에 인원과 희망 날짜를 남겨 주시면 견적을 보내 드립니다.</p></details>
+      <details><summary>주차할 수 있나요?</summary><p>건물 뒤편에 2대 주차할 수 있습니다. 만차일 때는 근처 공영주차장을 안내해 드립니다.</p></details>
+      <details><summary>정규반을 마치면 자격증이 나오나요?</summary><p>천연화장품 정규반은 민간 자격 과정과 연계해 운영합니다. 과정별 상세 안내를 확인해 주세요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="loc" id="location">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Location</span>
+      <h2 class="h2">오시는 길</h2>
+      <dl>
+        <dt>주소</dt><dd>서울시 ○○구 ○○로 00, 2층 <span class="sample">예시</span></dd>
+        <dt>운영</dt><dd>화–일 10:00–20:00 · 월요일 휴무</dd>
+        <dt>문의</dt><dd>카카오톡 채널 @허브블랑 · 010-0000-0000</dd>
+        <dt>주차</dt><dd>건물 뒤편 2대</dd>
+      </dl>
+      <a class="btn line" href="#location">네이버 지도에서 길찾기</a>
+    </div>
+    <div class="map reveal" aria-label="지도 자리">
+      <svg viewBox="0 0 560 385" preserveAspectRatio="xMidYMid slice">
+        <rect width="560" height="385" fill="#ebe6da"/>
+        <g stroke="#fff" stroke-width="16" fill="none"><path d="M-10 120H580M-10 280H580M150-10V400M400-10V400"/></g>
+        <g stroke="#fff" stroke-width="6" fill="none" opacity=".8"><path d="M-10 200H580M270-10V400M60 -10L520 400"/></g>
+        <rect x="430" y="300" width="110" height="70" rx="8" fill="#d6dccb"/><rect x="20" y="20" width="110" height="80" rx="8" fill="#d6dccb"/>
+        <g transform="translate(280 175)"><circle r="30" fill="#b5714c" opacity=".18"/><path d="M0 12c-10-12-16-20-16-28a16 16 0 0 1 32 0c0 8-6 16-16 28z" fill="#b5714c" transform="translate(0 -6)"/><circle cy="-22" r="6" fill="#fff"/></g>
+        <text x="300" y="168" font-family="Pretendard Variable,sans-serif" font-size="15" font-weight="700" fill="#3d4536">허브블랑</text>
+      </svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink);letter-spacing:.14em">HERB BLANC</b><br>상호 허브블랑 · 대표 000 · 사업자등록번호 000-00-00000</div>
+    <div>시안 · 실제 정보로 교체 예정</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn call" href="#location" aria-label="오시는 길"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+  <a class="btn dark" href="#program">클래스 예약하기</a>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="dim" data-close></div>
+  <div class="panel" tabindex="-1" style="outline:none" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div class="ph"><b id="pHead">클래스 예약</b><button class="x" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="pb" id="pBody"></div>
+    <div class="pf" id="pFoot">
+      <div class="sum">결제 금액<b id="total">0원</b></div>
+      <button class="btn dark" id="pay" disabled>날짜를 선택하세요</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 수업 데이터: 실제 사이트에서는 아임웹 예약 상품으로 관리 (가격은 예시) */
+const ILL = {
+  soap:`<rect width="200" height="200" fill="#efe6d6"/><rect x="40" y="112" width="120" height="50" rx="12" fill="#f6ecdc"/><rect x="40" y="112" width="120" height="14" rx="7" fill="#fbf4ea"/><rect x="56" y="70" width="96" height="44" rx="11" fill="#d9a99a"/><rect x="56" y="70" width="96" height="12" rx="6" fill="#e6bcae"/><rect x="72" y="34" width="72" height="38" rx="10" fill="#a9b597"/><rect x="72" y="34" width="72" height="10" rx="5" fill="#bcc7aa"/><g color="#6e7c62" transform="translate(150 96) rotate(30)"><use href="#leaf" width="22" height="50"/></g>`,
+  cosme:`<rect width="200" height="200" fill="#ece5d9"/><rect x="48" y="66" width="44" height="100" rx="10" fill="#f5efe4" stroke="#cbbca3"/><rect x="58" y="44" width="24" height="24" rx="4" fill="#3d4536"/><rect x="56" y="100" width="28" height="30" rx="3" fill="#e4d8c4"/><rect x="104" y="112" width="58" height="54" rx="12" fill="#f5efe4" stroke="#cbbca3"/><rect x="100" y="96" width="66" height="20" rx="6" fill="#b5714c"/><circle cx="133" cy="140" r="9" fill="#d9a99a" opacity=".7"/>`,
+  terra:`<rect width="200" height="200" fill="#e7e2d5"/><path d="M50 170q-12-70 50-110 62 40 50 110z" fill="#f4f1ea" opacity=".7" stroke="#bfb39c"/><path d="M58 150h84q-2 14-6 20H64q-4-6-6-20z" fill="#8f7a5d"/><path d="M60 140h80v10H60z" fill="#c9b796"/><g color="#5f6c54" transform="translate(82 84)"><use href="#leaf" width="24" height="58"/></g><g color="#8a9878" transform="translate(104 98) rotate(20)"><use href="#leaf" width="18" height="44"/></g><circle cx="122" cy="142" r="5" fill="#f0eadd"/>`,
+  flower:`<rect width="200" height="200" fill="#efe3db"/><path d="M84 116l-8 60M100 116v62M116 116l8 60" stroke="#6e7c62" stroke-width="3"/><path d="M76 140h48l-6 36H82z" fill="#f6ecdc" stroke="#d9c6ad"/><g fill="#d9a99a"><circle cx="78" cy="88" r="20"/><circle cx="122" cy="84" r="18"/></g><g fill="#e8c4b6"><circle cx="100" cy="70" r="22"/></g><g fill="#b5714c" opacity=".5"><circle cx="100" cy="70" r="7"/><circle cx="78" cy="88" r="6"/><circle cx="122" cy="84" r="6"/></g><g color="#8a9878" transform="translate(126 96) rotate(40)"><use href="#leaf" width="18" height="40"/></g>`,
+  garden:`<rect width="200" height="200" fill="#e6e3d6"/><path d="M58 176l8-62h68l8 62z" fill="#b5714c"/><rect x="60" y="104" width="80" height="14" rx="3" fill="#c98a66"/><g color="#5f6c54" transform="translate(74 30)"><use href="#leaf" width="30" height="76"/></g><g color="#7d8b6f" transform="translate(96 44) rotate(16)"><use href="#leaf" width="26" height="62"/></g><g color="#8a9878" transform="translate(66 52) rotate(-22)"><use href="#leaf" width="22" height="54"/></g>`,
+};
+const CLASSES = [
+  {id:"soap",cat:"원데이",ill:"soap",name:"천연 비누 원데이",time:"2시간",price:45000,cap:6,desc:"에센셜 오일로 향을 고르고, 비누 4개를 만들어 포장까지 완성합니다.",items:"비누 4개(100g), 선물 포장",badge:"인기"},
+  {id:"cosme",cat:"원데이",ill:"cosme",name:"천연 화장품 토너·크림",time:"2시간",price:55000,cap:6,desc:"피부 타입에 맞춰 토너 1병과 크림 1통을 만듭니다.",items:"토너 120ml, 크림 50g"},
+  {id:"terra",cat:"원데이",ill:"terra",name:"유리돔 테라리움",time:"2시간",price:60000,cap:6,desc:"이끼와 작은 식물로 나만의 유리돔 정원을 꾸밉니다.",items:"유리돔 1개, 관리 안내서",badge:"NEW"},
+  {id:"flower",cat:"원데이",ill:"flower",name:"계절 꽃다발",time:"1시간 30분",price:65000,cap:8,desc:"그 계절에 가장 예쁜 꽃으로 핸드타이드 꽃다발을 만듭니다.",items:"꽃다발 1개, 포장지"},
+  {id:"soap4",cat:"취미반",ill:"soap",name:"비누 취미반 (4회)",time:"주 1회 · 2시간",price:220000,cap:4,desc:"CP 비누, 디자인 비누, 샴푸바까지 4주 동안 배웁니다.",items:"비누 12개 이상"},
+  {id:"cosme4",cat:"취미반",ill:"cosme",name:"화장품 취미반 (4회)",time:"주 1회 · 2시간",price:240000,cap:4,desc:"토너, 세럼, 크림, 립밤을 만들며 성분을 공부합니다.",items:"화장품 6종"},
+  {id:"garden4",cat:"취미반",ill:"garden",name:"실내 가드닝 (4회)",time:"주 1회 · 1시간 30분",price:200000,cap:6,desc:"분갈이, 삽목, 행잉 플랜트까지 실내 정원 가꾸기.",items:"화분 3종"},
+  {id:"pro-cosme",cat:"정규반",ill:"cosme",name:"천연화장품 정규반 (8회)",time:"주 1회 · 3시간",price:680000,cap:4,desc:"처방 설계부터 제품 기획까지. 민간 자격 과정과 연계합니다.",items:"교재, 실습 재료 전체",badge:"자격 연계"},
+  {id:"pro-flower",cat:"정규반",ill:"flower",name:"플라워 정규반 (8회)",time:"주 1회 · 3시간",price:720000,cap:4,desc:"꽃다발, 꽃바구니, 센터피스, 웨딩 부케까지 단계별로 배웁니다.",items:"주차별 꽃 재료"},
+  {id:"pro-soap",cat:"정규반",ill:"soap",name:"비누 공예 정규반 (8회)",time:"주 1회 · 3시간",price:640000,cap:4,desc:"창업을 준비하는 분을 위한 레시피 설계와 판매용 디자인 과정.",items:"교재, 실습 재료 전체"},
+];
+const won = n => n.toLocaleString("ko-KR")+"원";
+const svg = (k,vb="0 0 200 200") => `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ILL[k]}<rect width="200" height="200" filter="url(#grain)"/></svg>`;
+
+/* 회차 생성: 날짜를 시드로 남은 자리를 고정 (실제로는 아임웹 예약 재고가 정원을 관리) */
+const TODAY = new Date(2026,11,10);
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function slotsFor(c,d){
+  const dow=d.getDay(); if(dow===1) return []; // 월요일 휴무
+  const times = c.cat==="원데이" ? (dow===0||dow===6?["11:00","14:00","17:00"]:["14:00","19:00"]) : (dow===3||dow===6?["10:30"]:[]);
+  return times.map(t=>{const r=seed(c.id+d.toDateString()+t)%(c.cap+3);const left=Math.max(0,Math.min(c.cap,r-1));return {t,left}});
+}
+function seatsThisWeek(c){let n=0;for(let i=1;i<=7;i++){const d=new Date(TODAY);d.setDate(d.getDate()+i);slotsFor(c,d).forEach(s=>n+=s.left)}return n}
+
+const grid=document.getElementById("grid");
+function renderGrid(cat){
+  grid.innerHTML=CLASSES.filter(c=>c.cat===cat).map(c=>{const n=seatsThisWeek(c);return `
+  <button class="card" data-id="${c.id}" aria-label="${c.name} 예약하기">
+    <div class="pic">${svg(c.ill)}${c.badge?`<span class="badge ${c.badge==="인기"?"hot":""}">${c.badge}</span>`:""}</div>
+    <div class="body"><h3>${c.name}</h3><span class="meta">${c.time} · 정원 ${c.cap}명</span>
+    <div class="row"><span class="price">${won(c.price)}</span><span class="seat ${n<6?"low":""}">${n?`이번 주 ${n}석`:"다음 주 오픈"}</span></div></div>
+  </button>`}).join("");
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));renderGrid(b.dataset.cat);
+});
+document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>document.querySelector(`.tabs [data-cat="${a.dataset.tab}"]`).click()));
+grid.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openBook(c.dataset.id)});
+renderGrid("원데이");
+
+/* 갤러리 */
+document.getElementById("gal").innerHTML=[["flower","계절 꽃다발"],["soap","오늘의 비누"],["terra","테라리움"],["garden","실내 가드닝"],["cosme","천연 크림"]]
+  .map(([k,t])=>`<figure>${svg(k)}<figcaption>${t}</figcaption></figure>`).join("");
+
+/* 예약 패널 */
+const sheet=document.getElementById("sheet"),pBody=document.getElementById("pBody"),pay=document.getElementById("pay"),total=document.getElementById("total"),pFoot=document.getElementById("pFoot");
+let S={},lastFocus;
+const WD=["일","월","화","수","목","금","토"];
+function openBook(id){
+  const c=CLASSES.find(x=>x.id===id);if(!c)return;
+  S={c,month:new Date(TODAY.getFullYear(),TODAY.getMonth(),1),date:null,slot:null,n:1};
+  lastFocus=document.activeElement;
+  sheet.classList.add("open");sheet.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+  pFoot.style.display="";draw();
+  setTimeout(()=>sheet.querySelector(".panel").focus(),50);
+}
+function closeBook(){sheet.classList.remove("open");sheet.setAttribute("aria-hidden","true");document.body.style.overflow="";lastFocus&&lastFocus.focus();if(location.hash.startsWith("#book"))history.replaceState(null,"",location.pathname)}
+sheet.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeBook()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet.classList.contains("open"))closeBook()});
+
+function calHTML(){
+  const m=S.month,y=m.getFullYear(),mo=m.getMonth(),first=new Date(y,mo,1).getDay(),last=new Date(y,mo+1,0).getDate();
+  const max=new Date(TODAY.getFullYear(),TODAY.getMonth()+2,1);
+  let h=`<div class="cal"><div class="mh"><button data-m="-1" aria-label="이전 달" ${m<=new Date(TODAY.getFullYear(),TODAY.getMonth(),1)?"disabled":""}>‹</button><b>${y}년 ${mo+1}월</b><button data-m="1" aria-label="다음 달" ${new Date(y,mo+1,1)>=max?"disabled":""}>›</button></div><div class="days">`;
+  h+=WD.map(w=>`<span>${w}</span>`).join("")+"<span></span>".repeat(first);
+  for(let d=1;d<=last;d++){
+    const dt=new Date(y,mo,d),past=dt<=TODAY,sl=past?[]:slotsFor(S.c,dt),open=sl.some(s=>s.left>0);
+    const sel=S.date&&dt.getTime()===S.date.getTime();
+    h+=`<button data-d="${d}" ${!sl.length?"disabled":""} class="${sl.length?(open?"has":"full"):""}" aria-pressed="${!!sel}" aria-label="${mo+1}월 ${d}일${sl.length?(open?" 예약 가능":" 마감"):" 수업 없음"}">${d}</button>`;
+  }
+  return h+"</div></div>";
+}
+function draw(){
+  const c=S.c,sl=S.date?slotsFor(c,S.date):[];
+  pBody.innerHTML=`
+    <div class="pv"><div class="thumb">${svg(c.ill)}</div><div><h3 id="pTitle">${c.name}</h3><p>${c.desc}</p></div></div>
+    <div class="info"><div>소요 시간<b>${c.time.replace("주 1회 · ","")}</b></div><div>정원<b>${c.cap}명</b></div><div>1인 금액<b>${won(c.price)}</b></div></div>
+    <p style="font-size:13px;color:var(--mute);margin:10px 0 0">가져가는 것: ${c.items} · 가격은 예시입니다</p>
+    <div class="step"><h4><i>1</i>날짜 선택</h4>${calHTML()}</div>
+    <div class="step"><h4><i>2</i>시간 선택</h4>${!S.date?`<div class="empty">달력에서 날짜를 먼저 고르세요</div>`:`<div class="slots">${sl.map(s=>`<button data-t="${s.t}" ${s.left?"":"disabled"} aria-pressed="${S.slot&&S.slot.t===s.t}"><b>${s.t}</b><span class="${s.left&&s.left<=2?"low":""}">${s.left?`잔여 ${s.left}석`:"마감"}</span></button>`).join("")}</div>`}</div>
+    <div class="step"><h4><i>3</i>인원과 예약자 정보</h4>
+      <div class="count"><span>인원</span><div class="stepper"><button data-n="-1" aria-label="인원 줄이기" ${S.n<=1?"disabled":""}>−</button><output aria-live="polite">${S.n}</output><button data-n="1" aria-label="인원 늘리기" ${!S.slot||S.n>=S.slot.left?"disabled":""}>+</button></div></div>
+      <div class="form" style="margin-top:8px"><input id="fName" placeholder="예약자 이름" autocomplete="name" value="${S.name||""}"><input id="fTel" placeholder="휴대폰 번호 (예약 문자 받을 번호)" inputmode="tel" autocomplete="tel" value="${S.tel||""}"></div>
+      <p class="err" id="err" role="alert"></p>
+    </div>`;
+  total.textContent=won(c.price*S.n);
+  pay.disabled=!S.slot;
+  pay.textContent=!S.date?"날짜를 선택하세요":!S.slot?"시간을 선택하세요":`${won(c.price*S.n)} 결제하기`;
+}
+pBody.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  S.name=(document.getElementById("fName")||{}).value;S.tel=(document.getElementById("fTel")||{}).value;
+  if(b.dataset.m){S.month=new Date(S.month.getFullYear(),S.month.getMonth()+ +b.dataset.m,1)}
+  else if(b.dataset.d){S.date=new Date(S.month.getFullYear(),S.month.getMonth(),+b.dataset.d);S.slot=null;S.n=1}
+  else if(b.dataset.t){S.slot=slotsFor(S.c,S.date).find(s=>s.t===b.dataset.t);S.n=Math.min(S.n,S.slot.left)}
+  else if(b.dataset.n){S.n+=+b.dataset.n}
+  else return;
+  draw();
+  const again=pBody.querySelector(b.dataset.d?`[data-d="${b.dataset.d}"]`:b.dataset.t?`[data-t="${b.dataset.t}"]`:b.dataset.m?`[data-m="${b.dataset.m}"]`:`[data-n="${b.dataset.n}"]`);again&&!again.disabled&&again.focus();
+});
+pay.onclick=()=>{
+  const name=document.getElementById("fName").value.trim(),tel=document.getElementById("fTel").value.replace(/\D/g,"");
+  const err=document.getElementById("err");
+  if(!name){err.textContent="예약자 이름을 입력하세요.";document.getElementById("fName").focus();return}
+  if(!/^01\d{8,9}$/.test(tel)){err.textContent="휴대폰 번호를 정확히 입력하세요. 예약 확정 문자를 보내 드립니다.";document.getElementById("fTel").focus();return}
+  done(name,tel);
+};
+function done(name,tel){
+  const c=S.c,d=S.date,ds=`${d.getMonth()+1}월 ${d.getDate()}일(${WD[d.getDay()]}) ${S.slot.t}`;
+  pFoot.style.display="none";
+  pBody.innerHTML=`<div class="done"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3 id="pTitle">예약이 확정되었습니다</h3><p>${name}님, 입력하신 번호로 안내 문자를 보냈어요.</p></div>
+    <dl class="receipt"><dt>수업</dt><dd>${c.name}</dd><dt>일시</dt><dd>${ds}</dd><dt>인원</dt><dd>${S.n}명</dd><dt>결제 금액</dt><dd>${won(c.price*S.n)}</dd></dl>
+    <div class="sms"><small>발송되는 문자 미리보기 · 아임웹 알림톡/문자 자동 발송</small>
+    <div class="bubble">[허브블랑] ${name}님, 예약이 확정되었습니다.
+■ ${c.name}
+■ ${ds} · ${S.n}명
+■ 위치: 서울시 ○○구 ○○로 00, 2층
+■ 준비물: 없음 (앞치마 제공)
+변경·취소는 수업 3일 전까지 마이페이지에서 가능합니다.
+수업 하루 전에 한 번 더 알려 드릴게요.</div></div>
+    <button class="btn line" data-close style="width:100%;margin-top:22px">확인</button>`;
+  pBody.querySelector(".btn").focus({focusVisible:false});
+}
+
+/* 해시로 바로 열기: #book=soap, #book=soap&demo (시안 캡처용) */
+function fromHash(){
+  const m=location.hash.match(/^#book=([\w-]+)(&demo)?/);if(!m)return;
+  openBook(m[1]);
+  if(m[2]){const c=S.c;for(let i=1;i<40;i++){const d=new Date(TODAY);d.setDate(d.getDate()+i);const s=slotsFor(c,d).find(x=>x.left>=2);if(s){S.month=new Date(d.getFullYear(),d.getMonth(),1);S.date=d;S.slot=s;S.n=2;S.name="김하늘";S.tel="010-1234-5678";break}}draw()}
+  if(location.hash.includes("&done")){S.name="김하늘";done("김하늘","01012345678")}
+}
+fromHash();
+
+/* 헤더, reveal */
+const hd=document.getElementById("hd");addEventListener("scroll",()=>hd.classList.toggle("on",scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

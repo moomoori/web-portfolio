@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>판매처 찾기 · 정품 확인 | 기능 추가 시안</title>
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<style>
+:root{--bg:#f5f7f8;--card:#fff;--line:#e3e8eb;--ink:#14212b;--sub:#56656f;--mute:#8b979f;--brand:#0f5c5a;--brand2:#14807c;--tint:#e6f2f1;--warn:#b7791f;--warn-bg:#fdf5e6;--bad:#c2410c;--bad-bg:#fdeee6;--ok:#15803d;--ok-bg:#e8f6ec;--r:16px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 기존 사이트 헤더 자리 */
+.demo-bar{background:#14212b;color:#c9d3d9;font-size:12px;text-align:center;padding:7px 12px}
+.demo-bar b{color:#fff}
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd .wrap{display:flex;align-items:center;height:68px;gap:36px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.gnb{display:flex;gap:26px;font-size:15px;color:var(--sub)}
+.gnb a.on{color:var(--brand);font-weight:700}
+.hd .tel{margin-left:auto;font-size:13px;color:var(--mute)}
+
+/* 페이지 상단 */
+.top{background:linear-gradient(160deg,#0f5c5a,#0b3f45);color:#fff;padding:52px 0 110px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(255,255,255,.05)}
+.top small{font-size:13px;font-weight:600;letter-spacing:.08em;color:#9fd3cf}
+.top h1{font-size:clamp(28px,3.4vw,40px);line-height:1.3;margin:10px 0 10px;letter-spacing:-.03em}
+.top p{margin:0;color:#c8e3e1;max-width:560px}
+
+/* 탭 */
+.tabs{display:flex;gap:6px;margin-top:-68px;position:relative;z-index:2}
+.tabs button{flex:0 0 auto;display:flex;align-items:center;gap:10px;height:68px;padding:0 26px;border-radius:16px 16px 0 0;background:rgba(255,255,255,.14);color:#e3f1f0;font-weight:700;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 -6px 20px -14px rgba(0,0,0,.4)}
+.tabs svg{width:20px;height:20px}
+.tabs .adm{margin-left:auto;background:transparent;border:1px dashed rgba(255,255,255,.35);height:44px;align-self:center;border-radius:99px;font-size:13px;padding:0 16px}
+.tabs .adm[aria-selected=true]{background:#fff;color:var(--brand);border-color:#fff}
+.panel{background:var(--card);border-radius:0 var(--r) var(--r) var(--r);box-shadow:0 20px 50px -36px rgba(20,33,43,.45);min-height:560px}
+.panel[hidden]{display:none}
+main{padding-bottom:80px}
+
+/* 판매처 찾기 */
+.find{display:grid;grid-template-columns:400px minmax(0,1fr);min-height:640px}
+.side{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.filters{padding:24px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.field{position:relative}
+select,input[type=text],input[type=tel],input[type=date]{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;appearance:none;-webkit-appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2356656f' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+select:focus,input:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px rgba(20,128,124,.14)}
+.search input{padding-left:42px}
+.search svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:var(--mute)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--sub)}
+.chips button[aria-pressed=true]{background:var(--tint);border-color:#b9dcd9;color:var(--brand);font-weight:600}
+.count{padding:14px 24px;font-size:13px;color:var(--sub);display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.count b{color:var(--brand)}
+.list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;max-height:520px}
+.list li{border-bottom:1px solid var(--line)}
+.list button{width:100%;text-align:left;padding:18px 24px;display:grid;grid-template-columns:28px 1fr;gap:0 12px}
+.list button:hover{background:#fafcfc}
+.list button[aria-current=true]{background:var(--tint)}
+.list .no{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.list h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.list .tag{font-size:11px;font-weight:700;color:var(--brand);background:var(--tint);padding:3px 7px;border-radius:6px}
+.list p{margin:4px 0 0;color:var(--sub);font-size:14px}
+.list .acts{display:flex;gap:6px;margin-top:10px}
+.list .acts span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:#fff}
+.nores{padding:50px 24px;text-align:center;color:var(--mute)}
+.map{position:relative;background:#e9eef0;border-radius:0 var(--r) var(--r) 0;overflow:hidden;min-height:420px}
+.map svg.base{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);transition:transform .2s}
+.pin b{display:grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--brand);box-shadow:0 6px 14px -6px rgba(0,0,0,.5);border:2px solid #fff}
+.pin b span{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:700}
+.pin.on{z-index:3;transform:translate(-50%,-100%) scale(1.25)}
+.pin.on b{background:#e0662d}
+.card{position:absolute;left:20px;right:20px;bottom:20px;background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 18px 40px -20px rgba(0,0,0,.45);display:flex;gap:16px;align-items:center}
+.card[hidden]{display:none}
+.clu{position:absolute;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:rgba(15,92,90,.92);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 0 0 8px rgba(15,92,90,.18);line-height:1.2}
+.clu b{font-size:18px}.clu span{font-size:12px;opacity:.85}
+.clu:hover{background:#0b4a48}
+.card h4{margin:0;font-size:17px}
+.card p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.card .go{margin-left:auto;display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:11px;font-weight:700;font-size:14px}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{background:#0b4a48}
+.btn.ghost{border:1px solid var(--line);background:#fff}
+.maplabel{position:absolute;left:16px;top:14px;font-size:12px;background:rgba(255,255,255,.9);padding:6px 10px;border-radius:8px;color:var(--sub)}
+
+/* 정품 확인 */
+.verify{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0}
+.vform{padding:36px 40px;border-right:1px solid var(--line)}
+.vform h2,.vres h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.vform .desc{color:var(--sub);margin:6px 0 24px}
+.fg{display:grid;gap:16px}
+label.l{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+label.l em{color:var(--bad);font-style:normal}
+.hint{font-size:12.5px;color:var(--mute);margin-top:6px;display:flex;gap:6px;align-items:center}
+.hint button{color:var(--brand);text-decoration:underline;font-size:12.5px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;height:46px;border:1px solid var(--line);border-radius:12px;font-size:14px;cursor:pointer}
+.seg input:checked+span{border-color:var(--brand2);background:var(--tint);color:var(--brand);font-weight:700}
+.seg input:focus-visible+span{outline:2px solid var(--brand2);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--sub);background:var(--bg);border-radius:12px;padding:14px}
+.agree input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--brand)}
+.err{color:var(--bad);font-size:13px;margin:4px 0 0}
+.submit{width:100%;height:54px;font-size:16px;margin-top:6px}
+.lotguide{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:13px;color:var(--sub)}
+.lotguide svg{flex:none}
+.vres{padding:36px 40px;background:#fbfcfc;border-radius:0 var(--r) var(--r) 0;display:flex;flex-direction:column}
+.idle{margin:auto;text-align:center;color:var(--mute);max-width:300px}
+.idle .ic{width:84px;height:84px;border-radius:24px;background:var(--tint);display:grid;place-items:center;margin:0 auto 18px;color:var(--brand)}
+.steps{list-style:none;margin:24px 0 0;padding:0;text-align:left;display:grid;gap:10px;font-size:14px;color:var(--sub)}
+.steps li{display:flex;gap:10px;align-items:center}
+.steps i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#dbe6e5;color:var(--brand);font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+.result{animation:in .4s ease;scroll-margin-top:72px}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.stamp{display:flex;gap:16px;align-items:center;border-radius:16px;padding:22px}
+.stamp .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
+.stamp h3{margin:0;font-size:20px}
+.stamp p{margin:2px 0 0;font-size:14px}
+.ok .stamp{background:var(--ok-bg)} .ok .ic{background:var(--ok);color:#fff} .ok h3{color:var(--ok)}
+.warn .stamp{background:var(--warn-bg)} .warn .ic{background:var(--warn);color:#fff} .warn h3{color:var(--warn)}
+.bad .stamp{background:var(--bad-bg)} .bad .ic{background:var(--bad);color:#fff} .bad h3{color:var(--bad)}
+.cert{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.cert dl{margin:0;display:grid;grid-template-columns:110px 1fr}
+.cert dt,.cert dd{margin:0;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.cert dt{color:var(--mute);background:#fafbfb}
+.cert dd{font-weight:600}
+.cert dl>*:nth-last-child(-n+2){border-bottom:0}
+.cert .no{padding:14px 18px;background:var(--brand);color:#fff;display:flex;justify-content:space-between;font-size:13px}
+.cert .no b{font-size:15px;letter-spacing:.04em}
+.next{margin-top:16px;display:grid;gap:8px}
+.notice{font-size:13.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.notice b{color:var(--ink)}
+
+/* 관리자(시트) */
+.admin{padding:32px 36px}
+.admin h2{margin:0;font-size:22px}
+.admin .desc{color:var(--sub);margin:6px 0 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0 28px}
+.how div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.how b{display:block;font-size:15px;margin:8px 0 4px}
+.how p{margin:0;font-size:13.5px;color:var(--sub)}
+.how i{font-style:normal;font-size:12px;font-weight:700;color:var(--brand);background:var(--tint);padding:4px 8px;border-radius:6px}
+.sheet{border:1px solid #d6dde1;border-radius:12px;overflow:hidden;background:#fff}
+.sheet .bar{display:flex;align-items:center;gap:10px;background:#f1f4f5;padding:10px 14px;border-bottom:1px solid #d6dde1;font-size:13px;color:var(--sub)}
+.sheet .bar b{color:var(--ink)}
+.sheet .bar .dot{width:18px;height:22px;border-radius:3px;background:#1e8e3e;position:relative}
+.sheet .bar .dot::after{content:"";position:absolute;inset:6px 4px;border:1.5px solid #fff;border-radius:1px}
+.tbl{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{border-right:1px solid #e6ebee;border-bottom:1px solid #e6ebee;padding:8px 12px;text-align:left}
+th{background:#f8fafb;color:var(--sub);font-weight:600;position:sticky;top:0}
+td.n{color:var(--mute);background:#f8fafb;text-align:center;width:36px}
+.st{font-weight:700;font-size:12px;padding:2px 7px;border-radius:5px}
+.st.ok{color:var(--ok);background:var(--ok-bg)} .st.warn{color:var(--warn);background:var(--warn-bg)} .st.bad{color:var(--bad);background:var(--bad-bg)}
+.sheettabs{display:flex;gap:2px;background:#f1f4f5;border-top:1px solid #d6dde1;padding:0 8px}
+.sheettabs button{padding:9px 16px;font-size:13px;color:var(--sub);border-radius:0 0 8px 8px}
+.sheettabs button[aria-selected=true]{background:#fff;color:#1e8e3e;font-weight:700;box-shadow:inset 0 2px 0 #1e8e3e}
+
+@media (max-width:900px){
+  .gnb,.hd .tel{display:none}
+  .find,.verify{grid-template-columns:minmax(0,1fr)}
+  .side{border-right:0}
+  .map{order:-1;min-height:300px;border-radius:0}
+  .list{max-height:none}
+  .vform,.vres{padding:26px 20px;border-right:0}
+  .vres{border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
+  .how{grid-template-columns:minmax(0,1fr)}
+  .admin{padding:24px 18px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hd .wrap{height:56px}
+  .top{padding:30px 0 84px}
+  .top h1{font-size:26px}
+  .top p{font-size:14px}
+  .tabs{gap:4px}
+  .tabs{margin-top:-56px}
+  .tabs button{flex:1;justify-content:center;padding:0 8px;height:56px;font-size:15px}
+  .tabs .adm{display:none}
+  .panel{border-radius:0 0 var(--r) var(--r)}
+  .filters{padding:18px 16px}
+  .count{padding:12px 16px}
+  .list button{padding:16px}
+  .card{left:10px;right:10px;bottom:10px;padding:14px;flex-wrap:wrap}
+  .card .go{margin-left:0;width:100%}
+  .card .go .btn{flex:1}
+  .seg span{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="position:relative;z-index:2147483647;background:#111;color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:7px 12px">Portfolio concept by an independent web developer. Not an official website · 포트폴리오용 제안 시안이며 공식 사이트가 아닙니다. 내용은 예시입니다.</div>
+<div class="demo-bar"><b>기능 추가 시안</b> · 현재 운영 중인 아임웹 사이트 메뉴에 그대로 붙는 두 페이지입니다. 병원과 LOT 정보는 예시 데이터입니다.</div>
+<header class="hd">
+  <div class="wrap">
+    <a class="logo" href="#find"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg></i>AZODIL</a>
+    <nav class="gnb" aria-label="사이트 메뉴"><a>회사소개</a><a>제품안내</a><a class="on" href="#find">판매처 찾기</a><a class="on" href="#verify">정품 확인</a><a>고객센터</a></nav>
+    <span class="tel">기존 아임웹 사이트 헤더 자리</span>
+  </div>
+</header>
+
+<main>
+<section class="top">
+  <div class="wrap">
+    <small>FOR PET OWNERS</small>
+    <h1 id="topTitle">가까운 취급 동물병원을 찾고<br>정품 여부를 확인하세요</h1>
+    <p>일부 제품은 동물병원을 통해서만 판매됩니다. 구매하신 제품의 LOT 번호로 정품을 확인하고 등록할 수 있습니다.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="tabs" role="tablist" aria-label="기능 선택">
+    <button role="tab" id="t-find" aria-controls="p-find" aria-selected="true" data-tab="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c-4-4-7-7.5-7-11a7 7 0 0 1 14 0c0 3.5-3 7-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>판매처 찾기</button>
+    <button role="tab" id="t-verify" aria-controls="p-verify" aria-selected="false" data-tab="verify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>정품 확인·등록</button>
+    <button role="tab" id="t-admin" aria-controls="p-admin" aria-selected="false" data-tab="admin" class="adm">관리자는 이렇게 관리합니다</button>
+  </div>
+
+  <!-- 판매처 찾기 -->
+  <section class="panel" id="p-find" role="tabpanel" aria-labelledby="t-find">
+    <div class="find">
+      <div class="side">
+        <div class="filters">
+          <div class="row2">
+            <div class="field"><label class="sr" for="sido">시/도</label><select id="sido"></select></div>
+            <div class="field"><label class="sr" for="gugun">시/군/구</label><select id="gugun"></select></div>
+          </div>
+          <div class="field search"><label class="sr" for="q">병원명 검색</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" id="q" placeholder="병원명으로 검색 (예: 튼튼)" autocomplete="off"></div>
+          <div class="chips" role="group" aria-label="추가 조건"><button aria-pressed="false" data-f="night">야간 진료</button><button aria-pressed="false" data-f="sun">일요일 진료</button><button aria-pressed="false" data-f="stock">재고 보유</button></div>
+        </div>
+        <div class="count" aria-live="polite"><span>취급 동물병원 <b id="cnt">0</b>곳</span><span>가나다순</span></div>
+        <ul class="list" id="list"></ul>
+      </div>
+      <div class="map" id="map" aria-label="판매처 위치 지도">
+        <svg class="base" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="800" height="640" fill="#e8edef"/>
+          <path d="M0 420 C160 380 260 470 420 430 S700 360 800 400 V640 H0z" fill="#d4e4ec"/>
+          <g fill="#dde8dc"><rect x="60" y="60" width="150" height="110" rx="14"/><rect x="560" y="80" width="170" height="130" rx="14"/><rect x="300" y="520" width="200" height="80" rx="14"/></g>
+          <g stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"><path d="M-20 250H820M250-20V660M560-20V660"/></g>
+          <g stroke="#fff" stroke-width="8" fill="none" opacity=".9"><path d="M-20 130H820M-20 360H820M120-20V660M400-20V660M690-20V660M0 600L800 40"/></g>
+        </svg>
+        <span class="maplabel">실제 사이트: 카카오맵 연동</span>
+        <div id="pins"></div>
+        <div class="card" id="mcard" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 정품 확인 -->
+  <section class="panel" id="p-verify" role="tabpanel" aria-labelledby="t-verify" hidden>
+    <div class="verify">
+      <form class="vform" id="vf" novalidate>
+        <h2>정품 확인·등록</h2>
+        <p class="desc">제품 상자 옆면의 LOT(BATCH) 번호를 입력하면 정품 여부를 바로 알려 드립니다.</p>
+        <div class="fg">
+          <div><label class="l" for="prod">제품명 <em>*</em></label><select id="prod" required><option value="">제품을 선택하세요</option></select></div>
+          <div>
+            <label class="l" for="lot">LOT / BATCH No. <em>*</em></label>
+            <input type="text" id="lot" placeholder="예: L2410A" autocomplete="off" autocapitalize="characters" maxlength="12" required>
+            <div class="lotguide"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><rect x="1" y="1" width="62" height="38" rx="4" fill="#fff" stroke="#c9d3d9"/><rect x="8" y="8" width="26" height="4" rx="2" fill="#dbe2e6"/><rect x="8" y="16" width="18" height="4" rx="2" fill="#dbe2e6"/><rect x="8" y="26" width="36" height="7" rx="2" fill="#fde7d9" stroke="#e0662d"/><text x="11" y="32" font-size="5.5" font-weight="700" fill="#c2410c" font-family="sans-serif">LOT L2410A</text></svg><span>상자 옆면 또는 바닥의 LOT 표시 옆 번호입니다. 유효기간(EXP) 바로 위에 있습니다.</span></div>
+            <p class="hint">시안 테스트 번호: <button type="button" data-lot="L2410A">L2410A 정품</button><button type="button" data-lot="L2311C">L2311C 중복 등록</button><button type="button" data-lot="X9999Z">X9999Z 미확인</button></p>
+          </div>
+          <div class="row2">
+            <div><label class="l" for="date">구매일자 <em>*</em></label><input type="date" id="date" required></div>
+            <div><label class="l" for="tel">휴대폰 번호 <em>*</em></label><input type="tel" id="tel" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" required></div>
+          </div>
+          <div><span class="l" id="howL">구매 방법 <em>*</em></span>
+            <div class="seg" role="radiogroup" aria-labelledby="howL">
+              <label><input type="radio" name="how" value="동물병원" checked><span>동물병원</span></label>
+              <label><input type="radio" name="how" value="온라인"><span>온라인몰</span></label>
+              <label><input type="radio" name="how" value="기타"><span>기타</span></label>
+            </div>
+          </div>
+          <div id="whereWrap"><label class="l" for="where">구매하신 병원명</label><input type="text" id="where" placeholder="예: 튼튼 동물병원" list="hlist"><datalist id="hlist"></datalist></div>
+          <label class="agree"><input type="checkbox" id="agree"><span>[필수] 정품 확인과 고객 안내를 위해 휴대폰 번호와 구매 정보를 수집하며, 3년간 보관 후 파기하는 데 동의합니다.</span></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn pri submit" type="submit">정품 확인하기</button>
+        </div>
+      </form>
+      <div class="vres" id="vres" aria-live="polite">
+        <div class="idle">
+          <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <b style="color:var(--ink);font-size:17px">결과가 여기에 표시됩니다</b>
+          <ol class="steps"><li><i>1</i>제품과 LOT 번호 입력</li><li><i>2</i>등록된 생산 이력과 대조</li><li><i>3</i>정품 확인서 발급과 등록 완료</li></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 관리자 -->
+  <section class="panel" id="p-admin" role="tabpanel" aria-labelledby="t-admin" hidden>
+    <div class="admin">
+      <h2>데이터는 구글 시트 하나로 관리합니다</h2>
+      <p class="desc">엑셀처럼 행을 추가하고 고치면 홈페이지에 바로 반영됩니다. 별도 서버나 관리자 프로그램이 필요 없습니다.</p>
+      <div class="how">
+        <div><i>판매처 탭</i><b>병원 추가·삭제</b><p>병원명, 주소, 전화번호를 적으면 위치 좌표는 자동으로 채워집니다. 엑셀 목록을 붙여 넣어도 됩니다.</p></div>
+        <div><i>LOT 탭</i><b>생산 번호 등록</b><p>출고할 때 LOT 번호와 제조일, 유효기간을 한 줄씩 추가합니다. 회수 대상은 상태만 바꾸면 됩니다.</p></div>
+        <div><i>등록내역 탭</i><b>고객 등록 자동 기록</b><p>고객이 정품 등록을 하면 한 줄씩 쌓입니다. 같은 번호가 여러 번 등록되면 표시되어 위조 의심 건을 찾을 수 있습니다.</p></div>
+      </div>
+      <div class="sheet">
+        <div class="bar"><span class="dot"></span><b>판매처·정품 관리</b><span>구글 시트 · 담당자만 편집 가능</span></div>
+        <div class="tbl" id="tbl"></div>
+        <div class="sheettabs" role="tablist" aria-label="시트 탭"><button role="tab" aria-selected="true" data-s="h">판매처</button><button role="tab" aria-selected="false" data-s="l">LOT</button><button role="tab" aria-selected="false" data-s="r">등록내역</button></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<script>
+/* ===== 예시 데이터 (실제는 구글 시트에서 불러옴) ===== */
+const H=[
+ ["서울","강남구","튼튼 동물병원","논현로 000","02-000-0001",.62,.30,"night stock"],
+ ["서울","강남구","하늘 동물의료센터","테헤란로 000","02-000-0002",.70,.38,"night sun stock"],
+ ["서울","송파구","올림픽 동물병원","올림픽로 000","02-000-0003",.82,.44,"stock"],
+ ["서울","마포구","연남 고양이병원","동교로 000","02-000-0004",.24,.22,"sun"],
+ ["서울","마포구","합정 동물병원","양화로 000","02-000-0005",.18,.34,"stock"],
+ ["서울","서초구","반포 24시 동물병원","신반포로 000","02-000-0006",.46,.48,"night sun stock"],
+ ["서울","성동구","성수 동물병원","왕십리로 000","02-000-0007",.54,.16,""],
+ ["경기","성남시 분당구","정자 동물메디컬","정자일로 000","031-000-0008",.58,.70,"night stock"],
+ ["경기","성남시 분당구","서현 동물병원","서현로 000","031-000-0009",.66,.62,"sun"],
+ ["경기","수원시 영통구","광교 동물의료센터","광교중앙로 000","031-000-0010",.40,.80,"night sun stock"],
+ ["경기","고양시 일산동구","일산 동물병원","중앙로 000","031-000-0011",.12,.12,"stock"],
+ ["부산","해운대구","해운대 동물병원","해운대로 000","051-000-0012",.76,.26,"sun stock"],
+ ["부산","해운대구","센텀 동물메디컬","센텀중앙로 000","051-000-0013",.68,.36,"night"],
+ ["부산","수영구","광안 동물병원","광안해변로 000","051-000-0014",.52,.46,"stock"],
+ ["대구","수성구","수성 동물병원","달구벌대로 000","053-000-0015",.48,.40,"night stock"],
+ ["대전","유성구","유성 동물의료센터","대학로 000","042-000-0016",.38,.30,"sun stock"],
+].map(([sido,gugun,name,addr,tel,x,y,f])=>({sido,gugun,name,addr:`${sido} ${gugun} ${addr}`,tel,x,y,f}));
+const P=["예시 제품 A (캡슐 90정)","예시 제품 B (캡슐 30정)","예시 제품 C (파우더 60포)"];
+const LOT={ // 번호: [제품, 제조일, 유효기간, 기존 등록 수, 상태]
+ L2410A:[0,"2025-10-08","2027-10-07",0,"출고"],
+ L2501B:[1,"2025-01-15","2027-01-14",1,"출고"],
+ L2311C:[0,"2023-11-20","2025-11-19",3,"출고"],
+ L2503D:[2,"2025-03-04","2027-03-03",0,"출고"],
+};
+const REG=[["2026-12-09 14:22","L2410A","예시 제품 A","010-****-1234","동물병원","튼튼 동물병원","정품"],["2026-12-08 10:05","L2311C","예시 제품 A","010-****-8812","온라인","-","중복 3회"],["2026-12-07 19:41","X0001Q","예시 제품 B","010-****-4410","기타","-","미확인"],["2026-12-06 11:12","L2501B","예시 제품 B","010-****-0077","동물병원","센텀 동물메디컬","정품"]];
+
+const $=s=>document.querySelector(s);
+
+/* ===== 탭 ===== */
+function tab(name){
+  document.querySelectorAll(".tabs [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name));
+  document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!=="p-"+name);
+  $("#topTitle").innerHTML=name==="verify"?"구매하신 제품이<br>정품인지 확인하세요":name==="admin"?"병원과 LOT 정보는<br>시트에서 바로 고칩니다":"가까운 취급 동물병원을 찾고<br>정품 여부를 확인하세요";
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){tab(b.dataset.tab);history.replaceState(null,"","#"+b.dataset.tab)}});
+document.querySelector(".tabs").addEventListener("keydown",e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const t=[...document.querySelectorAll(".tabs [role=tab]")].filter(b=>getComputedStyle(b).display!=="none");let i=t.indexOf(document.activeElement)+(e.key==="ArrowRight"?1:-1);i=(i+t.length)%t.length;t[i].focus();t[i].click()});
+
+/* ===== 판매처 찾기 ===== */
+const sido=$("#sido"),gugun=$("#gugun"),q=$("#q");
+const SIDO=[...new Set(H.map(h=>h.sido))];
+sido.innerHTML=`<option value="">시/도 전체</option>`+SIDO.map(s=>`<option>${s}</option>`).join("");
+function fillGugun(){const g=[...new Set(H.filter(h=>h.sido===sido.value).map(h=>h.gugun))];gugun.innerHTML=`<option value="">시/군/구 전체</option>`+g.map(s=>`<option>${s}</option>`).join("");gugun.disabled=!sido.value}
+const F=new Set();let cur=null;
+function results(){const k=q.value.replace(/\s/g,"");return H.filter(h=>(!sido.value||h.sido===sido.value)&&(!gugun.value||h.gugun===gugun.value)&&(!k||h.name.replace(/\s/g,"").includes(k))&&[...F].every(f=>h.f.includes(f))).sort((a,b)=>a.name.localeCompare(b.name,"ko"))}
+const FL={night:"야간",sun:"일요일",stock:"재고"};
+function renderFind(){
+  const r=results();$("#cnt").textContent=r.length;
+  if(cur&&!r.includes(cur))cur=null;
+  $("#list").innerHTML=r.length?r.map((h,i)=>`<li><button data-i="${H.indexOf(h)}" aria-current="${h===cur}"><span class="no">${i+1}</span><span><h3>${h.name}${h.f.split(" ").filter(Boolean).map(f=>`<span class="tag">${FL[f]}</span>`).join("")}</h3><p>${h.addr}</p><p>${h.tel}</p></span></button></li>`).join(""):`<li class="nores">조건에 맞는 동물병원이 없습니다.<br>지역을 넓히거나 병원명을 다시 확인해 주세요.</li>`;
+  const CP={서울:[30,30],경기:[22,52],대전:[42,60],대구:[66,58],부산:[78,78]};
+  if(!sido.value&&!q.value.trim()){const g={};r.forEach(h=>g[h.sido]=(g[h.sido]||0)+1);$("#pins").innerHTML=Object.entries(g).map(([k,n])=>`<button class="clu" style="left:${CP[k][0]}%;top:${CP[k][1]}%" data-sido="${k}" aria-label="${k} ${n}곳 보기"><b>${n}</b><span>${k}</span></button>`).join("");}
+  else $("#pins").innerHTML=r.map((h,i)=>`<button class="pin ${h===cur?"on":""}" style="left:${8+h.x*84}%;top:${12+h.y*72}%" data-i="${H.indexOf(h)}" aria-label="${h.name} 위치"><b><span>${i+1}</span></b></button>`).join("");
+  const c=$("#mcard");
+  if(cur){c.hidden=false;c.innerHTML=`<div><h4>${cur.name}</h4><p>${cur.addr}</p><p>${cur.tel}</p></div><div class="go"><a class="btn ghost" href="tel:${cur.tel}">전화</a><a class="btn pri" href="https://map.kakao.com/link/search/${encodeURIComponent(cur.name)}" target="_blank" rel="noopener">길찾기</a></div>`}else c.hidden=true;
+}
+function pick(i){cur=H[i];renderFind();const L=$("#list"),el=L.querySelector(`[data-i="${i}"]`);if(el&&L.scrollHeight>L.clientHeight)L.scrollTop=el.offsetTop-L.offsetTop-L.clientHeight/3}
+sido.onchange=()=>{fillGugun();renderFind()};gugun.onchange=renderFind;q.oninput=renderFind;
+document.querySelector(".chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;F.has(b.dataset.f)?F.delete(b.dataset.f):F.add(b.dataset.f);b.setAttribute("aria-pressed",F.has(b.dataset.f));renderFind()};
+$("#list").onclick=e=>{const b=e.target.closest("[data-i]");b&&pick(+b.dataset.i)};
+$("#pins").onclick=e=>{const c=e.target.closest("[data-sido]");if(c){sido.value=c.dataset.sido;fillGugun();renderFind();return}const b=e.target.closest("[data-i]");b&&pick(+b.dataset.i)};
+fillGugun();renderFind();
+
+/* ===== 정품 확인 ===== */
+$("#prod").innerHTML+=P.map((p,i)=>`<option value="${i}">${p}</option>`).join("");
+$("#hlist").innerHTML=H.map(h=>`<option value="${h.name}">`).join("");
+const date=$("#date");date.max=new Date().toISOString().slice(0,10);
+document.querySelectorAll("[name=how]").forEach(r=>r.onchange=()=>$("#whereWrap").hidden=r.value!=="동물병원"||!r.checked);
+document.querySelector(".hint").onclick=e=>{const b=e.target.closest("[data-lot]");if(!b)return;const l=b.dataset.lot;$("#lot").value=l;if(LOT[l])$("#prod").value=LOT[l][0];else $("#prod").value="1";if(!date.value)date.value="2026-12-01";if(!$("#tel").value)$("#tel").value="010-1234-5678";$("#agree").checked=true;$("#lot").focus()};
+$("#lot").addEventListener("input",e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,"");if(v!==e.target.value)e.target.value=v});
+$("#tel").addEventListener("input",e=>{const d=e.target.value.replace(/\D/g,"").slice(0,11);e.target.value=d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)});
+function fail(msg,el){$("#err").textContent=msg;el.focus();el.setAttribute("aria-invalid","true");setTimeout(()=>el.removeAttribute("aria-invalid"),2000)}
+$("#vf").onsubmit=e=>{
+  e.preventDefault();$("#err").textContent="";
+  const prod=$("#prod"),lot=$("#lot"),tel=$("#tel");
+  if(prod.value==="")return fail("제품을 선택해 주세요.",prod);
+  if(!/^[A-Z0-9-]{4,12}$/.test(lot.value))return fail("LOT 번호를 확인해 주세요. 영문과 숫자 4~12자입니다.",lot);
+  if(!date.value)return fail("구매일자를 선택해 주세요.",date);
+  if(date.value>date.max)return fail("구매일자는 오늘 이후일 수 없습니다.",date);
+  if(!/^01\d{8,9}$/.test(tel.value.replace(/\D/g,"")))return fail("휴대폰 번호를 정확히 입력해 주세요.",tel);
+  if(!$("#agree").checked)return fail("개인정보 수집에 동의해 주세요.",$("#agree"));
+  show(check(+prod.value,lot.value,date.value));
+};
+function check(p,l,d){
+  const r=LOT[l];
+  if(!r)return{k:"bad",l};
+  if(r[0]!==p)return{k:"bad",l,why:"입력하신 제품과 LOT 번호가 맞지 않습니다."};
+  if(r[3]>=2)return{k:"warn",l,r,p,d};
+  return{k:"ok",l,r,p,d};
+}
+function show(x){
+  const v=$("#vres"),how=document.querySelector("[name=how]:checked").value,where=$("#where").value||"-";
+  const ic={ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',warn:'<path d="M12 8v5M12 16.5v.5"/>',bad:'<path d="M7 7l10 10M17 7L7 17"/>'}[x.k];
+  const head=`<div class="stamp"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">${ic}</svg></div><div>`;
+  if(x.k==="bad"){v.innerHTML=`<div class="result bad">${head}<h3>정품 확인이 되지 않습니다</h3><p>${x.why||"등록된 생산 번호에서 찾을 수 없습니다."}</p></div></div>
+    <div class="next"><div class="notice"><b>입력하신 번호: ${x.l}</b><br>번호를 다시 확인해 주세요. 숫자 0과 영문 O, 숫자 1과 영문 I를 헷갈리기 쉽습니다.</div>
+    <div class="notice">번호가 맞는데도 확인되지 않으면 제품 사진과 함께 고객센터로 알려 주세요. 담당자가 확인 후 연락드립니다.</div>
+    <a class="btn pri" href="#verify" style="height:50px">고객센터 문의하기</a></div></div>`;return}
+  const no="AZ-"+x.l+"-"+String(Date.now()).slice(-5);
+  v.innerHTML=`<div class="result ${x.k}">${head}${x.k==="ok"?`<h3>정품입니다</h3><p>정품 등록이 완료되었습니다. 확인 문자를 보내 드렸습니다.</p>`:`<h3>정품 번호이나 확인이 필요합니다</h3><p>이 번호로 이미 ${x.r[3]}회 등록되었습니다. 위조품일 가능성이 있어 확인 절차를 안내해 드립니다.</p>`}</div></div>
+    <div class="cert">${x.k==="ok"?`<div class="no"><span>정품 등록번호</span><b>${no}</b></div>`:""}<dl>
+      <dt>제품명</dt><dd>${P[x.p]}</dd><dt>LOT No.</dt><dd>${x.l}</dd><dt>제조일</dt><dd>${x.r[1]}</dd><dt>유효기간</dt><dd>${x.r[2]}${x.r[2]<new Date().toISOString().slice(0,10)?' <span class="st bad">기간 경과</span>':""}</dd><dt>구매</dt><dd>${x.d} · ${how}${how==="동물병원"?" · "+where:""}</dd></dl></div>
+    <div class="next">${x.k==="ok"?`<div class="notice">정품 등록 고객께는 <b>제품 회수, 유효기간 안내</b>를 문자로 알려 드립니다.</div><button class="btn ghost" type="button" onclick="tab('find');history.replaceState(null,'','#find')">재구매할 동물병원 찾기</button>`:`<div class="notice"><b>먼저 구매처를 확인해 주세요.</b> 공식 취급 동물병원에서 구매하셨다면 정품일 가능성이 높습니다. 상자 사진을 고객센터로 보내 주시면 1영업일 안에 확인해 드립니다.</div><a class="btn pri" href="#verify" style="height:50px">상자 사진 보내기</a>`}</div>`;
+  if(innerWidth<900)v.querySelector(".result").scrollIntoView({block:"start",behavior:"smooth"});
+}
+
+/* ===== 관리자 시트 ===== */
+const SH={
+ h:[["시/도","시/군/구","병원명","주소","전화번호","위도","경도","표시"],H.slice(0,9).map(h=>[h.sido,h.gugun,h.name,h.addr,h.tel,(37.5+h.y/10).toFixed(4),(127+h.x/10).toFixed(4),"✓"])],
+ l:[["LOT No.","제품","제조일","유효기간","출고 수량","등록 수","상태"],Object.entries(LOT).map(([k,v])=>[k,P[v[0]],v[1],v[2],"1,200",v[3],v[3]>=2?'<span class="st warn">중복 주의</span>':'<span class="st ok">출고</span>'])],
+ r:[["등록 일시","LOT No.","제품","휴대폰","구매 방법","구매처","결과"],REG.map(r=>[...r.slice(0,6),`<span class="st ${r[6]==="정품"?"ok":r[6]==="미확인"?"bad":"warn"}">${r[6]}</span>`])],
+};
+function sheet(k){const [hd,rows]=SH[k];$("#tbl").innerHTML=`<table><thead><tr><th class="n"></th>${hd.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="n">${i+2}</td>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;document.querySelectorAll(".sheettabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===k))}
+document.querySelector(".sheettabs").onclick=e=>{const b=e.target.closest("[data-s]");b&&sheet(b.dataset.s)};
+sheet("h");
+
+/* ===== 해시: #find, #verify, #verify-ok, #verify-warn, #admin, #find-pick ===== */
+const h=location.hash.slice(1);
+if(h.startsWith("verify")){tab("verify");const m={"verify-ok":"L2410A","verify-warn":"L2311C","verify-bad":"X9999Z"}[h];if(m){document.querySelector(`[data-lot="${m}"]`).click();$("#where").value="튼튼 동물병원";$("#vf").requestSubmit()}}
+else if(h==="admin")tab("admin");
+else if(h==="find-pick"){sido.value="서울";fillGugun();pick(1)}
+</script>
+</body>
+</html>

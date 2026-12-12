@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Design &amp; Build Portfolio</title>
+<meta name="description" content="Live website concepts: shops, booking flows, brand and corporate sites. Responsive, tested on desktop and mobile.">
+<link rel="stylesheet" href="fonts/pretendard.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,system-ui,sans-serif;background:#f6f5f2;color:#1b1b1b;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header.wrap{padding:88px 24px 48px}
+header small{font-weight:700;letter-spacing:.14em;font-size:13px;color:#7a7568}
+h1{font-size:52px;line-height:1.12;letter-spacing:-.035em;margin:14px 0 18px;max-width:780px}
+header p{font-size:19px;color:#55524a;max-width:680px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tags span{background:#fff;border:1px solid #e3e0d8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:40px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #e6e3db;border-radius:20px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.08)}
+.card:focus-visible{outline:3px solid #1b1b1b;outline-offset:3px}
+.th{aspect-ratio:16/10;overflow:hidden;background:#eceae4;border-bottom:1px solid #eee}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tx h2{font-size:19px;letter-spacing:-.02em;line-height:1.3}
+.tx p{color:#65625a;font-size:15px}
+.tx span{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px}
+.note{border-top:1px solid #e3e0d8;padding:28px 0 64px;color:#77736a;font-size:14px}
+@media (max-width:960px){.grid{grid-template-columns:1fr 1fr}h1{font-size:40px}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}header.wrap{padding:56px 18px 32px}h1{font-size:32px}header p{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <small>WEB DESIGN &amp; DEVELOPMENT</small>
+  <h1>Websites that work on day one, built and tested before we talk.</h1>
+  <p>For every project I apply to, I first build a working draft from the brief. These are live pages: click through the carts, booking flows and forms. Each one is responsive and checked on desktop and mobile.</p>
+  <div class="tags"><span>HTML · CSS · JavaScript</span><span>Responsive</span><span>E-commerce flows</span><span>Booking &amp; forms</span><span>Imweb / site builders</span><span>Flutter</span></div>
+</header>
+<main class="wrap grid">
+<a class="card" href="designs/dating-booking/"><div class="th"><img src="thumbs/dating-booking.png" alt="Dating event booking screenshot" loading="lazy"></div><div class="tx"><h2>Dating event booking</h2><p>Schedule filters, coupons, checkout, post-payment profile &amp; verification</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/booth-rental/"><div class="th"><img src="thumbs/booth-rental.png" alt="Exhibition booth rental shop screenshot" loading="lazy"></div><div class="tx"><h2>Exhibition booth rental shop</h2><p>Product catalog, order cart, booth layout planner</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/event-studio/"><div class="th"><img src="thumbs/event-studio.png" alt="Corporate event photo &amp; video studio screenshot" loading="lazy"></div><div class="tx"><h2>Corporate event photo &amp; video studio</h2><p>Cinematic portfolio, lightbox, live price estimate form</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/rare-plants/"><div class="th"><img src="thumbs/rare-plants.png" alt="Rare plant shop renewal screenshot" loading="lazy"></div><div class="tx"><h2>Rare plant shop renewal</h2><p>52 products with paging, categories, sorting, custom order form</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/wine-shop/"><div class="th"><img src="thumbs/wine-shop.png" alt="Wine shop &amp; classes screenshot" loading="lazy"></div><div class="tx"><h2>Wine shop &amp; classes</h2><p>Wine detail, cart, class calendar booking, gift/B2B inquiry</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/shipping-forwarder/"><div class="th"><img src="thumbs/shipping-forwarder.png" alt="Overseas shipping forwarder screenshot" loading="lazy"></div><div class="tx"><h2>Overseas shipping forwarder</h2><p>Fee calculator, request form, tracking timeline</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/air-filter-maker/"><div class="th"><img src="thumbs/air-filter-maker.png" alt="Industrial air filter manufacturer screenshot" loading="lazy"></div><div class="tx"><h2>Industrial air filter manufacturer</h2><p>Product finder, spec tables, B2B quote request</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/health-supplement-oem/"><div class="th"><img src="thumbs/health-supplement-oem.png" alt="Health supplement OEM renewal screenshot" loading="lazy"></div><div class="tx"><h2>Health supplement OEM renewal</h2><p>Corporate site with OEM inquiry flow</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/korean-scent/"><div class="th"><img src="thumbs/korean-scent.png" alt="Korean scent brand screenshot" loading="lazy"></div><div class="tx"><h2>Korean scent brand</h2><p>Brand storytelling and product pages</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/soap-workshop/"><div class="th"><img src="thumbs/soap-workshop.png" alt="Natural soap &amp; flower workshop screenshot" loading="lazy"></div><div class="tx"><h2>Natural soap &amp; flower workshop</h2><p>Shop, classes and workshop booking</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/store-finder/"><div class="th"><img src="thumbs/store-finder.png" alt="Store finder &amp; authenticity check screenshot" loading="lazy"></div><div class="tx"><h2>Store finder &amp; authenticity check</h2><p>Feature add-on: retailer map and genuine product check</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/fortune-platform/"><div class="th"><img src="thumbs/fortune-platform.png" alt="Fortune-telling platform (3 concepts) screenshot" loading="lazy"></div><div class="tx"><h2>Fortune-telling platform (3 concepts)</h2><p>Working saju calculator, chat-style and book-style variants</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/neighborhood-bakery/"><div class="th"><img src="thumbs/neighborhood-bakery.png" alt="Neighborhood bakery screenshot" loading="lazy"></div><div class="tx"><h2>Neighborhood bakery</h2><p>Small local shop homepage, price sheet, story posts</p><span>Open live page →</span></div></a>
+<a class="card" href="designs/hangul-learning-app/"><div class="th"><img src="thumbs/hangul-learning-app.png" alt="Korean letter learning app screenshot" loading="lazy"></div><div class="tx"><h2>Korean letter learning app</h2><p>Tablet/phone app prototype: say, write, word games</p><span>Open live page →</span></div></a>
+</main>
+<footer class="wrap note">
+  These are proposal concepts made for real project briefs, not commissioned or official websites. Product names, prices, reviews and figures inside them are sample data. Text in the pages is mostly Korean.
+</footer>
+</body>
+</html>

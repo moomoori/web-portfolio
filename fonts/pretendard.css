@@ -1,0 +1,9 @@
+/* Pretendard Variable (SIL OFL 1.1, LICENSE.txt) — 한글 고딕 + Inter 기반 영문. 외부 서버 없이 이 폴더에서 불러옴.
+   shortcut: 전체 글꼴 2MB, 광고 착지 속도가 아쉬우면 한글 2,350자 서브셋(woff2-subset)으로 교체 */
+@font-face{
+  font-family:"Pretendard";
+  src:url("PretendardVariable.woff2") format("woff2-variations"),url("PretendardVariable.woff2") format("woff2");
+  font-weight:45 920;
+  font-style:normal;
+  font-display:swap;
+}

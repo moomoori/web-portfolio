@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>홈페이지 제작 가격표</title>
+<link rel="stylesheet" href="../../../fonts/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--ink:#2a2019;--sub:#6f6257;--mute:#a1958a;--line:#ece2d3;--oven:#b4532a;--butter:#f4d48c;--butter-s:#fbeccb}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e2d6;font:400 15px/1.6 "Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
+/* 당근 사진용: 540px 폭을 2배로 찍어 1080px 이미지가 됨 */
+.sheet{width:540px;margin:0 auto;background:var(--bg);padding:40px 30px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--oven);letter-spacing:.08em}
+.top span:last-child{color:var(--mute);letter-spacing:0}
+h1{font:700 34px/1.3 "Noto Serif KR",serif;letter-spacing:-.04em;margin:14px 0 0}
+h1 em{font-style:normal;color:var(--oven)}
+.lead{margin:8px 0 0;color:var(--sub);font-size:15px}
+
+.plans{display:grid;gap:12px;margin-top:26px}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.plan.best{border:2px solid var(--oven);box-shadow:0 18px 36px -24px rgba(180,83,42,.6)}
+.plan .flag{position:absolute;top:-11px;left:20px;background:var(--oven);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+.plan .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.plan h2{margin:0;font-size:19px;font-weight:800}
+.plan h2 small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
+.price{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap}
+.price span{font-size:16px;font-weight:700;margin-left:1px}
+.for{margin:2px 0 0;font-size:14px;color:var(--sub)}
+.plan ul{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:14px}
+.plan li{position:relative;padding-left:20px}
+.plan li::before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid var(--oven);border-bottom:2px solid var(--oven);transform:rotate(-45deg)}
+.plan li.plus{font-weight:700}
+.plan li.plus::before{border-color:#3fa362}
+
+h3{font-size:16px;font-weight:800;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--oven)}
+.opts{background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 20px}
+.opt{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f3ece1;font-size:14px}
+.opt:last-child{border:0}
+.opt b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.opt small{display:block;color:var(--mute);font-size:12px}
+
+.common{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.common div{background:var(--butter-s);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--sub);line-height:1.5}
+.common b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+
+.foot{margin-top:22px;background:var(--ink);color:#e9dccb;border-radius:18px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.foot b{display:block;color:#fff;font-size:16px}
+.foot span{font-size:13px}
+.foot .url{font-size:12px;color:var(--butter);text-align:right;line-height:1.5}
+.note{margin:12px 0 0;font-size:11.5px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<main class="sheet" id="sheet">
+  <div class="top"><span>HOMEPAGE PRICE</span><span>2026년 12월 기준</span></div>
+  <h1>우리 가게 홈페이지<br><em>25만 원</em>부터 시작해요</h1>
+  <p class="lead">휴대폰에 맞춘 화면, 지도·전화 연결, 인터넷에 올리는 일까지 모두 포함입니다.</p>
+
+  <section class="plans" aria-label="상품">
+    <article class="plan best">
+      <span class="flag">추천</span>
+      <div class="hd"><h2>기본형<small>7일</small></h2><div class="price">250,000<span>원</span></div></div>
+      <p class="for">처음 홈페이지를 만드는 동네 가게</p>
+      <ul>
+        <li>한 페이지 구성</li><li>휴대폰 화면 맞춤</li>
+        <li>소개·메뉴·사진·지도</li><li>전화·길찾기·카톡 버튼</li>
+        <li>도메인 연결과 배포</li><li>네이버·구글 검색 등록</li>
+      </ul>
+    </article>
+    <article class="plan">
+      <div class="hd"><h2>예약형<small>10일</small></h2><div class="price">350,000<span>원</span></div></div>
+      <p class="for">클래스, 미용실, 공방처럼 예약을 받는 가게</p>
+      <ul>
+        <li>기본형 전부</li><li class="plus">예약·신청 받기</li>
+        <li class="plus">문자나 메일로 알림</li><li class="plus">날짜·인원 선택</li>
+      </ul>
+    </article>
+    <article class="plan">
+      <div class="hd"><h2>확장형<small>14일</small></h2><div class="price">450,000<span>원</span></div></div>
+      <p class="for">메뉴·시술이 많거나 보여 줄 사진이 많은 가게</p>
+      <ul>
+        <li>예약형 전부</li><li class="plus">페이지 2개 추가</li>
+        <li class="plus">메뉴 상세·갤러리 등</li><li class="plus">공지·이벤트 칸</li>
+      </ul>
+    </article>
+  </section>
+
+  <h3>필요할 때만 추가</h3>
+  <div class="opts">
+    <div class="opt"><span>예약·신청 받기<small>기본형에 더할 때</small></span><b>+100,000원</b></div>
+    <div class="opt"><span>페이지 추가<small>메뉴 상세, 갤러리, 오시는 길 따로 등</small></span><b>한 장당 +50,000원</b></div>
+    <div class="opt"><span>영어 안내 페이지<small>번역문을 주시면 더 저렴해져요</small></span><b>+50,000원</b></div>
+    <div class="opt"><span>월 관리<small>메뉴·가격·사진 교체 월 4회</small></span><b>월 20,000원</b></div>
+  </div>
+
+  <h3>모든 상품 공통</h3>
+  <div class="common">
+    <div><b>수정 2회</b>시안을 보고 두 번까지 고쳐요</div>
+    <div><b>오픈 후 2주 무료</b>글자·사진 교체는 무료</div>
+    <div><b>서버비 0원</b>도메인만 연 1~2만 원(실비)</div>
+    <div><b>계약금 5만 원</b>나머지는 오픈할 때 결제</div>
+  </div>
+
+  <div class="foot">
+    <div><b>당근 채팅으로 "홈페이지 신청"</b><span>신청 양식을 보내 드려요</span></div>
+    <div class="url">예시 보기<br>moomoori.github.io/milharu-sample</div>
+  </div>
+  <p class="note">예약 알림을 문자로 받으면 문자 발송비가 따로 들 수 있어요.</p>
+</main>
+</body>
+</html>

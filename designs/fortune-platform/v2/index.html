@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운담 — 사주, 채팅처럼 물어보세요</title>
+<meta name="claude:search" content="사주·운세 플랫폼 홈페이지 시안 B입니다. 첫 화면이 채팅 대화처럼 생겨서 질문에 답하듯 생년월일을 넣으면 사주가 계산돼 말풍선으로 나옵니다. 라벤더·핑크 파스텔의 MZ 앱 스타일로, 스와이프 상품 카드와 궁합 공유 카드가 있습니다.">
+<meta name="theme-color" content="#f4efff">
+<link rel="stylesheet" href="../../../fonts/pretendard.css">
+<style>
+/* 시안 B — 채팅형 · 파스텔 앱 스타일 (20~30대 모바일, 인스타·카톡 감성) */
+:root{
+  --bg:#f6f2ff; --card:#fff; --ink:#1c1530; --sub:#6b6385; --line:#e7e0f7;
+  --pri:#7b5cff; --pri-d:#6142f0; --pink:#ff7eb6; --peach:#ffb38a; --mint:#5fd3b0;
+  --wood:#2fa36b; --fire:#ef4b4b; --earth:#d29b2a; --metal:#7d849c; --water:#3d6be0;
+  --sans:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 24px;border-radius:99px;border:0;font-weight:800;font-size:16px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-pri{background:linear-gradient(135deg,var(--pri),var(--pink));color:#fff;box-shadow:0 12px 26px -10px rgba(123,92,255,.7)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-sm{min-height:42px;font-size:14px;padding:0 18px}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;pointer-events:none}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:20;background:rgba(246,242,255,.85);backdrop-filter:blur(12px)}
+.hd .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pink));display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.pill-nav{display:none;gap:4px;background:#fff;border-radius:99px;padding:4px;box-shadow:0 4px 14px -6px rgba(28,21,48,.15)}
+.pill-nav a{padding:8px 16px;border-radius:99px;font-size:14px;font-weight:700;color:var(--sub)}
+.pill-nav a:first-child{background:var(--ink);color:#fff}
+
+/* 히어로: 채팅 */
+.hero{position:relative;padding:28px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;position:relative}
+.sticker{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:800;padding:6px 12px;border-radius:10px;transform:rotate(-3deg)}
+.hero h1{font-size:clamp(36px,9vw,64px);line-height:1.12;letter-spacing:-2px;font-weight:900;margin:14px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,var(--pri),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--sub);font-size:17px;max-width:460px}
+.proof{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--sub)}
+.faces{display:flex}.faces b{width:32px;height:32px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;display:grid;place-items:center;font-size:12px;color:#fff}
+.faces b:first-child{margin-left:0}
+
+.chat{background:var(--card);border-radius:28px;box-shadow:0 30px 60px -24px rgba(91,60,200,.35);overflow:hidden;max-width:460px;width:100%;justify-self:center}
+.chat-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat-top .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffd36e,var(--peach));display:grid;place-items:center;font-weight:900;color:#5a3300}
+.chat-top b{display:block;font-size:15px}.chat-top small{color:var(--mint);font-weight:700;font-size:12px}
+.chat-body{padding:18px;display:flex;flex-direction:column;gap:10px;background:#fbf9ff}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.5;animation:pop .4s ease both}
+.msg.bot{background:#fff;border:1px solid var(--line);border-top-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--pri);color:#fff;border-top-right-radius:6px}
+.msg:nth-child(2){animation-delay:.25s}.msg:nth-child(3){animation-delay:.5s}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+#sajuForm{display:grid;gap:10px;padding:14px 18px 18px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--sub);margin-bottom:4px}
+.f input,.f select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;background:#fff;font-size:16px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px #ece6ff}
+.toggle{display:flex;gap:6px}
+.toggle label{flex:1;cursor:pointer}
+.toggle input{position:absolute;opacity:0}
+.toggle span{display:block;text-align:center;padding:11px 0;border-radius:12px;background:#f2eefc;font-weight:700;font-size:14px}
+.toggle input:checked+span{background:var(--ink);color:#fff}
+.toggle input:focus-visible+span{outline:3px solid var(--pri)}
+.err{color:var(--fire);font-size:13px;min-height:0}
+.result{display:none;padding:0 18px 18px;background:#fbf9ff}
+.result.show{display:block}
+.result .msg{max-width:100%}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.pillar{background:#f2eefc;border-radius:14px;text-align:center;padding:8px 0}
+.pillar small{display:block;font-size:11px;color:var(--sub)}
+.pillar b{display:block;font-size:22px;line-height:1.25;font-family:serif}
+.pillar.me{background:var(--ink);color:#fff}.pillar.me small{color:#cbbcff}
+.pillar.lock b{filter:blur(5px)}
+.result h3{font-size:16px;margin-bottom:4px}
+.result p{font-size:14px;color:var(--sub)}
+.result .btn{width:100%;margin-top:12px}
+
+/* 카테고리 칩 띠 */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:800;font-size:15px}
+.marquee div{display:inline-block;animation:flow 26s linear infinite}
+.marquee span{margin:0 18px}.marquee span:nth-child(odd){color:#cbbcff}
+@keyframes flow{to{transform:translateX(-50%)}}
+
+/* 섹션 */
+.sec{padding:72px 0}
+.h2{font-size:clamp(26px,6vw,40px);line-height:1.2;letter-spacing:-1px;font-weight:900}
+.sub{color:var(--sub);margin-top:8px}
+
+/* 스와이프 카드 */
+.swipe{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 20px 10px;margin:0 -20px;scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.card{flex:none;width:250px;scroll-snap-align:start;border-radius:26px;padding:22px;color:#fff;display:flex;flex-direction:column;min-height:330px;position:relative;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-4px) rotate(-.5deg)}
+.card .tag{align-self:flex-start;background:rgba(255,255,255,.25);font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.card h3{font-size:22px;line-height:1.25;margin:16px 0 6px;letter-spacing:-.5px}
+.card p{font-size:14px;opacity:.9;flex:1}
+.card .price{font-size:20px;font-weight:900;margin:10px 0}
+.card .price s{font-size:13px;opacity:.7;font-weight:600;margin-right:6px}
+.card .go{background:#fff;color:var(--ink);border-radius:99px;min-height:44px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.card svg{position:absolute;right:-18px;top:46px;width:120px;opacity:.28}
+.c1{background:linear-gradient(160deg,#ff6a6a,#ff9a62)}.c2{background:linear-gradient(160deg,#ff7eb6,#b05cff)}
+.c3{background:linear-gradient(160deg,#4d7cff,#7b5cff)}.c4{background:linear-gradient(160deg,#29b892,#4fd1c5)}
+.c5{background:linear-gradient(160deg,#ffb238,#ff7a45)}
+.swipe-nav{display:flex;gap:8px;justify-content:flex-end}
+.swipe-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+
+/* 궁합 공유 */
+.match{display:grid;gap:24px;align-items:center}
+.match-card{background:#fff;border-radius:28px;padding:26px;box-shadow:0 20px 50px -24px rgba(91,60,200,.4);text-align:center;max-width:360px;justify-self:center;width:100%}
+.pair{display:flex;justify-content:center;align-items:center;gap:6px;margin:10px 0 16px}
+.pair b{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-family:serif;color:#fff}
+.pair i{font-style:normal;font-size:24px;color:var(--pink)}
+.score{font-size:54px;font-weight:900;line-height:1;background:linear-gradient(90deg,var(--pri),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.match-card ul{list-style:none;text-align:left;margin-top:16px;display:grid;gap:8px;font-size:14px}
+.match-card li{background:#f8f5ff;border-radius:12px;padding:10px 12px}
+.match-steps{list-style:none;display:grid;gap:12px;margin-top:20px}
+.match-steps li{display:flex;gap:12px;align-items:center;font-weight:700}
+.match-steps b{flex:none;width:34px;height:34px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center}
+
+/* 후기 말풍선 */
+.bubbles{display:grid;gap:12px;margin-top:28px}
+.bubble{background:#fff;border-radius:22px;border-bottom-left-radius:6px;padding:18px;border:1px solid var(--line)}
+.bubble p{font-size:15px}
+.bubble small{display:block;margin-top:8px;color:var(--sub);font-size:13px}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+
+/* 패스 */
+.pass{border-radius:32px;background:var(--ink);color:#fff;padding:32px 24px;position:relative;overflow:hidden;display:grid;gap:20px}
+.pass h2{font-size:clamp(26px,6vw,38px);line-height:1.2;letter-spacing:-1px}
+.pass ul{list-style:none;display:grid;gap:8px;color:#d9d1f5}
+.pass li::before{content:"✦ ";color:var(--pink)}
+.pass .box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:22px;text-align:center}
+.pass .box b{display:block;font-size:34px;font-weight:900}
+.pass .box small{color:#cbbcff}
+
+.final{text-align:center;padding:80px 0 120px}
+.ft{font-size:12px;color:var(--sub);padding:24px 0 110px;border-top:1px solid var(--line)}
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--ink);color:#fff;border-radius:22px;padding:10px 10px 10px 18px;display:flex;align-items:center;gap:10px;transform:translateY(140%);transition:transform .3s;box-shadow:0 16px 40px -12px rgba(28,21,48,.6)}
+.dock.show{transform:none}
+.dock span{flex:1;font-size:14px;font-weight:700}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+
+@media(min-width:720px){.bubbles{grid-template-columns:repeat(3,1fr)}.pass{grid-template-columns:1.3fr 1fr;padding:44px;align-items:center}}
+@media(min-width:1024px){
+  .pill-nav{display:flex}
+  .hero{padding:56px 0 80px}
+  .hero .wrap{grid-template-columns:1fr 460px;align-items:center;gap:60px}
+  .swipe{margin:0;padding-left:0;padding-right:0}
+  .match{grid-template-columns:1fr 1fr}
+  .dock{display:none}.ft{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a href="#" class="logo"><i>運</i>운담</a>
+    <nav class="pill-nav" aria-label="주 메뉴"><a href="#">홈</a><a href="#cards">풀이</a><a href="#match">궁합</a><a href="#pass">패스</a></nav>
+    <a href="#start" class="btn btn-pri btn-sm">무료로 보기</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="start" aria-labelledby="h1">
+  <div class="blob" style="width:340px;height:340px;background:#c9b8ff;top:-80px;right:-60px"></div>
+  <div class="blob" style="width:280px;height:280px;background:#ffc3dd;bottom:-60px;left:-80px"></div>
+  <div class="wrap">
+    <div>
+      <span class="sticker">가입 없이 · 첫 풀이 무료</span>
+      <h1 id="h1">사주,<br><span>채팅처럼</span><br>물어보세요</h1>
+      <p class="lead">어려운 한자 말고, 친구한테 듣듯 쉽게. 생년월일만 보내면 내 사주를 바로 풀어 드려요.</p>
+      <div class="proof">
+        <div class="faces" aria-hidden="true"><b style="background:#7b5cff">J</b><b style="background:#ff7eb6">M</b><b style="background:#29b892">S</b><b style="background:#ffb238">+</b></div>
+        <span>오늘 <b style="color:var(--ink)">12,480명</b>이 물어봤어요 <small>(예시)</small></span>
+      </div>
+    </div>
+
+    <div class="chat" role="group" aria-labelledby="chatT">
+      <div class="chat-top"><span class="av" aria-hidden="true">담</span><div><b id="chatT">운담이</b><small>● 지금 답변 가능</small></div></div>
+      <div class="chat-body" aria-hidden="true">
+        <div class="msg bot">안녕하세요! 저는 사주를 쉽게 풀어 주는 운담이에요</div>
+        <div class="msg bot">생일만 알려 주면 타고난 기운부터 바로 알려 줄게요. 태어난 시간은 몰라도 괜찮아요!</div>
+      </div>
+      <form id="sajuForm" novalidate>
+        <div class="row">
+          <div class="f"><label for="uname">이름</label><input id="uname" name="uname" placeholder="닉네임" maxlength="12" autocomplete="nickname"></div>
+          <div class="f"><label for="birth">생년월일</label><input id="birth" name="birth" type="date" min="1930-01-01" max="2025-12-31" value="1996-08-22" required></div>
+        </div>
+        <div class="row">
+          <div class="toggle" role="radiogroup" aria-label="양력 음력"><label><input type="radio" name="cal" value="solar" checked><span>양력</span></label><label><input type="radio" name="cal" value="lunar"><span>음력</span></label></div>
+          <div class="toggle" role="radiogroup" aria-label="성별"><label><input type="radio" name="sex" value="f" checked><span>여</span></label><label><input type="radio" name="sex" value="m"><span>남</span></label></div>
+        </div>
+        <button class="btn btn-pri" type="submit">보내기 →</button>
+        <p class="err" id="formErr" role="alert"></p>
+      </form>
+      <div class="result" id="result" aria-live="polite">
+        <div class="msg me" style="margin-left:auto;width:max-content;max-width:86%">내 사주 알려 줘!</div>
+        <div class="msg bot" style="margin-top:10px">
+          <div class="pillars">
+            <div class="pillar lock"><small>시주</small><b>甲<br>子</b></div>
+            <div class="pillar me" data-p="day"><small>일주</small><b>-</b></div>
+            <div class="pillar" data-p="month"><small>월주</small><b>-</b></div>
+            <div class="pillar" data-p="year"><small>연주</small><b>-</b></div>
+          </div>
+          <h3 id="dmTitle"></h3>
+          <p id="dmText"></p>
+          <a href="#cards" class="btn btn-pri">올해 운세까지 이어서 보기 · 50%</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>#2027신년운세</span><span>#연애운</span><span>#궁합</span><span>#재물운</span><span>#이직타이밍</span><span>#오늘의운세</span><span>#내일간은</span>
+  <span>#2027신년운세</span><span>#연애운</span><span>#궁합</span><span>#재물운</span><span>#이직타이밍</span><span>#오늘의운세</span><span>#내일간은</span>
+</div></div>
+
+<section class="sec" id="cards" aria-labelledby="h-cards">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px">
+      <div><h2 class="h2" id="h-cards">요즘 제일 많이<br>보는 풀이</h2><p class="sub">옆으로 넘겨 골라 보세요</p></div>
+      <div class="swipe-nav"><button type="button" aria-label="이전" data-dir="-1">←</button><button type="button" aria-label="다음" data-dir="1">→</button></div>
+    </div>
+    <div class="swipe" id="swipe" tabindex="0" aria-label="풀이 상품 목록">
+      <a href="../event.html" class="card c1 reveal"><span class="tag">HOT · 얼리버드</span><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff"/></svg><h3>2027<br>정미년 신년운세</h3><p>12달 흐름, 꼭 잡을 시기 3가지</p><div class="price"><s>39,000</s>23,400원</div><span class="go">40% 할인 받기</span></a>
+      <a href="#match" class="card c2 reveal"><span class="tag">커플 인기</span><svg viewBox="0 0 64 64"><path d="M32 56S6 40 6 22a13 13 0 0126-4 13 13 0 0126 4c0 18-26 34-26 34z" fill="#fff"/></svg><h3>우리 둘<br>궁합</h3><p>잘 맞는 점, 부딪히는 점, 관계 꿀팁</p><div class="price">19,800원</div><span class="go">궁합 보기</span></a>
+      <a href="#start" class="card c3 reveal"><span class="tag">입문 추천</span><svg viewBox="0 0 64 64"><rect x="8" y="8" width="10" height="48" rx="3" fill="#fff"/><rect x="22" y="8" width="10" height="48" rx="3" fill="#fff"/><rect x="36" y="8" width="10" height="48" rx="3" fill="#fff"/><rect x="50" y="8" width="10" height="48" rx="3" fill="#fff"/></svg><h3>정통<br>평생 사주</h3><p>타고난 성향과 대운, 40쪽 리포트</p><div class="price"><s>49,000</s>24,500원</div><span class="go">첫 구매 50%</span></a>
+      <a href="#start" class="card c4 reveal"><span class="tag">설렘 주의</span><svg viewBox="0 0 64 64"><path d="M32 58V26M32 34c-9 0-16-7-16-16 9 0 16 7 16 16zM32 30c0-9 7-16 16-16 0 9-7 16-16 16z" stroke="#fff" stroke-width="5" fill="none"/></svg><h3>올해<br>연애운</h3><p>인연이 들어오는 달과 나의 연애 습관</p><div class="price">14,900원</div><span class="go">연애운 보기</span></a>
+      <a href="#start" class="card c5 reveal"><span class="tag">직장인 픽</span><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#fff" stroke-width="6"/><path d="M32 18v28M24 24h12a5 5 0 010 10h-8a5 5 0 000 10h12" stroke="#fff" stroke-width="4" fill="none"/></svg><h3>재물 ·<br>이직 타이밍</h3><p>돈이 모이는 달, 움직이기 좋은 달</p><div class="price">22,000원</div><span class="go">재물운 보기</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="match" style="background:#fff" aria-labelledby="h-match">
+  <div class="wrap match">
+    <div>
+      <h2 class="h2" id="h-match">궁합 결과,<br>캡처해서 보내고 싶게</h2>
+      <p class="sub">결과는 인스타 스토리 크기 카드로 저장돼요. 친구가 링크로 들어와 보면 둘 다 포인트를 받아요.</p>
+      <ol class="match-steps">
+        <li><b>1</b>두 사람 생년월일 입력</li>
+        <li><b>2</b>궁합 점수 + 관계 조언 확인</li>
+        <li><b>3</b>스토리 카드로 공유하고 3,000P 받기</li>
+      </ol>
+      <a href="#start" class="btn btn-pri" style="margin-top:24px">우리 궁합 보기</a>
+    </div>
+    <div class="match-card reveal" role="img" aria-label="궁합 결과 공유 카드 예시: 갑목과 기토, 궁합 점수 87점">
+      <small style="color:var(--sub);font-weight:700">운담 궁합 리포트 · 예시</small>
+      <div class="pair"><b style="background:var(--wood)">甲</b><i>♥</i><b style="background:var(--earth)">己</b></div>
+      <div class="score">87점</div>
+      <p style="color:var(--sub);font-size:14px;margin-top:4px">서로를 키워 주는 '나무와 밭' 궁합</p>
+      <ul><li><b>잘 맞는 점</b> · 목표를 함께 세우면 추진력이 두 배</li><li><b>조심할 점</b> · 서운함은 바로 말하기</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-rev">
+  <div class="wrap">
+    <h2 class="h2" id="h-rev">먼저 물어본 사람들</h2>
+    <div class="bubbles">
+      <div class="bubble reveal"><p>"말투가 진짜 친구 같아서 술술 읽혀요. 이직 시기 고민이 좀 정리됐어요."</p><small>20대 · 재물·이직 타이밍</small></div>
+      <div class="bubble reveal"><p>"남친이랑 궁합 카드 공유했는데 87점 나와서 둘 다 기분 좋았어요 ㅎㅎ"</p><small>20대 · 우리 둘 궁합</small></div>
+      <div class="bubble reveal"><p>"출퇴근길에 오늘의 운세 보는 게 루틴이 됐어요. 패스 하나로 충분해요."</p><small>30대 · 운담 패스</small></div>
+    </div>
+    <p class="note">※ 시안용 예시 문구입니다. 오픈 시 실제 후기로 바꿉니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="pass" style="padding-top:0" aria-labelledby="h-pass">
+  <div class="wrap">
+    <div class="pass reveal">
+      <div class="blob" style="width:260px;height:260px;background:#7b5cff;right:-60px;top:-60px;opacity:.4"></div>
+      <div style="position:relative">
+        <h2 id="h-pass">매달 내 운세가<br>먼저 도착해요</h2>
+        <ul style="margin-top:16px"><li>매달 1일 이번 달 운세 리포트</li><li>모든 풀이 20% 할인</li><li>상담 15분 쿠폰 월 1장</li><li>해지는 버튼 한 번</li></ul>
+      </div>
+      <div class="box" style="position:relative"><small>첫 달 100원</small><b>월 4,900원</b><a href="#start" class="btn btn-white btn-sm" style="margin-top:12px;width:100%">100원으로 시작</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="h-final">
+  <div class="wrap">
+    <h2 class="h2" id="h-final">궁금한 거,<br>지금 바로 물어보세요</h2>
+    <p class="sub" style="margin-bottom:24px">가입 없이 첫 풀이는 무료예요</p>
+    <a href="#start" class="btn btn-pri">운담이한테 물어보기</a>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">운담(가칭) 시안 B · 사주·운세 풀이는 참고용 정보이며 의학·법률·투자 판단을 대신하지 않습니다.</div></footer>
+<div class="dock"><span>첫 풀이 무료 · 가입 없이</span><a href="#start" class="btn btn-pri btn-sm">물어보기</a></div>
+
+<script src="../main.js"></script>
+<script>
+{
+  const sw = document.getElementById("swipe");
+  const go = (d) => sw.scrollBy({ left: d * 264, behavior: "smooth" });
+  document.querySelectorAll("[data-dir]").forEach((b) => b.addEventListener("click", () => go(+b.dataset.dir)));
+  sw.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+}
+</script>
+</body>
+</html>

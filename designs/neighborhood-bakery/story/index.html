@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>당근 스토리 (9:16)</title>
+<link rel="stylesheet" href="../../../fonts/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--ink:#2a2019;--sub:#6f6257;--mute:#a1958a;--line:#ece2d3;--oven:#b4532a;--butter:#f4d48c;--butter-s:#fbeccb}
+*{box-sizing:border-box}
+body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:20px;padding:20px;font:400 16px/1.6 "Pretendard Variable",Pretendard,sans-serif;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+/* 540x960을 2배로 찍어 1080x1920 */
+.slide{width:540px;height:960px;position:relative;overflow:hidden;background:var(--bg);padding:64px 40px 0;display:flex;flex-direction:column}
+/* 위쪽 진행 막대와 아래쪽은 당근 화면 UI가 덮으므로 비워 둠 */
+.no{font-size:14px;font-weight:700;color:var(--oven);letter-spacing:.1em}
+h1{font:700 40px/1.32 "Noto Serif KR",serif;letter-spacing:-.05em;margin:14px 0 0}
+h1 em{font-style:normal;color:var(--oven)}
+p.sub{margin:14px 0 0;font-size:19px;color:var(--sub);line-height:1.55}
+.phone{width:250px;border-radius:38px;background:#1d1713;padding:9px;box-shadow:0 40px 70px -30px rgba(60,30,10,.55)}
+.phone img{display:block;width:100%;border-radius:30px}
+.pcf{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(60,30,10,.5)}
+.pcf .bar{height:22px;background:#efe7db;display:flex;gap:6px;align-items:center;padding:0 10px}
+.pcf .bar i{width:8px;height:8px;border-radius:50%;background:#d8cbb8}
+.pcf img{display:block;width:100%}
+.ex{position:absolute;left:40px;bottom:120px;font-size:13px;color:var(--mute)}
+
+/* 1 */
+.s1{background:radial-gradient(circle at 70% 78%,#f6cf86 0,#fbeccb 34%,var(--bg) 62%)}
+.s1 .phone{position:absolute;left:50%;bottom:-120px;transform:translateX(-50%) rotate(-4deg);width:290px}
+/* 2 */
+.s2 .list{margin-top:34px;display:grid;gap:14px}
+.s2 .list div{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.s2 .list b{display:block;font-size:20px}
+.s2 .list span{font-size:15px;color:var(--sub)}
+.s2 .ic{width:52px;height:52px;border-radius:16px;background:var(--butter-s);display:grid;place-items:center;flex:none}
+.s2 .ic svg{width:26px;height:26px;stroke:var(--oven);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* 3 */
+.s3{background:var(--ink);color:#fff}
+.s3 p.sub{color:#cdbfb0}
+.s3 .pcf{position:absolute;left:30px;right:-80px;top:330px}
+.s3 .phone{position:absolute;right:34px;bottom:120px;width:190px;border:2px solid #3a2f27}
+.s3 .ex{color:#9c8f82}
+/* 4 */
+.s4 .tiers{margin-top:30px;display:grid;gap:12px}
+.s4 .t{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.s4 .t.best{border:2px solid var(--oven)}
+.s4 .t b{font-size:21px}
+.s4 .t small{display:block;font-size:14px;color:var(--sub)}
+.s4 .t strong{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.s4 .t strong span{font-size:18px}
+.s4 .inc{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.s4 .inc span{background:var(--butter-s);border-radius:99px;padding:8px 14px;font-size:15px;font-weight:600}
+/* 5 */
+.s5{background:var(--oven);color:#fff;justify-content:center;padding-bottom:120px}
+.s5 h1 em{color:var(--butter)}
+.s5 p.sub{color:#f7dccd}
+.s5 .chat{margin-top:40px;align-self:flex-start;background:#fff;color:var(--ink);border-radius:26px 26px 26px 6px;padding:20px 26px;font-size:26px;font-weight:800;box-shadow:0 24px 40px -20px rgba(0,0,0,.4)}
+.s5 .steps{margin-top:40px;display:grid;gap:10px;font-size:18px;color:#fde9dc}
+.s5 .steps b{display:inline-block;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);text-align:center;line-height:30px;margin-right:10px;font-size:15px;color:#fff}
+</style>
+</head>
+<body>
+
+<section class="slide s1" id="s1">
+  <span class="no">사장님께</span>
+  <h1>우리 가게,<br>검색하면<br><em>홈페이지</em>가 나오나요?</h1>
+  <p class="sub">메뉴, 영업시간, 오시는 길을<br>한 페이지에 담아 드려요.</p>
+  <div class="phone"><img src="../screenshots/mh-t1030-mobile.png" alt=""></div>
+</section>
+
+<section class="slide s2" id="s2">
+  <span class="no">이런 게 들어가요</span>
+  <h1>손님이 궁금한 걸<br><em>한 번에</em></h1>
+  <div class="list">
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><p style="margin:0"><b>전화·길찾기 버튼</b><span>누르면 바로 연결돼요</span></p></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p style="margin:0"><b>영업시간·휴무</b><span>오늘 영업 중인지 바로 보여요</span></p></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><p style="margin:0"><b>메뉴와 가격</b><span>사진과 함께 깔끔하게</span></p></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><p style="margin:0"><b>예약·신청 받기</b><span>필요한 가게만 선택</span></p></div>
+    <div><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><p style="margin:0"><b>휴대폰 화면 맞춤</b><span>손님 휴대폰에서 보기 편하게</span></p></div>
+  </div>
+</section>
+
+<section class="slide s3" id="s3">
+  <span class="no">예시 화면</span>
+  <h1>PC에서도,<br>휴대폰에서도</h1>
+  <p class="sub">가상의 빵집으로 만든 예시예요.<br>직접 눌러 볼 수 있어요.</p>
+  <div class="pcf"><div class="bar"><i></i><i></i><i></i></div><img src="../screenshots/mh-t1030-pc.png" alt=""></div>
+  <div class="phone"><img src="../screenshots/mh-t1030sent-mobile.png" alt=""></div>
+  <span class="ex">moomoori.github.io/milharu-sample</span>
+</section>
+
+<section class="slide s4" id="s4">
+  <span class="no">가격</span>
+  <h1><em>25만 원</em>이면<br>7일 안에 열려요</h1>
+  <div class="tiers">
+    <div class="t best"><div><b>기본형</b><small>한 페이지 · 7일</small></div><strong>25<span>만 원</span></strong></div>
+    <div class="t"><div><b>예약형</b><small>예약·신청 받기 · 10일</small></div><strong>35<span>만 원</span></strong></div>
+    <div class="t"><div><b>확장형</b><small>페이지 2개 추가 · 14일</small></div><strong>45<span>만 원</span></strong></div>
+  </div>
+  <div class="inc"><span>수정 2회</span><span>오픈 후 2주 무료 수정</span><span>서버비 0원</span><span>도메인만 실비</span></div>
+</section>
+
+<section class="slide s5" id="s5">
+  <span class="no" style="color:#fde9dc">신청 방법</span>
+  <h1>채팅으로<br>이렇게만 보내 주세요</h1>
+  <div class="chat">홈페이지 신청</div>
+  <div class="steps">
+    <div><b>1</b>신청 양식을 보내 드려요</div>
+    <div><b>2</b>3일 안에 시안을 보여 드려요</div>
+    <div><b>3</b>수정 후 7일 안에 오픈</div>
+  </div>
+</section>
+
+</body>
+</html>
