@@ -4,6 +4,8 @@ Live website concepts: shops, booking flows, brand and corporate sites.
 
 **Live gallery:** https://moomoori.github.io/web-portfolio/
 
+- [Side-dish shop order app (React + TypeScript)](https://moomoori.github.io/react-orderboard/) — Pre-order with pick-up slots and stock, order sheet with CSV export, sales dashboard. [Source](https://github.com/moomoori/react-orderboard)
+
 - [Dating event booking](https://moomoori.github.io/web-portfolio/designs/dating-booking/) — Schedule filters, coupons, checkout, post-payment profile & verification
 - [Exhibition booth rental shop](https://moomoori.github.io/web-portfolio/designs/booth-rental/) — Product catalog, order cart, booth layout planner
 - [Corporate event photo & video studio](https://moomoori.github.io/web-portfolio/designs/event-studio/) — Cinematic portfolio, lightbox, live price estimate form
@@ -19,7 +21,7 @@ Live website concepts: shops, booking flows, brand and corporate sites.
 - [Neighborhood bakery](https://moomoori.github.io/web-portfolio/designs/neighborhood-bakery/) — Small local shop homepage, price sheet, story posts
 - [Korean letter learning app](https://moomoori.github.io/web-portfolio/designs/hangul-learning-app/) — Tablet/phone app prototype: say, write, word games
 
-Every page is plain HTML/CSS/JavaScript, responsive, and was checked in Chrome on desktop and mobile widths with automated tests.
+The React app has its own repository. Every other page is plain HTML/CSS/JavaScript, responsive, and was checked in Chrome on desktop and mobile widths with automated tests.
 
 These are proposal concepts made for real project briefs. They are not commissioned or official websites of any company named in them. Product names, prices, reviews and figures are sample data.
 
