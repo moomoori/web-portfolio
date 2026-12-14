@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코트온 — 코트 대관·오픈플레이·레슨 예약 (예시 시안)</title>
+<link rel="stylesheet" href="../../fonts/pretendard.css">
+<style>
+:root{--ink:#14201b;--sub:#5b6b63;--line:#e3e9e5;--bg:#f5f7f4;--card:#fff;--brand:#0f6b4f;--brand2:#0b5640;--lime:#d8f36a;--warn:#b54708;--bad:#b42318;--ok:#067647;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,system-ui,-apple-system,"Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.sample{background:#14201b;color:#cfe;font-size:12px;text-align:center;padding:6px 10px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--brand);display:inline-grid;place-items:center;color:var(--lime);font-style:normal;font-size:14px}
+.views{margin-left:auto;display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:999px}
+.views button{padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--sub)}
+.views button.on{background:var(--ink);color:#fff}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{background:linear-gradient(135deg,#0f6b4f,#0b3d2e);color:#fff;padding:36px 0 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-40px;width:360px;height:360px;border:2px solid rgba(216,243,106,.25);border-radius:40px;transform:rotate(18deg)}
+.hero h1{font-size:30px;line-height:1.25;letter-spacing:-.8px;max-width:560px}
+.hero h1 b{color:var(--lime)}
+.hero p{opacity:.85;margin-top:8px}
+.live{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;position:relative;z-index:1}
+.live div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 14px;min-width:150px}
+.live small{display:block;opacity:.75;font-size:12px}
+.live strong{font-size:17px}
+.tabs{display:flex;gap:8px;margin:22px 0 14px;flex-wrap:wrap}
+.tabs button{padding:10px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.grid2>*,.adm>*{min-width:0}
+.dashg{grid-template-columns:1.4fr 1fr}
+.heat{min-width:0}.heat div{min-width:0;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h3{font-size:16px;margin-bottom:12px}
+.dates{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dates button{flex:0 0 58px;border:1px solid var(--line);border-radius:12px;padding:8px 0;text-align:center;background:#fff}
+.dates button small{display:block;font-size:11px;color:var(--sub)}
+.dates button b{font-size:17px}
+.dates button.on{background:var(--brand);border-color:var(--brand);color:#fff}.dates button.on small{color:#cfe}
+.dates button.off{opacity:.4}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin:12px 0 8px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.slots{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;font-size:13px}
+.slots .h{font-weight:700;text-align:center;padding:4px 0;color:var(--sub)}
+.slots .t{color:var(--sub);text-align:right;padding-right:4px;align-self:center}
+.slot{border:1px solid var(--line);border-radius:9px;padding:8px 6px;text-align:center;background:#fff;font-weight:600;min-height:40px}
+.slot small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+.slot.peak{background:#fbfdf3}
+.slot.sel{background:var(--brand);color:#fff;border-color:var(--brand)}.slot.sel small{color:#cfe}
+.slot.booked{background:#eef1ef;color:#9aa6a0;cursor:not-allowed;text-decoration:line-through}
+.slot.hold{background:#fff6e5;color:var(--warn);border-color:#f5d9a8;cursor:not-allowed}
+.slot.closed{background:repeating-linear-gradient(45deg,#f3f4f3,#f3f4f3 6px,#eceeed 6px,#eceeed 12px);color:#a2aaa6;cursor:not-allowed}
+.sum{position:sticky;top:76px}
+.sum dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
+.sum dt{color:var(--sub)}.sum dd{text-align:right;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+.total b{font-size:24px;letter-spacing:-.5px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:16px;margin-top:12px}
+.btn:disabled{background:#c5cec9;cursor:not-allowed}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+.policy{font-size:12px;color:var(--sub);background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.prog{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.prog .tag{font-size:12px;font-weight:700;color:var(--brand);background:#e6f2ec;border-radius:6px;padding:2px 8px;align-self:flex-start}
+.prog h4{font-size:16px}
+.bar{height:8px;background:#edf0ee;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:9px}
+.prog.full .bar i{background:var(--bad)}
+.prog .row{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.prog button{margin-top:6px;padding:10px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700}
+.prog button:disabled{background:#d8ddda;color:#8b958f;cursor:not-allowed}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,15,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:22px;max-height:92vh;overflow:auto}
+.sheet h3{font-size:18px;margin-bottom:4px}
+.timer{display:inline-block;background:#fff6e5;color:var(--warn);font-weight:700;border-radius:8px;padding:4px 10px;font-size:13px;margin:8px 0}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.pay button{border:1px solid var(--line);border-radius:10px;padding:11px;font-weight:600;font-size:14px}
+.pay button.on{border-color:var(--brand);background:#e6f2ec;color:var(--brand2)}
+.sim{font-size:12px;color:var(--sub);display:flex;gap:6px;align-items:center;margin-top:6px}
+.result{text-align:center;padding:8px 0}
+.result .ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-size:26px;color:#fff}
+/* my */
+.rsv{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-bottom:10px;flex-wrap:wrap}
+.rsv .k{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.rsv .m{flex:1;min-width:180px}
+.rsv .m small{color:var(--sub)}
+.st{font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.st.ok{background:#e7f6ee;color:var(--ok)}.st.cx{background:#fdecea;color:var(--bad)}.st.pr{background:#fff6e5;color:var(--warn)}
+.rsv button{padding:8px 12px;border-radius:9px;border:1px solid var(--line);font-weight:600;font-size:13px}
+/* admin */
+.adm{display:grid;grid-template-columns:200px 1fr;gap:18px;margin-top:22px}
+.side{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;position:sticky;top:76px}
+.side button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;font-weight:600;color:var(--sub)}
+.side button.on{background:var(--ink);color:#fff}
+.pane{display:none}.pane.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--sub);font-weight:600;background:#fafbfa}
+td.n,th.n{text-align:right}
+.tblwrap{overflow-x:auto}
+.mini{padding:5px 9px;border-radius:7px;border:1px solid var(--line);font-size:12px;font-weight:600;background:#fff}
+.mini.red{color:var(--bad);border-color:#f3c5c0}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.form label{font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.form input,.form select{border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi small{color:var(--sub);font-size:12px}
+.kpi b{display:block;font-size:22px;letter-spacing:-.5px;margin-top:2px}
+.kpi em{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:8px;height:170px;padding:8px 4px 0;border-bottom:1px solid var(--line)}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative;height:100%}
+.chart .seg{border-radius:4px 4px 0 0}
+.chart .seg+.seg{border-radius:0}
+.chart .lb{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--sub)}
+.chart .col:hover .tip{display:block}
+.tip{display:none;position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;padding:5px 8px;border-radius:6px;white-space:nowrap;z-index:2}
+.heat{display:grid;grid-template-columns:40px repeat(7,1fr);gap:3px;font-size:11px}
+.heat div{border-radius:4px;text-align:center;padding:4px 0}
+.heat .lab{color:var(--sub);background:none}
+.lg{display:flex;gap:12px;font-size:12px;color:var(--sub);margin-top:28px;flex-wrap:wrap}
+.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;background:var(--c);vertical-align:-1px}
+.calc{background:#f2f8e2;border:1px solid #dcebb5;border-radius:var(--r);padding:16px;font-size:14px}
+.calc ol{padding-left:18px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{padding:30px 0 40px;color:var(--sub);font-size:12px;text-align:center}
+@media (max-width:860px){
+  .grid2{grid-template-columns:1fr}.sum{position:sticky;top:auto;bottom:0;z-index:5;padding:12px 16px;border-radius:16px 16px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.08)}.sum h3,.sum dl,.sum .policy{display:none}.sum .total{border:0;margin:0;padding:0}.sum .btn{margin-top:8px}
+  .adm{grid-template-columns:1fr}.side{position:static;display:flex;overflow-x:auto}.side button{white-space:nowrap;width:auto}
+  .kpis{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:24px}
+  .views button{padding:6px 10px;font-size:13px}
+  .hd{gap:8px}.logo{font-size:17px}
+}
+@media (max-width:420px){.logo span{display:none}.wrap{padding:0 14px}.live div{min-width:0;flex:1 1 40%}}
+</style>
+</head>
+<body>
+<div class="sample">예시 시안입니다. 시설명·가격·예약·매출 수치는 모두 예시이며 실제 결제는 일어나지 않습니다.</div>
+<header><div class="wrap hd">
+  <div class="logo"><i>C</i><span>코트온</span></div>
+  <nav class="views" aria-label="화면 전환">
+    <button class="on" data-v="user">예약하기</button>
+    <button data-v="my">내 예약</button>
+    <button data-v="admin">관리자</button>
+  </nav>
+</div></header>
+
+<!-- 이용자 예약 -->
+<main id="v-user" class="view on">
+  <section class="hero"><div class="wrap">
+    <h1>코트 예약부터 결제까지,<br><b>휴대폰으로 1분</b>이면 끝</h1>
+    <p>날짜와 시간을 고르면 남은 코트가 바로 보이고, 결제가 끝나는 순간 예약이 확정됩니다.</p>
+    <div class="live">
+      <div><small>오늘 남은 코트 시간</small><strong id="leftToday">-</strong></div>
+      <div><small>이번 주 오픈플레이</small><strong id="leftOpen">-</strong></div>
+      <div><small>모집 중인 레슨</small><strong id="leftLesson">-</strong></div>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="on" data-t="court">코트 대관</button>
+      <button data-t="open">오픈플레이</button>
+      <button data-t="lesson">아카데미·레슨</button>
+    </div>
+
+    <section id="t-court" class="tpane">
+      <div class="grid2">
+        <div class="card">
+          <h3>1. 날짜 선택</h3>
+          <div class="dates" id="dates"></div>
+          <h3 style="margin-top:16px">2. 시간 선택 <small style="color:var(--sub);font-weight:500">(연속 시간 여러 칸 선택 가능)</small></h3>
+          <div class="legend">
+            <span style="--c:#fff;border:0">선택 가능</span>
+            <span style="--c:#0f6b4f">내 선택</span>
+            <span style="--c:#fff6e5">다른 회원 결제 중</span>
+            <span style="--c:#e3e7e5">예약 완료</span>
+            <span style="--c:#d9dcda">운영 안 함</span>
+          </div>
+          <div class="slots" id="slots"></div>
+        </div>
+        <aside class="card sum">
+          <h3>예약 요약</h3>
+          <dl id="sumDl"><dt>날짜</dt><dd>-</dd></dl>
+          <div class="total"><span>결제 금액</span><b id="sumTotal">0원</b></div>
+          <button class="btn" id="goPay" disabled>시간을 선택해 주세요</button>
+          <div class="policy" id="policyTxt"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="t-open" class="tpane" hidden>
+      <p class="note" style="margin:0 0 12px">운영자가 연 오픈플레이에 혼자 와도 바로 경기할 수 있어요. 정원이 차면 신청이 자동으로 막힙니다.</p>
+      <div class="list" id="openList"></div>
+    </section>
+    <section id="t-lesson" class="tpane" hidden>
+      <p class="note" style="margin:0 0 12px">프로그램별로 신청과 결제를 한 번에. 남은 자리를 실시간으로 보여 줍니다.</p>
+      <div class="list" id="lessonList"></div>
+    </section>
+  </div>
+</main>
+
+<!-- 내 예약 -->
+<main id="v-my" class="view"><div class="wrap" style="padding-top:24px">
+  <h2 style="font-size:22px;margin-bottom:4px">내 예약·결제 내역</h2>
+  <p class="note" style="margin:0 0 16px">취소 버튼을 누르면 환불 기준에 따라 환불 금액이 자동으로 계산됩니다.</p>
+  <div id="myList"></div>
+</div></main>
+
+<!-- 관리자 -->
+<main id="v-admin" class="view"><div class="wrap">
+  <div class="adm">
+    <nav class="side" aria-label="관리자 메뉴">
+      <button class="on" data-p="dash">매출 대시보드</button>
+      <button data-p="sched">예약 현황</button>
+      <button data-p="pays">결제·환불</button>
+      <button data-p="progs">프로그램 관리</button>
+      <button data-p="set">가격·운영 설정</button>
+    </nav>
+    <div>
+      <section class="pane on" id="p-dash">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid2 dashg">
+          <div class="card"><h3>최근 7일 매출 (상품별)</h3><div class="chart" id="revChart"></div>
+            <div class="lg"><span style="--c:#0f6b4f">코트 대관</span><span style="--c:#7fb069">오픈플레이</span><span style="--c:#c9d96b">레슨</span></div></div>
+          <div class="card"><h3>시간대별 코트 가동률</h3><div class="heat" id="heat"></div>
+            <p class="note">진할수록 예약이 많은 시간입니다. 빈 시간대에 할인·레슨을 넣어 채웁니다.</p></div>
+        </div>
+        <div class="calc" style="margin-top:18px">
+          <b>예시 계산 — 온라인 예약·선결제로 바뀌는 월 매출</b>
+          <ol>
+            <li>코트 2면 × 하루 17시간 × 30일 = 월 1,020시간. 현재 가동률 45%(예시) → 459시간</li>
+            <li>24시간 예약 가능·빈 시간 노출로 가동률 +10%p(예시) → 561시간, +102시간 × 평균 3만 원 = <b>월 +306만 원</b></li>
+            <li>선결제로 노쇼(예시 월 20시간) 감소 → 월 약 +60만 원 회수</li>
+            <li>전화·문자 예약 응대(예시 하루 1시간) 감소 → 운영 시간 월 30시간 절약</li>
+          </ol>
+          <p class="note">PG 수수료(약 3%)를 빼면 이익 기준 증가분은 위 매출 증가의 약 97%입니다. 실제 수치는 오픈 후 대시보드로 확인합니다.</p>
+        </div>
+      </section>
+
+      <section class="pane" id="p-sched">
+        <div class="card">
+          <h3>예약 현황 <small id="schedDate" style="color:var(--sub);font-weight:500"></small></h3>
+          <div class="dates" id="adDates"></div>
+          <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>시간</th><th>코트 A</th><th>코트 B</th></tr></thead><tbody id="schedBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-pays">
+        <div class="card">
+          <h3>결제·환불 내역</h3>
+          <div class="tblwrap"><table><thead><tr><th>예약번호</th><th>상품</th><th>회원</th><th>이용일시</th><th class="n">결제</th><th class="n">환불</th><th>상태</th><th>관리</th></tr></thead><tbody id="payBody"></tbody></table></div>
+          <p class="note">거래번호(PG 승인번호)는 예약마다 저장되어 PG사 관리자 화면과 대조할 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="pane" id="p-progs">
+        <div class="card">
+          <h3>오픈플레이·레슨 등록</h3>
+          <div class="form">
+            <label>구분<select id="npKind"><option value="open">오픈플레이</option><option value="lesson">레슨</option></select></label>
+            <label>이름<input id="npName" value="주말 저녁 오픈플레이"></label>
+            <label>일시<input id="npWhen" value="토 19:00–21:00"></label>
+            <label>정원<input id="npCap" type="number" value="12" min="1"></label>
+            <label>참가비(원)<input id="npPrice" type="number" value="15000" step="1000"></label>
+          </div>
+          <button class="btn" id="npAdd" style="max-width:220px">등록하기</button>
+          <div class="tblwrap" style="margin-top:16px"><table><thead><tr><th>구분</th><th>이름</th><th>일시</th><th class="n">신청/정원</th><th class="n">참가비</th></tr></thead><tbody id="progBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="pane" id="p-set">
+        <div class="card">
+          <h3>가격·운영 설정</h3>
+          <div class="form">
+            <label>평일 기본 요금(1시간)<input id="sBase" type="number" step="1000"></label>
+            <label>피크 요금(평일 18시~, 주말)<input id="sPeak" type="number" step="1000"></label>
+            <label>휴무 요일<select id="sOff"><option value="-1">없음</option><option value="1">월요일</option><option value="2">화요일</option><option value="3">수요일</option></select></label>
+            <label>72시간 전 취소 환불률(%)<input id="sR1" type="number" min="0" max="100"></label>
+            <label>24시간 전 취소 환불률(%)<input id="sR2" type="number" min="0" max="100"></label>
+            <label>24시간 이내 취소 환불률(%)<input id="sR3" type="number" min="0" max="100"></label>
+          </div>
+          <button class="btn" id="sSave" style="max-width:220px">저장하고 바로 적용</button>
+          <p class="note">저장하면 이용자 예약 화면의 가격·휴무·환불 안내가 즉시 바뀝니다.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div></main>
+
+<div class="modal" id="payModal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<footer>코트온 예시 시안 · 회원 이용자 화면과 관리자 화면을 한 페이지에서 눌러 볼 수 있게 만든 시연용입니다.</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const DOW=['일','월','화','수','목','금','토'];
+const HOURS=[...Array(17)].map((_,i)=>6+i); // 06~22시 시작
+const COURTS=['A','B'];
+const today=new Date();today.setHours(0,0,0,0);
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+
+const S={set:{base:24000,peak:32000,off:-1,r1:100,r2:50,r3:0},sel:[],date:dkey(today),holdUntil:0,payMethod:'card',failNext:false,adDate:dkey(today),seq:1040};
+// 예시 데이터: 결정적 난수로 예약 채우기
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const bookings=[]; // {id,kind,name,date,court,hour,hours,amount,refund,status,member,tid}
+const members=['김*진','이*우','박*아','최*호','정*린','한*솔','윤*서','오*민'];
+for(let k=-6;k<14;k++){const d=addD(today,k),key=dkey(d);
+  for(const c of COURTS)for(const h of HOURS){const busy=(h>=18||d.getDay()%6===0)?.62:(h<9?.25:.35);
+    if(rnd()<busy*(k>3?.6:1))bookings.push({id:'R'+(S.seq++),kind:'court',name:'코트 '+c+' 대관',date:key,court:c,hour:h,hours:1,amount:priceOf(d,h),refund:0,status:k<0&&rnd()<.06?'cancel':'paid',member:members[Math.floor(rnd()*8)],tid:'T'+Math.floor(rnd()*9e8+1e8)})}}
+bookings.filter(b=>b.status==='cancel').forEach(b=>b.refund=b.amount);
+// 다른 회원이 결제 중인 칸(선점)
+const holds=[{date:dkey(today),court:'A',hour:19},{date:dkey(addD(today,1)),court:'B',hour:20}];
+const progs=[
+ {id:'O1',kind:'open',name:'평일 저녁 오픈플레이',when:'수 19:00–21:00',cap:12,n:9,price:15000,lvl:'초·중급'},
+ {id:'O2',kind:'open',name:'주말 아침 오픈플레이',when:'토 08:00–10:00',cap:12,n:12,price:15000,lvl:'전체'},
+ {id:'O3',kind:'open',name:'중급 랠리 데이',when:'금 20:00–22:00',cap:8,n:5,price:18000,lvl:'중급 이상'},
+ {id:'L1',kind:'lesson',name:'입문 4주 클래스',when:'화·목 19:00 (4주 8회)',cap:6,n:4,price:240000,lvl:'처음'},
+ {id:'L2',kind:'lesson',name:'1:1 개인 레슨 10회',when:'시간 협의',cap:5,n:2,price:550000,lvl:'전체'},
+ {id:'L3',kind:'lesson',name:'키즈 주말반',when:'일 10:00 (4주)',cap:8,n:8,price:160000,lvl:'초등'}];
+// 내 예약 예시
+bookings.push({id:'R2001',kind:'court',name:'코트 B 대관',date:dkey(addD(today,4)),court:'B',hour:20,hours:2,amount:64000,refund:0,status:'paid',member:'나',tid:'T512340011'});
+bookings.push({id:'R2002',kind:'open',name:'평일 저녁 오픈플레이',date:dkey(addD(today,1)),hour:19,hours:2,amount:15000,refund:0,status:'paid',member:'나',tid:'T512340027'});
+bookings.push({id:'R2003',kind:'lesson',name:'입문 4주 클래스',date:dkey(addD(today,-3)),hour:19,hours:1,amount:240000,refund:0,status:'paid',member:'나',tid:'T512339980'});
+
+function priceOf(d,h){const wk=d.getDay()===0||d.getDay()===6;return (wk||h>=18)?S.set.peak:S.set.base}
+function isClosed(d){return d.getDay()===S.set.off}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
+function slotState(key,c,h){
+  if(bookings.some(b=>b.kind==='court'&&b.status==='paid'&&b.date===key&&b.court===c&&h>=b.hour&&h<b.hour+b.hours))return 'booked';
+  if(holds.some(x=>x.date===key&&x.court===c&&x.hour===h))return 'hold';
+  return 'free'}
+
+/* 날짜 */
+function renderDates(el,cur,onPick){el.innerHTML='';for(let i=0;i<14;i++){const d=addD(today,i),k=dkey(d);const b=document.createElement('button');
+  b.className=(k===cur?'on ':'')+(isClosed(d)?'off':'');b.innerHTML=`<small>${i===0?'오늘':DOW[d.getDay()]}</small><b>${d.getDate()}</b>`;
+  b.onclick=()=>onPick(k);el.appendChild(b)}}
+function curDate(){const [y,m,d]=S.date.split('-').map(Number);return new Date(y,m-1,d)}
+
+/* 시간표 */
+function renderSlots(){const d=curDate(),key=S.date,closed=isClosed(d),now=new Date();
+  let h='<div></div><div class="h">코트 A</div><div class="h">코트 B</div>';
+  for(const hr of HOURS){h+=`<div class="t">${String(hr).padStart(2,'0')}:00</div>`;
+    for(const c of COURTS){const past=key===dkey(today)&&hr<=now.getHours();let st=closed?'closed':slotState(key,c,hr);if(past&&st==='free')st='closed';
+      const sel=S.sel.some(s=>s.c===c&&s.h===hr);const p=priceOf(d,hr);
+      const label=st==='booked'?'예약 완료':st==='hold'?'결제 중':st==='closed'?(closed?'휴무':'마감'):(sel?'선택됨':won(p));
+      h+=`<button class="slot ${st!=='free'?st:''} ${sel?'sel':''} ${p===S.set.peak&&st==='free'&&!sel?'peak':''}" ${st!=='free'?'disabled':''} data-c="${c}" data-h="${hr}" aria-label="코트 ${c} ${hr}시 ${label}">${label}${st==='free'&&!sel&&p===S.set.peak?'<small>피크</small>':''}</button>`}}
+  $('#slots').innerHTML=h;
+  $$('#slots .slot:not([disabled])').forEach(b=>b.onclick=()=>toggleSlot(b.dataset.c,+b.dataset.h));
+  renderSum()}
+function toggleSlot(c,h){const i=S.sel.findIndex(s=>s.c===c&&s.h===h);
+  if(i>=0){S.sel.splice(i,1)}else{
+    if(S.sel.length&&S.sel[0].c!==c){S.sel=[]}
+    const hs=S.sel.map(s=>s.h);if(hs.length&&!(hs.includes(h-1)||hs.includes(h+1))){S.sel=[];toast('연속된 시간만 한 번에 예약할 수 있어요')}
+    S.sel.push({c,h})}
+  S.sel.sort((a,b)=>a.h-b.h);renderSlots()}
+function selAmount(){const d=curDate();return S.sel.reduce((a,s)=>a+priceOf(d,s.h),0)}
+function renderSum(){const d=curDate();const n=S.sel.length;
+  $('#sumDl').innerHTML=`<dt>날짜</dt><dd>${d.getMonth()+1}월 ${d.getDate()}일 (${DOW[d.getDay()]})</dd>`+(n?`<dt>코트</dt><dd>코트 ${S.sel[0].c}</dd><dt>시간</dt><dd>${S.sel[0].h}:00 – ${S.sel[n-1].h+1}:00 (${n}시간)</dd>`:'');
+  $('#sumTotal').textContent=won(selAmount());const b=$('#goPay');b.disabled=!n;b.textContent=n?won(selAmount())+' 결제하기':'시간을 선택해 주세요';
+  $('#policyTxt').innerHTML=`<b>취소·환불 기준</b><br>이용 72시간 전 ${S.set.r1}% · 24시간 전 ${S.set.r2}% · 24시간 이내 ${S.set.r3}% 환불<br>결제 화면에서는 선택한 시간을 10분간 다른 회원이 잡지 못하게 묶어 둡니다.`}
+
+/* 결제 */
+let holdTimer=null;
+function openPay(item){S.pending=item;S.holdUntil=Date.now()+600000;S.payMethod='card';
+  if(item.kind==='court')item.slots.forEach(s=>holds.push({date:item.date,court:s.c,hour:s.h,mine:true}));
+  drawSheet();$('#payModal').classList.add('on');clearInterval(holdTimer);holdTimer=setInterval(tick,1000)}
+function tick(){const left=Math.max(0,S.holdUntil-Date.now());const el=$('#holdLeft');if(el)el.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(!left){releaseHold();closePay();toast('결제 시간이 지나 선택한 시간이 다시 열렸어요')}}
+function releaseHold(){for(let i=holds.length-1;i>=0;i--)if(holds[i].mine)holds.splice(i,1);clearInterval(holdTimer)}
+function drawSheet(){const it=S.pending;
+  $('#sheet').innerHTML=`<h3>결제하기</h3><div class="timer">⏱ <span id="holdLeft">10:00</span> 동안 이 자리를 잡아 두었어요</div>
+  <dl style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:6px 0"><dt style="color:var(--sub)">상품</dt><dd style="text-align:right;font-weight:600">${it.name}</dd><dt style="color:var(--sub)">일시</dt><dd style="text-align:right;font-weight:600">${it.whenText}</dd></dl>
+  <div class="total"><span>결제 금액</span><b>${won(it.amount)}</b></div>
+  <div class="pay">${[['card','신용·체크카드'],['kakao','카카오페이'],['naver','네이버페이'],['toss','토스페이']].map(([k,l])=>`<button data-m="${k}" class="${S.payMethod===k?'on':''}">${l}</button>`).join('')}</div>
+  <button class="btn" id="doPay">${won(it.amount)} 결제</button><button class="btn ghost" id="cxPay">취소</button>
+  <p class="policy">취소·환불: 이용 72시간 전 ${S.set.r1}% · 24시간 전 ${S.set.r2}% · 24시간 이내 ${S.set.r3}% 환불</p>
+  <label class="sim"><input type="checkbox" id="failChk" ${S.failNext?'checked':''}> 시연용: 결제 실패 상황 보기</label>`;
+  $$('#sheet .pay button').forEach(b=>b.onclick=()=>{S.payMethod=b.dataset.m;drawSheet()});
+  $('#doPay').onclick=doPay;$('#cxPay').onclick=()=>{releaseHold();closePay();toast('결제를 취소해 선택한 시간이 다시 열렸어요')};
+  $('#failChk').onchange=e=>S.failNext=e.target.checked;tick()}
+function closePay(){$('#payModal').classList.remove('on');renderAll()}
+function doPay(){const it=S.pending;$('#doPay').disabled=true;$('#doPay').textContent='PG 승인 확인 중…';
+  setTimeout(()=>{releaseHold();
+    if(S.failNext){S.failNext=false;$('#sheet').innerHTML=`<div class="result"><div class="ic" style="background:var(--bad)">!</div><h3>결제가 승인되지 않았어요</h3><p class="note">카드사 승인 거절(시연). 예약은 만들어지지 않았고, 잡아 두었던 시간은 바로 다시 열렸습니다.</p><button class="btn" id="rb">다시 선택하기</button></div>`;$('#rb').onclick=closePay;return}
+    // 결제 승인 검증 후 확정 — 그 사이 다른 결제가 먼저 확정됐는지 다시 확인
+    if(it.kind==='court'&&it.slots.some(s=>slotState(it.date,s.c,s.h)==='booked')){$('#sheet').innerHTML='<div class="result"><h3>방금 다른 회원이 먼저 예약했어요</h3><p class="note">결제는 자동 취소됩니다.</p><button class="btn" id="rb">닫기</button></div>';$('#rb').onclick=closePay;return}
+    const id='R'+(S.seq++),tid='T'+Math.floor(Math.random()*9e8+1e8);
+    if(it.kind==='court')bookings.push({id,kind:'court',name:it.name,date:it.date,court:it.slots[0].c,hour:it.slots[0].h,hours:it.slots.length,amount:it.amount,refund:0,status:'paid',member:'나',tid});
+    else{const p=progs.find(x=>x.id===it.pid);p.n++;bookings.push({id,kind:p.kind,name:p.name,date:dkey(addD(today,2)),hour:19,hours:2,amount:p.price,refund:0,status:'paid',member:'나',tid,pid:p.id})}
+    S.sel=[];
+    $('#sheet').innerHTML=`<div class="result"><div class="ic" style="background:var(--ok)">✓</div><h3>예약이 확정됐어요</h3><p class="note">예약번호 ${id} · 승인번호 ${tid}<br>확정 알림톡이 발송됩니다(연동 시).</p><button class="btn" id="rb">내 예약 보기</button></div>`;
+    $('#rb').onclick=()=>{closePay();showView('my')}},900)}
+$('#goPay').onclick=()=>{const d=curDate(),n=S.sel.length;openPay({kind:'court',name:'코트 '+S.sel[0].c+' 대관',date:S.date,slots:[...S.sel],amount:selAmount(),whenText:`${d.getMonth()+1}/${d.getDate()} ${S.sel[0].h}:00–${S.sel[n-1].h+1}:00`})};
+
+/* 오픈플레이·레슨 */
+function renderProgs(){for(const [kind,el] of [['open','#openList'],['lesson','#lessonList']]){
+  $(el).innerHTML=progs.filter(p=>p.kind===kind).map(p=>{const full=p.n>=p.cap;return `<div class="prog ${full?'full':''}"><span class="tag">${p.lvl}</span><h4>${p.name}</h4><div class="row"><span>${p.when}</span><b style="color:var(--ink)">${won(p.price)}</b></div><div class="bar"><i style="width:${p.n/p.cap*100}%"></i></div><div class="row"><span>${full?'정원 마감':'남은 자리 '+(p.cap-p.n)+'명'}</span><span>${p.n}/${p.cap}</span></div><button data-p="${p.id}" ${full?'disabled':''}>${full?'마감':'신청하고 결제'}</button></div>`}).join('')}
+  $$('.prog button:not([disabled])').forEach(b=>b.onclick=()=>{const p=progs.find(x=>x.id===b.dataset.p);openPay({kind:p.kind,pid:p.id,name:p.name,amount:p.price,whenText:p.when})})}
+
+/* 내 예약 + 환불 계산 */
+function refundRate(b){const start=new Date(b.date+'T'+String(b.hour).padStart(2,'0')+':00');const hrs=(start-Date.now())/36e5;
+  if(hrs<0)return null;return hrs>=72?S.set.r1:hrs>=24?S.set.r2:S.set.r3}
+function renderMy(){const mine=bookings.filter(b=>b.member==='나').sort((a,b)=>b.date.localeCompare(a.date));
+  const kc={court:['코트','#e6f2ec','#0b5640'],open:['오픈플레이','#eef6e6','#3f6b1f'],lesson:['레슨','#f6f7e1','#6b6a12']};
+  $('#myList').innerHTML=mine.map(b=>{const r=refundRate(b);const [kl,bg,fg]=kc[b.kind];
+    return `<div class="rsv"><span class="k" style="background:${bg};color:${fg}">${kl}</span><div class="m"><b>${b.name}</b><br><small>${b.date.slice(5).replace('-','/')} ${b.hour}:00 · ${b.hours}시간 · 예약번호 ${b.id}</small></div><b>${won(b.amount)}</b>
+    <span class="st ${b.status==='paid'?'ok':'cx'}">${b.status==='paid'?'결제 완료':'취소·환불 '+won(b.refund)}</span>
+    ${b.status==='paid'&&r!==null?`<button data-id="${b.id}">취소하기</button>`:b.status==='paid'?'<small style="color:var(--sub)">이용 완료</small>':''}</div>`}).join('');
+  $$('#myList button').forEach(x=>x.onclick=()=>askCancel(x.dataset.id))}
+function askCancel(id,admin){const b=bookings.find(x=>x.id===id);const r=admin?100:refundRate(b);const amt=Math.round(b.amount*r/100/100)*100;
+  $('#sheet').innerHTML=`<h3>${admin?'관리자 강제 취소':'예약 취소'}</h3><p class="note">${b.name} · ${b.date.slice(5).replace('-','/')} ${b.hour}:00</p>
+  <dl style="display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:14px 0"><dt style="color:var(--sub)">결제 금액</dt><dd style="text-align:right">${won(b.amount)}</dd><dt style="color:var(--sub)">적용 기준</dt><dd style="text-align:right">${admin?'운영 사정 전액 환불':'이용 '+(r===S.set.r1?'72시간 전':r===S.set.r2?'24시간 전':'24시간 이내')+' · '+r+'%'}</dd><dt style="color:var(--sub)">취소 수수료</dt><dd style="text-align:right">${won(b.amount-amt)}</dd></dl>
+  <div class="total"><span>환불 금액</span><b>${won(amt)}</b></div><button class="btn" id="okCx">${won(amt)} 환불하고 취소</button><button class="btn ghost" id="noCx">돌아가기</button>`;
+  $('#payModal').classList.add('on');$('#noCx').onclick=()=>$('#payModal').classList.remove('on');
+  $('#okCx').onclick=()=>{b.status='cancel';b.refund=amt;if(b.pid){const p=progs.find(x=>x.id===b.pid);if(p)p.n--}$('#payModal').classList.remove('on');renderAll();toast(`취소 완료 · ${won(amt)} 환불(PG 부분취소)`)}}
+
+/* 관리자 */
+function renderKpis(){const last7=[...Array(7)].map((_,i)=>dkey(addD(today,i-6)));
+  const rows=bookings.filter(b=>last7.includes(b.date));const paid=rows.filter(b=>b.status==='paid');
+  const rev=paid.reduce((a,b)=>a+b.amount,0),ref=rows.reduce((a,b)=>a+b.refund,0);
+  const cap=last7.filter(k=>{const [y,m,d]=k.split('-').map(Number);return !isClosed(new Date(y,m-1,d))}).length*2*HOURS.length;
+  const used=paid.filter(b=>b.kind==='court').reduce((a,b)=>a+b.hours,0);
+  $('#kpis').innerHTML=[['최근 7일 매출',won(rev),'예시'],['코트 가동률',Math.round(used/cap*100)+'%','예시'],['예약 건수',paid.length+'건','예시'],['환불액',won(ref),'예시']].map(([a,b,c])=>`<div class="kpi"><small>${a}</small><b>${b}</b><em>${c}</em></div>`).join('');
+  const per=last7.map(k=>{const r=bookings.filter(b=>b.date===k&&b.status==='paid');const s=t=>r.filter(b=>b.kind===t).reduce((a,b)=>a+b.amount,0);return {k,court:s('court'),open:s('open')+(k.endsWith('0')?0:45000),lesson:s('lesson')}});
+  const max=Math.max(...per.map(p=>p.court+p.open+p.lesson),1);
+  $('#revChart').innerHTML=per.map(p=>{const t=p.court+p.open+p.lesson;const d=new Date(p.k);return `<div class="col"><span class="tip">${p.k.slice(5)} · ${won(t)}<br>대관 ${won(p.court)} · 오픈 ${won(p.open)} · 레슨 ${won(p.lesson)}</span><div class="seg" style="height:${p.lesson/max*100}%;background:#c9d96b"></div><div class="seg" style="height:${p.open/max*100}%;background:#7fb069"></div><div class="seg" style="height:${p.court/max*100}%;background:#0f6b4f"></div><span class="lb">${DOW[d.getDay()]} ${d.getDate()}</span></div>`}).join('');
+  // heat: 요일 × 시간대
+  const bands=[[6,9,'06–09'],[9,12,'09–12'],[12,15,'12–15'],[15,18,'15–18'],[18,21,'18–21'],[21,23,'21–23']];
+  let h='<div class="lab"></div>'+[1,2,3,4,5,6,0].map(i=>`<div class="lab">${DOW[i]}</div>`).join('');
+  for(const [a,z,l] of bands){h+=`<div class="lab">${l}</div>`;for(const dw of [1,2,3,4,5,6,0]){const days=[...Array(20)].map((_,i)=>addD(today,i-6)).filter(d=>d.getDay()===dw);
+    const tot=days.length*2*(z-a)||1;const u=bookings.filter(b=>b.kind==='court'&&b.status==='paid'&&days.some(d=>dkey(d)===b.date)&&b.hour>=a&&b.hour<z).length;const v=dw===S.set.off?0:u/tot;
+    h+=`<div title="${DOW[dw]} ${l} 가동률 ${Math.round(v*100)}%" style="background:${dw===S.set.off?'#f1f2f1':`rgba(15,107,79,${.08+v*.92})`};color:${v>.5?'#fff':'var(--ink)'}">${dw===S.set.off?'휴':Math.round(v*100)}</div>`}}
+  $('#heat').innerHTML=h}
+function renderSched(){renderDates($('#adDates'),S.adDate,k=>{S.adDate=k;renderSched()});const [y,m,d]=S.adDate.split('-').map(Number);const dt=new Date(y,m-1,d);
+  $('#schedDate').textContent=`${m}/${d} (${DOW[dt.getDay()]})${isClosed(dt)?' · 휴무일':''}`;
+  $('#schedBody').innerHTML=HOURS.map(hr=>`<tr><td>${hr}:00</td>${COURTS.map(c=>{const b=bookings.find(b=>b.kind==='court'&&b.status==='paid'&&b.date===S.adDate&&b.court===c&&hr>=b.hour&&hr<b.hour+b.hours);const hd=holds.some(x=>x.date===S.adDate&&x.court===c&&x.hour===hr);
+    return `<td>${isClosed(dt)?'<span style="color:#a2aaa6">휴무</span>':b?`<b>${b.member}</b> <small style="color:var(--sub)">${b.id}</small> <button class="mini red" data-x="${b.id}">강제 취소</button>`:hd?'<span class="st pr">결제 중</span>':'<span style="color:#9aa6a0">비어 있음</span>'}</td>`}).join('')}</tr>`).join('');
+  $$('#schedBody [data-x]').forEach(b=>b.onclick=()=>askCancel(b.dataset.x,true))}
+function renderPays(){const rows=bookings.filter(b=>b.date<=dkey(addD(today,14))).sort((a,b)=>b.id.localeCompare(a.id)).slice(0,14);
+  $('#payBody').innerHTML=rows.map(b=>`<tr><td>${b.id}</td><td>${b.name}</td><td>${b.member}</td><td>${b.date.slice(5)} ${b.hour}:00</td><td class="n">${won(b.amount)}</td><td class="n">${b.refund?won(b.refund):'-'}</td><td><span class="st ${b.status==='paid'?'ok':'cx'}">${b.status==='paid'?'결제 완료':'환불'}</span></td><td>${b.status==='paid'?`<button class="mini red" data-x="${b.id}">환불</button>`:`<small style="color:var(--sub)">${b.tid}</small>`}</td></tr>`).join('');
+  $$('#payBody [data-x]').forEach(b=>b.onclick=()=>askCancel(b.dataset.x,true))}
+function renderProgTable(){$('#progBody').innerHTML=progs.map(p=>`<tr><td>${p.kind==='open'?'오픈플레이':'레슨'}</td><td>${p.name}</td><td>${p.when}</td><td class="n">${p.n}/${p.cap}${p.n>=p.cap?' <span class="st cx">마감</span>':''}</td><td class="n">${won(p.price)}</td></tr>`).join('')}
+$('#npAdd').onclick=()=>{const name=$('#npName').value.trim(),cap=+$('#npCap').value,price=+$('#npPrice').value;if(!name||cap<1||price<0){toast('이름·정원·참가비를 확인해 주세요');return}
+  progs.push({id:'N'+Date.now(),kind:$('#npKind').value,name,when:$('#npWhen').value,cap,n:0,price,lvl:'신규'});renderAll();toast('등록됨 · 이용자 화면에 바로 보입니다')};
+function fillSet(){$('#sBase').value=S.set.base;$('#sPeak').value=S.set.peak;$('#sOff').value=S.set.off;$('#sR1').value=S.set.r1;$('#sR2').value=S.set.r2;$('#sR3').value=S.set.r3}
+$('#sSave').onclick=()=>{const v={base:+$('#sBase').value,peak:+$('#sPeak').value,off:+$('#sOff').value,r1:+$('#sR1').value,r2:+$('#sR2').value,r3:+$('#sR3').value};
+  if([v.r1,v.r2,v.r3].some(x=>x<0||x>100)||v.base<=0||v.peak<=0){toast('요금은 0보다, 환불률은 0~100 사이로 입력해 주세요');return}
+  S.set=v;S.sel=[];renderAll();toast('저장됨 · 예약 화면에 바로 적용')};
+
+/* 화면 전환 */
+function showView(v){$$('.views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));window.scrollTo(0,0);renderAll()}
+$$('.views button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tpane').forEach(p=>p.hidden=p.id!=='t-'+b.dataset.t)});
+$$('.side button').forEach(b=>b.onclick=()=>{$$('.side button').forEach(x=>x.classList.toggle('on',x===b));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p))});
+$('#payModal').onclick=e=>{if(e.target.id==='payModal'&&!holds.some(h=>h.mine))$('#payModal').classList.remove('on')};
+
+function renderHeroNums(){const key=dkey(today),now=new Date().getHours();let free=0;if(!isClosed(today))for(const c of COURTS)for(const h of HOURS)if(h>now&&slotState(key,c,h)==='free')free++;
+  $('#leftToday').textContent=free+'시간';const o=progs.filter(p=>p.kind==='open'),l=progs.filter(p=>p.kind==='lesson');
+  $('#leftOpen').textContent=o.reduce((a,p)=>a+Math.max(0,p.cap-p.n),0)+'자리 남음';$('#leftLesson').textContent=l.filter(p=>p.n<p.cap).length+'개 프로그램'}
+function renderAll(){renderDates($('#dates'),S.date,k=>{S.date=k;S.sel=[];renderAll()});renderSlots();renderProgs();renderMy();renderKpis();renderSched();renderPays();renderProgTable();renderHeroNums()}
+// 오늘이 휴무면 다음 날을 기본으로
+if(isClosed(today))S.date=dkey(addD(today,1));
+fillSet();renderAll();
+</script>
+</body>
+</html>
